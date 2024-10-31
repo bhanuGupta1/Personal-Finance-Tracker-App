@@ -66,3 +66,70 @@ namespace PersonalFinanceTrackerApp.Forms
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtEmail.Size = new System.Drawing.Size(260, 25);
             this.txtEmail.Location = new System.Drawing.Point(40, 80);
+            this.txtEmail.Padding = new System.Windows.Forms.Padding(8);
+
+            // txtPassword (with placeholder workaround)
+            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPassword.ForeColor = System.Drawing.Color.Gray;
+            this.txtPassword.Text = "Password";
+            this.txtPassword.GotFocus += new System.EventHandler(this.RemoveText);
+            this.txtPassword.LostFocus += new System.EventHandler(this.AddText);
+            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(60, 60, 80);
+            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtPassword.Size = new System.Drawing.Size(260, 25);
+            this.txtPassword.Location = new System.Drawing.Point(40, 120);
+            this.txtPassword.Padding = new System.Windows.Forms.Padding(8);
+
+            // btnLogin
+            this.btnLogin.Text = "Login";
+            this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnLogin.ForeColor = System.Drawing.Color.White;
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(100, 100, 180);
+            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogin.FlatAppearance.BorderSize = 0;
+            this.btnLogin.Size = new System.Drawing.Size(260, 35);
+            this.btnLogin.Location = new System.Drawing.Point(40, 160);
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+
+            // linkRegister
+            this.linkRegister.Text = "New user? Register here";
+            this.linkRegister.AutoSize = true;
+            this.linkRegister.LinkColor = System.Drawing.Color.LightBlue;
+            this.linkRegister.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.linkRegister.Location = new System.Drawing.Point(110, 210);
+            this.linkRegister.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
+
+            this.ResumeLayout(false);
+        }
+
+        // Placeholder text methods
+        private void RemoveText(object sender, EventArgs e)
+        {
+            var textBox = sender as System.Windows.Forms.TextBox;
+            if (textBox.Text == "Email" || textBox.Text == "Password")
+            {
+                textBox.Text = "";
+                textBox.ForeColor = System.Drawing.Color.White;
+                if (textBox == txtPassword) textBox.PasswordChar = '•'; // Only set PasswordChar for txtPassword
+            }
+        }
+
+        private void AddText(object sender, EventArgs e)
+        {
+            var textBox = sender as System.Windows.Forms.TextBox;
+            if (string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                if (textBox == txtEmail)
+                {
+                    textBox.Text = "Email";
+                }
+                else if (textBox == txtPassword)
+                {
+                    textBox.Text = "Password";
+                    textBox.PasswordChar = '\0'; // Clear PasswordChar when showing placeholder
+                }
+                textBox.ForeColor = System.Drawing.Color.Gray;
+            }
+        }
+    }
+}
