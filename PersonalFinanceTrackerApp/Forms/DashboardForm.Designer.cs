@@ -1,47 +1,60 @@
-﻿namespace PersonalFinanceTrackerApp.Forms
+﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+
+namespace PersonalFinanceTrackerApp.Forms
 {
-    partial class DashboardForm
+    partial class DashboardForm : Form
     {
-        private System.Windows.Forms.Panel panelHeader;
-        private System.Windows.Forms.Label lblTotalIncome;
-        private System.Windows.Forms.Label lblTotalExpenses;
-        private System.Windows.Forms.Label lblBudgetRemaining;
-        private System.Windows.Forms.DataGridView dgvExpenses;
-        private System.Windows.Forms.DataGridView dgvIncome;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartOverview;
-        private System.Windows.Forms.Button btnAddExpense;
-        private System.Windows.Forms.Button btnAddIncome;
-        private System.Windows.Forms.Button btnViewReports;
-        private System.Windows.Forms.Panel panelFooter;
+        private Panel panelHeader;
+        private Label lblTotalIncome;
+        private Label lblTotalExpenses;
+        private Label lblBudgetRemaining;
+        private DataGridView dgvExpenses;
+        private DataGridView dgvIncome;
+        private Chart chartOverview;
+        private Button btnAddExpense;
+        private Button btnAddIncome;
+        private Button btnViewReports;
+        private Panel panelFooter;
 
         private void InitializeComponent()
         {
-            this.panelHeader = new System.Windows.Forms.Panel();
-            this.lblTotalIncome = new System.Windows.Forms.Label();
-            this.lblTotalExpenses = new System.Windows.Forms.Label();
-            this.lblBudgetRemaining = new System.Windows.Forms.Label();
-            this.dgvExpenses = new System.Windows.Forms.DataGridView();
-            this.dgvIncome = new System.Windows.Forms.DataGridView();
-            this.chartOverview = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.btnAddExpense = new System.Windows.Forms.Button();
-            this.btnAddIncome = new System.Windows.Forms.Button();
-            this.btnViewReports = new System.Windows.Forms.Button();
-            this.panelFooter = new System.Windows.Forms.Panel();
+            this.panelHeader = new Panel();
+            this.lblTotalIncome = new Label();
+            this.lblTotalExpenses = new Label();
+            this.lblBudgetRemaining = new Label();
+            this.dgvExpenses = new DataGridView();
+            this.dgvIncome = new DataGridView();
+            this.chartOverview = new Chart();
+            this.btnAddExpense = new Button();
+            this.btnAddIncome = new Button();
+            this.btnViewReports = new Button();
+            this.panelFooter = new Panel();
+
             ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).BeginInit();
 
-            // Form Styling
-            this.BackColor = System.Drawing.Color.FromArgb(45, 45, 65);
-            this.ClientSize = new System.Drawing.Size(1000, 750);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            // Form Styling - Gradient Background
+            this.Paint += new PaintEventHandler(DashboardForm_Paint);
+            this.ClientSize = new Size(1000, 750);
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
 
             // Panel Header
-            this.panelHeader.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.panelHeader.Size = new System.Drawing.Size(1000, 100);
-            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelHeader.Size = new Size(1000, 100);
+            this.panelHeader.Dock = DockStyle.Top;
+            this.panelHeader.BackColor = Color.Transparent;
+
+            // Labels in Header with Rounded, Shadowed Background
+            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LimeGreen);
+            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.Crimson);
+            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Gold);
+
             this.panelHeader.Controls.Add(this.lblTotalIncome);
             this.panelHeader.Controls.Add(this.lblTotalExpenses);
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
