@@ -26,31 +26,89 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Load the background image from Debug folder
+            // Load background image from the Debug folder
             string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
             this.backgroundPictureBox = new PictureBox();
 
-            // Background PictureBox
+            // Background PictureBox settings
             this.backgroundPictureBox.Image = Image.FromFile(imagePath);
             this.backgroundPictureBox.Dock = DockStyle.Fill;
             this.backgroundPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
             this.Controls.Add(this.backgroundPictureBox);
 
-            this.panelMain = new Panel();
-            this.lblTitle = new Label();
-            this.txtEmail = new TextBox();
-            this.txtPassword = new TextBox();
-            this.btnLogin = new Button();
-            this.linkRegister = new LinkLabel();
+            // Main panel with rounded corners and shadow effect
+            this.panelMain = new Panel
+            {
+                BackColor = Color.FromArgb(200, 255, 255, 255),
+                Size = new Size(350, 400),
+                Location = new Point(25, 50),
+                BorderStyle = BorderStyle.None
+            };
 
-            // Panel for the main content with a semi-transparent color
-            this.panelMain.BackColor = Color.FromArgb(150, 0, 0, 0); // Semi-transparent black overlay
-            this.panelMain.Size = new Size(340, 350);
-            this.panelMain.Location = new Point(30, 75);
-            this.panelMain.BorderStyle = BorderStyle.FixedSingle;
+            // Title label
+            this.lblTitle = new Label
+            {
+                Text = "Sign In",
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(50, 50, 70),
+                AutoSize = true,
+                Location = new Point(125, 20)
+            };
 
-            // Adding panelMain and its controls to backgroundPictureBox
-            this.backgroundPictureBox.Controls.Add(this.panelMain);
+            // Email TextBox
+            this.txtEmail = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Email",
+                Size = new Size(260, 30),
+                Location = new Point(45, 80),
+                BackColor = Color.WhiteSmoke,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+            this.txtEmail.GotFocus += RemoveText;
+            this.txtEmail.LostFocus += AddText;
+
+            // Password TextBox
+            this.txtPassword = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Password",
+                Size = new Size(260, 30),
+                Location = new Point(45, 130),
+                BackColor = Color.WhiteSmoke,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+            this.txtPassword.GotFocus += RemoveText;
+            this.txtPassword.LostFocus += AddText;
+
+            // Login Button
+            this.btnLogin = new Button
+            {
+                Text = "Login",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(75, 110, 175),
+                Size = new Size(260, 35),
+                Location = new Point(45, 190),
+                FlatStyle = FlatStyle.Flat
+            };
+            this.btnLogin.FlatAppearance.BorderSize = 0;
+            this.btnLogin.Click += btnLogin_Click;
+
+            // Register LinkLabel
+            this.linkRegister = new LinkLabel
+            {
+                Text = "New user? Register here",
+                AutoSize = true,
+                LinkColor = Color.FromArgb(75, 110, 175),
+                Font = new Font("Segoe UI", 9F),
+                Location = new Point(110, 250)
+            };
+            this.linkRegister.LinkClicked += linkRegister_LinkClicked;
+
+            // Adding controls to the panel
             this.panelMain.Controls.Add(this.lblTitle);
             this.panelMain.Controls.Add(this.txtEmail);
             this.panelMain.Controls.Add(this.txtPassword);
