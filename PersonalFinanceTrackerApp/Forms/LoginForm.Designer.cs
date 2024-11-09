@@ -139,70 +139,41 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelMain.Controls.Add(this.linkForgotPassword);
             this.panelMain.Controls.Add(this.linkRegister);
 
-            // lblTitle
-            this.lblTitle.Text = "Welcome Back!";
-            this.lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            this.lblTitle.ForeColor = Color.White;
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Location = new Point(70, 20);
-
-            // txtEmail
-            this.txtEmail.Font = new Font("Segoe UI", 10F);
-            this.txtEmail.ForeColor = Color.Gray;
-            this.txtEmail.Text = "Email";
-            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
-            this.txtEmail.LostFocus += new EventHandler(this.AddText);
-            this.txtEmail.BackColor = Color.FromArgb(60, 60, 80);
-            this.txtEmail.BorderStyle = BorderStyle.FixedSingle;
-            this.txtEmail.Size = new Size(260, 25);
-            this.txtEmail.Location = new Point(40, 80);
-
-            // txtPassword
-            this.txtPassword.Font = new Font("Segoe UI", 10F);
-            this.txtPassword.ForeColor = Color.Gray;
-            this.txtPassword.Text = "Password";
-            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
-            this.txtPassword.LostFocus += new EventHandler(this.AddText);
-            this.txtPassword.BackColor = Color.FromArgb(60, 60, 80);
-            this.txtPassword.BorderStyle = BorderStyle.FixedSingle;
-            this.txtPassword.Size = new Size(260, 25);
-            this.txtPassword.Location = new Point(40, 120);
-
-            // btnLogin
-            this.btnLogin.Text = "Sign In";
-            this.btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            this.btnLogin.ForeColor = Color.White;
-            this.btnLogin.BackColor = Color.FromArgb(100, 100, 180);
-            this.btnLogin.FlatStyle = FlatStyle.Flat;
-            this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.Size = new Size(260, 35);
-            this.btnLogin.Location = new Point(40, 160);
-            this.btnLogin.Click += new EventHandler(this.btnLogin_Click);
-
-            // linkRegister
-            this.linkRegister.Text = "New user? Register here";
-            this.linkRegister.AutoSize = true;
-            this.linkRegister.LinkColor = Color.LightBlue;
-            this.linkRegister.Font = new Font("Segoe UI", 9F);
-            this.linkRegister.Location = new Point(110, 210);
-            this.linkRegister.LinkClicked += new LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
+            // Adding main panel to backgroundPictureBox
+            this.backgroundPictureBox.Controls.Add(this.panelMain);
 
             // Form styling
             this.ClientSize = new Size(400, 500);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.Controls.Add(this.backgroundPictureBox);
 
             this.ResumeLayout(false);
         }
 
+        // Draw shadow for panel
+        private void DrawPanelShadow(object sender, PaintEventArgs e)
+        {
+            Panel panel = sender as Panel;
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                path.AddRectangle(new Rectangle(panel.Location.X - 5, panel.Location.Y - 5, panel.Width + 10, panel.Height + 10));
+                using (PathGradientBrush brush = new PathGradientBrush(path))
+                {
+                    brush.CenterColor = Color.Gray;
+                    brush.SurroundColors = new Color[] { Color.Transparent };
+                    e.Graphics.FillPath(brush, path);
+                }
+            }
+        }
+
+        // Placeholder handling for TextBoxes
         private void RemoveText(object sender, EventArgs e)
         {
             var textBox = sender as TextBox;
             if (textBox.Text == "Email" || textBox.Text == "Password")
             {
                 textBox.Text = "";
-                textBox.ForeColor = Color.White;
+                textBox.ForeColor = Color.Black;
                 if (textBox == txtPassword) textBox.PasswordChar = '•';
             }
         }
