@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
-    partial class LoginForm : Form
+    partial class LoginForm
     {
         private System.ComponentModel.IContainer components = null;
         private TextBox txtEmail;
@@ -39,85 +39,89 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Main panel with semi-transparent background and shadow effect
+            // Main Panel with shadow effect
             this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(200, 255, 255, 255),  // Semi-transparent white
-                Size = new Size(340, 420),
-                Location = new Point(30, 50)
+                BackColor = Color.FromArgb(200, 30, 30, 45),  // Semi-transparent dark overlay
+                Size = new Size(340, 320),
+                Location = new Point(30, 30)
             };
-            this.panelMain.Paint += new PaintEventHandler(DrawPanelShadow);
+            this.panelMain.Paint += new PaintEventHandler(this.DrawPanelShadow);
+            this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // Title label
+            // Title Label
             this.lblTitle = new Label
             {
                 Text = "Welcome Back!",
                 Font = new Font("Segoe UI", 18F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(50, 50, 70),
+                ForeColor = Color.White,
                 AutoSize = true,
-                Location = new Point(85, 20)
+                Location = new Point(60, 20)
             };
 
-            // Email TextBox
+            // Email TextBox with placeholder
             this.txtEmail = new TextBox
             {
                 Font = new Font("Segoe UI", 10F),
                 ForeColor = Color.Gray,
                 Text = "Email",
-                Size = new Size(260, 30),
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
                 Location = new Point(40, 80),
-                BackColor = Color.FromArgb(240, 240, 240),
-                BorderStyle = BorderStyle.FixedSingle
+                Size = new Size(260, 23)
             };
-            this.txtEmail.GotFocus += RemoveText;
-            this.txtEmail.LostFocus += AddText;
+            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
+            this.txtEmail.LostFocus += new EventHandler(this.AddText);
 
-            // Password TextBox
+            // Password TextBox with placeholder and masking
             this.txtPassword = new TextBox
             {
                 Font = new Font("Segoe UI", 10F),
                 ForeColor = Color.Gray,
                 Text = "Password",
-                Size = new Size(260, 30),
-                Location = new Point(40, 130),
-                BackColor = Color.FromArgb(240, 240, 240),
-                BorderStyle = BorderStyle.FixedSingle
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
+                Location = new Point(40, 120),
+                Size = new Size(260, 23)
             };
-            this.txtPassword.GotFocus += RemoveText;
-            this.txtPassword.LostFocus += AddText;
+            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
+            this.txtPassword.LostFocus += new EventHandler(this.AddText);
 
-            // "Remember Me" CheckBox
+            // Remember Me Checkbox
             this.chkRememberMe = new CheckBox
             {
                 Text = "Remember Me",
                 Font = new Font("Segoe UI", 9F),
                 ForeColor = Color.FromArgb(80, 80, 100),
-                Location = new Point(40, 180),
+                Location = new Point(40, 150),
                 AutoSize = true
             };
 
-            // Login Button
+            // Login Button with hover effect
             this.btnLogin = new Button
             {
                 Text = "Login",
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Size = new Size(260, 35),
-                Location = new Point(40, 220),
+                BackColor = Color.FromArgb(100, 100, 180),
                 FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(58, 123, 213)
+                Size = new Size(260, 35),
+                Location = new Point(40, 180)
             };
             this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.Click += btnLogin_Click;
+            this.btnLogin.Click += new EventHandler(this.btnLogin_Click);
+            this.btnLogin.Paint += new PaintEventHandler(this.BtnLogin_Paint);
+            this.btnLogin.MouseEnter += (s, e) => this.btnLogin.BackColor = ControlPaint.Light(Color.FromArgb(100, 100, 180));
+            this.btnLogin.MouseLeave += (s, e) => this.btnLogin.BackColor = Color.FromArgb(100, 100, 180);
 
-            // "Forgot Password" LinkLabel
+            // Forgot Password LinkLabel
             this.linkForgotPassword = new LinkLabel
             {
                 Text = "Forgot Password?",
                 AutoSize = true,
-                LinkColor = Color.FromArgb(58, 123, 213),
+                LinkColor = Color.LightBlue,
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(200, 180)
+                Location = new Point(200, 150)
             };
 
             // Register LinkLabel
@@ -125,12 +129,13 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Text = "New user? Register here",
                 AutoSize = true,
-                LinkColor = Color.FromArgb(58, 123, 213),
+                LinkColor = Color.LightBlue,
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(110, 270)
+                Location = new Point(100, 225)
             };
+            this.linkRegister.LinkClicked += new LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
 
-            // Adding controls to the panel
+            // Add controls to panel
             this.panelMain.Controls.Add(this.lblTitle);
             this.panelMain.Controls.Add(this.txtEmail);
             this.panelMain.Controls.Add(this.txtPassword);
@@ -139,18 +144,14 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelMain.Controls.Add(this.linkForgotPassword);
             this.panelMain.Controls.Add(this.linkRegister);
 
-            // Adding main panel to backgroundPictureBox
-            this.backgroundPictureBox.Controls.Add(this.panelMain);
-
-            // Form styling
-            this.ClientSize = new Size(400, 500);
+            // LoginForm properties
+            this.ClientSize = new Size(400, 400);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterScreen;
-
-            this.ResumeLayout(false);
+            this.Name = "LoginForm";
         }
 
-        // Draw shadow for panel
+        // Draw shadow for the main panel
         private void DrawPanelShadow(object sender, PaintEventArgs e)
         {
             Panel panel = sender as Panel;
