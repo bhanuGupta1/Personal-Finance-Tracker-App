@@ -108,78 +108,42 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelMain.Controls.Add(this.txtPassword);
             this.panelMain.Controls.Add(this.btnRegister);
 
-            // lblTitle
-            this.lblTitle.Text = "Create Account";
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Size = new System.Drawing.Size(220, 40);
-            this.lblTitle.Location = new System.Drawing.Point(60, 20);
-
-            // txtEmail (with placeholder workaround)
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtEmail.ForeColor = System.Drawing.Color.Gray;
-            this.txtEmail.Text = "Email";
-            this.txtEmail.GotFocus += new System.EventHandler(this.RemoveText);
-            this.txtEmail.LostFocus += new System.EventHandler(this.AddText);
-            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(60, 60, 80);
-            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtEmail.Size = new System.Drawing.Size(260, 25);
-            this.txtEmail.Location = new System.Drawing.Point(40, 80);
-            this.txtEmail.Padding = new System.Windows.Forms.Padding(8);
-
-            // txtPassword (with placeholder workaround)
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtPassword.ForeColor = System.Drawing.Color.Gray;
-            this.txtPassword.Text = "Password";
-            this.txtPassword.GotFocus += new System.EventHandler(this.RemoveText);
-            this.txtPassword.LostFocus += new System.EventHandler(this.AddText);
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(60, 60, 80);
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPassword.Size = new System.Drawing.Size(260, 25);
-            this.txtPassword.Location = new System.Drawing.Point(40, 120);
-            this.txtPassword.Padding = new System.Windows.Forms.Padding(8);
-
-            // btnRegister
-            this.btnRegister.Text = "Register";
-            this.btnRegister.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnRegister.ForeColor = System.Drawing.Color.White;
-            this.btnRegister.BackColor = System.Drawing.Color.FromArgb(100, 100, 180);
-            this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRegister.FlatAppearance.BorderSize = 0;
-            this.btnRegister.Size = new System.Drawing.Size(260, 35);
-            this.btnRegister.Location = new System.Drawing.Point(40, 160);
-            this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
-
-            this.ResumeLayout(false);
+            // RegisterForm properties
+            this.ClientSize = new Size(400, 350);
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.BackColor = Color.FromArgb(50, 50, 70);
+            this.Load += new EventHandler(this.RegisterForm_Load);
+            this.Name = "RegisterForm";
         }
 
-        // Placeholder text methods
-        private void RemoveText(object sender, EventArgs e)
+        // Custom paint method for the main panel to add rounded corners and shadow effect
+        private void PanelMain_Paint(object sender, PaintEventArgs e)
         {
-            var textBox = sender as System.Windows.Forms.TextBox;
-            if (textBox.Text == "Email" || textBox.Text == "Password")
+            Graphics graphics = e.Graphics;
+            Rectangle panelRect = new Rectangle(0, 0, panelMain.Width, panelMain.Height);
+            int radius = 20;
+
+            using (GraphicsPath path = RoundedRect(panelRect, radius))
+            using (SolidBrush brush = new SolidBrush(panelMain.BackColor))
             {
-                textBox.Text = "";
-                textBox.ForeColor = System.Drawing.Color.White;
-                if (textBox == txtPassword) textBox.PasswordChar = '•'; // Only set PasswordChar for txtPassword
+                graphics.FillPath(brush, path);
             }
+
+            // Shadow effect
+            graphics.DrawRectangle(new Pen(Color.FromArgb(60, 0, 0, 0), 5), new Rectangle(panelRect.X + 5, panelRect.Y + 5, panelRect.Width - 5, panelRect.Height - 5));
         }
 
-        private void AddText(object sender, EventArgs e)
+        // Custom paint method for the Register button to add gradient background and ensure text visibility
+        private void BtnRegister_Paint(object sender, PaintEventArgs e)
         {
-            var textBox = sender as System.Windows.Forms.TextBox;
-            if (string.IsNullOrWhiteSpace(textBox.Text))
+            Button button = sender as Button;
+            Rectangle rect = new Rectangle(0, 0, button.Width, button.Height);
+
+            // Draw the gradient background
+            using (LinearGradientBrush brush = new LinearGradientBrush(rect, Color.FromArgb(90, 90, 180), Color.FromArgb(120, 120, 210), LinearGradientMode.Vertical))
             {
-                if (textBox == txtEmail)
-                {
-                    textBox.Text = "Email";
-                }
-                else if (textBox == txtPassword)
-                {
-                    textBox.Text = "Password";
-                    textBox.PasswordChar = '\0'; // Clear PasswordChar when showing placeholder
-                }
-                textBox.ForeColor = System.Drawing.Color.Gray;
+                e.Graphics.FillRectangle(brush, rect);
             }
         }
     }
