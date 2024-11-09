@@ -1,17 +1,20 @@
 ﻿using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
-    partial class LoginForm
+    partial class LoginForm : Form
     {
         private System.ComponentModel.IContainer components = null;
         private TextBox txtEmail;
         private TextBox txtPassword;
         private Button btnLogin;
         private LinkLabel linkRegister;
+        private LinkLabel linkForgotPassword;
         private Label lblTitle;
+        private CheckBox chkRememberMe;
         private Panel panelMain;
         private PictureBox backgroundPictureBox;
 
@@ -26,28 +29,34 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Load the background image from Debug folder
+            // Load background image
             string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
-            this.backgroundPictureBox = new PictureBox();
-
-            // Background PictureBox
-            this.backgroundPictureBox.Image = Image.FromFile(imagePath);
-            this.backgroundPictureBox.Dock = DockStyle.Fill;
-            this.backgroundPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
+            this.backgroundPictureBox = new PictureBox
+            {
+                Image = Image.FromFile(imagePath),
+                Dock = DockStyle.Fill,
+                SizeMode = PictureBoxSizeMode.StretchImage
+            };
             this.Controls.Add(this.backgroundPictureBox);
 
-            this.panelMain = new Panel();
-            this.lblTitle = new Label();
-            this.txtEmail = new TextBox();
-            this.txtPassword = new TextBox();
-            this.btnLogin = new Button();
-            this.linkRegister = new LinkLabel();
+            // Main panel with semi-transparent background and shadow effect
+            this.panelMain = new Panel
+            {
+                BackColor = Color.FromArgb(200, 255, 255, 255),  // Semi-transparent white
+                Size = new Size(340, 420),
+                Location = new Point(30, 50)
+            };
+            this.panelMain.Paint += new PaintEventHandler(DrawPanelShadow);
 
-            // Panel for the main content with a semi-transparent color
-            this.panelMain.BackColor = Color.FromArgb(150, 0, 0, 0); // Semi-transparent black overlay
-            this.panelMain.Size = new Size(340, 350);
-            this.panelMain.Location = new Point(30, 75);
-            this.panelMain.BorderStyle = BorderStyle.FixedSingle;
+            // Title label
+            this.lblTitle = new Label
+            {
+                Text = "Welcome Back!",
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(50, 50, 70),
+                AutoSize = true,
+                Location = new Point(85, 20)
+            };
 
             // Adding panelMain and its controls to backgroundPictureBox
             this.backgroundPictureBox.Controls.Add(this.panelMain);
