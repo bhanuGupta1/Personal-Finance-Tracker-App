@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using PersonalFinanceTrackerApp.Data;
@@ -35,7 +36,36 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void RegisterForm_Load(object sender, EventArgs e)
         {
+            // Additional initialization if needed
+        }
 
+        private void RemoveText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (textBox.Text == "Email" || textBox.Text == "Password")
+            {
+                textBox.Text = "";
+                textBox.ForeColor = Color.White;
+                if (textBox == txtPassword) textBox.PasswordChar = '•'; // Mask password input
+            }
+        }
+
+        private void AddText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                if (textBox == txtEmail)
+                {
+                    textBox.Text = "Email";
+                }
+                else if (textBox == txtPassword)
+                {
+                    textBox.Text = "Password";
+                    textBox.PasswordChar = '\0'; // Remove password mask
+                }
+                textBox.ForeColor = Color.Gray;
+            }
         }
     }
 }
