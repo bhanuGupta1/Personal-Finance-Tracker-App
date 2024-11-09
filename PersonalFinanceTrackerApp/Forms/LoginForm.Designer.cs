@@ -167,14 +167,30 @@ namespace PersonalFinanceTrackerApp.Forms
             }
         }
 
-        // Placeholder handling for TextBoxes
+        // Custom paint method for the Login button to add gradient background
+        private void BtnLogin_Paint(object sender, PaintEventArgs e)
+        {
+            Button button = sender as Button;
+            Rectangle rect = new Rectangle(0, 0, button.Width, button.Height);
+
+            // Draw the gradient background
+            using (LinearGradientBrush brush = new LinearGradientBrush(rect, Color.FromArgb(90, 90, 180), Color.FromArgb(120, 120, 210), LinearGradientMode.Vertical))
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+
+            // Draw the text on top of the gradient
+            TextRenderer.DrawText(e.Graphics, button.Text, button.Font, rect, button.ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        // Placeholder management for Email and Password text fields
         private void RemoveText(object sender, EventArgs e)
         {
             var textBox = sender as TextBox;
             if (textBox.Text == "Email" || textBox.Text == "Password")
             {
                 textBox.Text = "";
-                textBox.ForeColor = Color.Black;
+                textBox.ForeColor = Color.White;
                 if (textBox == txtPassword) textBox.PasswordChar = '•';
             }
         }

@@ -1,15 +1,19 @@
 ﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     partial class RegisterForm
     {
         private System.ComponentModel.IContainer components = null;
-        private System.Windows.Forms.TextBox txtEmail;
-        private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.Button btnRegister;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Panel panelMain;
+        private TextBox txtEmail;
+        private TextBox txtPassword;
+        private Button btnRegister;
+        private Label lblTitle;
+        private Panel panelMain;
+        private PictureBox backgroundPictureBox;
 
         protected override void Dispose(bool disposing)
         {
@@ -22,18 +26,25 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            this.panelMain = new System.Windows.Forms.Panel();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnRegister = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            // Load the background image from the application's folder
+            string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
+            this.backgroundPictureBox = new PictureBox
+            {
+                Image = Image.FromFile(imagePath),
+                Dock = DockStyle.Fill,
+                SizeMode = PictureBoxSizeMode.StretchImage
+            };
+            this.Controls.Add(this.backgroundPictureBox);
 
-            // Form styling
-            this.ClientSize = new System.Drawing.Size(400, 300);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.BackColor = System.Drawing.Color.FromArgb(50, 50, 70);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            // Main Panel with semi-transparent background, rounded corners, and shadow
+            this.panelMain = new Panel
+            {
+                BackColor = Color.FromArgb(200, 30, 30, 45), // Semi-transparent dark overlay
+                Size = new Size(340, 280),
+                Location = new Point(30, 30),
+            };
+            this.panelMain.Paint += new PaintEventHandler(this.PanelMain_Paint);
+            this.backgroundPictureBox.Controls.Add(this.panelMain);
 
             // panelMain
             this.panelMain.BackColor = System.Drawing.Color.FromArgb(30, 30, 45);
