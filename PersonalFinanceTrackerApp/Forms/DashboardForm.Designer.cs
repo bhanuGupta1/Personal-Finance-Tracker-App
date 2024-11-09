@@ -60,48 +60,40 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
             this.Controls.Add(this.panelHeader);
 
-            // Label Total Income
-            this.lblTotalIncome.Text = "Total Income: $0";
-            this.lblTotalIncome.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblTotalIncome.ForeColor = System.Drawing.Color.LimeGreen;
-            this.lblTotalIncome.Location = new System.Drawing.Point(30, 35);
-
-            // Label Total Expenses
-            this.lblTotalExpenses.Text = "Total Expenses: $0";
-            this.lblTotalExpenses.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblTotalExpenses.ForeColor = System.Drawing.Color.Crimson;
-            this.lblTotalExpenses.Location = new System.Drawing.Point(350, 35);
-
-            // Label Budget Remaining
-            this.lblBudgetRemaining.Text = "Budget Remaining: $0";
-            this.lblBudgetRemaining.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblBudgetRemaining.ForeColor = System.Drawing.Color.Gold;
-            this.lblBudgetRemaining.Location = new System.Drawing.Point(670, 35);
-
-            // Chart Overview
-            this.chartOverview.Location = new System.Drawing.Point(30, 120);
-            this.chartOverview.Size = new System.Drawing.Size(920, 300);
-            this.chartOverview.BackColor = System.Drawing.Color.FromArgb(35, 35, 55);
+            // Chart Overview - Transparent Background
+            this.chartOverview.Location = new Point(30, 120);
+            this.chartOverview.Size = new Size(920, 300);
+            this.chartOverview.BackColor = Color.Transparent;
+            ChartArea chartArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
+                BorderWidth = 0
+            };
+            this.chartOverview.ChartAreas.Add(chartArea);
+            Legend legend = new Legend
+            {
+                BackColor = Color.Transparent,
+                Font = new Font("Segoe UI", 10)
+            };
+            this.chartOverview.Legends.Add(legend);
             this.Controls.Add(this.chartOverview);
 
-            // Data Grid View Expenses
-            this.dgvExpenses.Location = new System.Drawing.Point(30, 450);
-            this.dgvExpenses.Size = new System.Drawing.Size(450, 200);
-            this.dgvExpenses.BackgroundColor = System.Drawing.Color.FromArgb(50, 50, 70);
-            this.dgvExpenses.ForeColor = System.Drawing.Color.White;
+            // Data Grid View Expenses and Income - Modern Styling
+            this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200));
+            this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200));
             this.Controls.Add(this.dgvExpenses);
-
-            // Data Grid View Income
-            this.dgvIncome.Location = new System.Drawing.Point(500, 450);
-            this.dgvIncome.Size = new System.Drawing.Size(450, 200);
-            this.dgvIncome.BackgroundColor = System.Drawing.Color.FromArgb(50, 50, 70);
-            this.dgvIncome.ForeColor = System.Drawing.Color.White;
             this.Controls.Add(this.dgvIncome);
 
-            // Panel Footer
-            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.panelFooter.Size = new System.Drawing.Size(1000, 70);
-            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            // Footer Panel with Rounded Buttons
+            this.panelFooter.Size = new Size(1000, 70);
+            this.panelFooter.Dock = DockStyle.Bottom;
+            this.panelFooter.BackColor = Color.Transparent;
+
+            // Add Expense Button with Hover Effect
+            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
+            this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LimeGreen);
+            this.btnViewReports = CreateButton("View Reports", new Point(770, 15), Color.SteelBlue);
+
             this.panelFooter.Controls.Add(this.btnAddExpense);
             this.panelFooter.Controls.Add(this.btnAddIncome);
             this.panelFooter.Controls.Add(this.btnViewReports);
