@@ -99,36 +99,6 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelFooter.Controls.Add(this.btnViewReports);
             this.Controls.Add(this.panelFooter);
 
-            // Button Add Expense
-            this.btnAddExpense.Text = "Add Expense";
-            this.btnAddExpense.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnAddExpense.ForeColor = System.Drawing.Color.White;
-            this.btnAddExpense.BackColor = System.Drawing.Color.Crimson;
-            this.btnAddExpense.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddExpense.Size = new System.Drawing.Size(150, 40);
-            this.btnAddExpense.Location = new System.Drawing.Point(80, 15);
-            this.btnAddExpense.Click += new System.EventHandler(this.btnAddExpense_Click);
-
-            // Button Add Income
-            this.btnAddIncome.Text = "Add Income";
-            this.btnAddIncome.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnAddIncome.ForeColor = System.Drawing.Color.White;
-            this.btnAddIncome.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnAddIncome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddIncome.Size = new System.Drawing.Size(150, 40);
-            this.btnAddIncome.Location = new System.Drawing.Point(425, 15);
-            this.btnAddIncome.Click += new System.EventHandler(this.btnAddIncome_Click);
-
-            // Button View Reports
-            this.btnViewReports.Text = "View Reports";
-            this.btnViewReports.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnViewReports.ForeColor = System.Drawing.Color.White;
-            this.btnViewReports.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnViewReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnViewReports.Size = new System.Drawing.Size(150, 40);
-            this.btnViewReports.Location = new System.Drawing.Point(770, 15);
-
-            // Finalize component setup
             ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).EndInit();
