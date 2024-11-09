@@ -103,5 +103,82 @@ namespace PersonalFinanceTrackerApp.Forms
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).EndInit();
         }
+
+        // Gradient Background for the Form
+        private void DashboardForm_Paint(object sender, PaintEventArgs e)
+        {
+            LinearGradientBrush brush = new LinearGradientBrush(this.ClientRectangle,
+                Color.FromArgb(60, 130, 230), Color.FromArgb(150, 200, 255), 45);
+            e.Graphics.FillRectangle(brush, this.ClientRectangle);
+        }
+
+        // Create a rounded Label with Shadow
+        private Label CreateLabel(string text, Point location, Color textColor)
+        {
+            Label label = new Label
+            {
+                Text = text,
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                ForeColor = textColor,
+                BackColor = Color.FromArgb(70, 255, 255, 255),
+                Size = new Size(250, 40),
+                Location = location,
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+            label.Paint += (s, e) =>
+            {
+                var g = e.Graphics;
+                var rect = label.ClientRectangle;
+                using (var path = new GraphicsPath())
+                {
+                    path.AddEllipse(rect);
+                    using (var brush = new SolidBrush(Color.FromArgb(50, Color.Black)))
+                    {
+                        g.FillPath(brush, path);
+                    }
+                }
+            };
+            return label;
+        }
+
+        // Create a stylized DataGridView
+        private DataGridView CreateDataGridView(Point location, Size size)
+        {
+            DataGridView dgv = new DataGridView
+            {
+                Location = location,
+                Size = size,
+                BackgroundColor = Color.FromArgb(60, 60, 85),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                    BackColor = Color.FromArgb(50, 50, 70),
+                    ForeColor = Color.White,
+                    Alignment = DataGridViewContentAlignment.MiddleCenter
+                }
+            };
+            return dgv;
+        }
+
+        // Create a button with color, rounded corners, and hover effect
+        private Button CreateButton(string text, Point location, Color color)
+        {
+            Button button = new Button
+            {
+                Text = text,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = color,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(150, 40),
+                Location = location
+            };
+            button.FlatAppearance.BorderSize = 0;
+            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(color, 0.2f);
+            button.MouseLeave += (s, e) => button.BackColor = color;
+            return button;
+        }
     }
 }

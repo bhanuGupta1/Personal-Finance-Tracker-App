@@ -14,7 +14,7 @@ namespace PersonalFinanceTrackerApp.Forms
         public DashboardForm()
         {
             InitializeComponent();
-            Load += DashboardForm_Load;
+            Load += DashboardForm_Load; // Only one Load event handler assignment
         }
 
         private void DashboardForm_Load(object sender, EventArgs e)
@@ -45,6 +45,7 @@ namespace PersonalFinanceTrackerApp.Forms
         private void UpdateChart()
         {
             chartOverview.Series.Clear();
+
             var incomeSeries = new Series("Income")
             {
                 ChartType = SeriesChartType.Line,
