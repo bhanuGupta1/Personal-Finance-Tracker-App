@@ -357,29 +357,27 @@
               "RelativeToolTip": "Forms\\ReportsForm.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAIwBMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:14:43.103Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-30T14:14:43.103Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 20,
               "Title": "RegisterForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
               "RelativeDocumentMoniker": "Forms\\RegisterForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
               "RelativeToolTip": "Forms\\RegisterForm.cs",
               "ViewState": "AgIAABcAAAAAAAAAAAAkwCUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:03:05.141Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-30T14:03:05.141Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 21,
               "Title": "Expense.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Models\\Expense.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Models\\Expense.cs",
               "RelativeDocumentMoniker": "Models\\Expense.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Models\\Expense.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Models\\Expense.cs",
               "RelativeToolTip": "Models\\Expense.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -389,14 +387,13 @@
               "$type": "Document",
               "DocumentIndex": 22,
               "Title": "ExpenseForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Forms\\ExpenseForm.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExpenseForm.cs",
               "RelativeDocumentMoniker": "Forms\\ExpenseForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp\\Forms\\ExpenseForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExpenseForm.cs",
               "RelativeToolTip": "Forms\\ExpenseForm.cs",
               "ViewState": "AgIAACQAAAAAAAAAAAAcwDIAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:07:43.7Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-30T14:07:43.7Z"
             }
           ]
         }
