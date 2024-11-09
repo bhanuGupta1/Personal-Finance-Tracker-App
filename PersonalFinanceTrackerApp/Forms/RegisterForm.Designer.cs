@@ -46,16 +46,67 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelMain.Paint += new PaintEventHandler(this.PanelMain_Paint);
             this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // panelMain
-            this.panelMain.BackColor = System.Drawing.Color.FromArgb(30, 30, 45);
-            this.panelMain.Size = new System.Drawing.Size(340, 240);
-            this.panelMain.Location = new System.Drawing.Point(30, 30);
-            this.panelMain.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // Title Label
+            this.lblTitle = new Label
+            {
+                Text = "Create Account",
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.White,
+                Location = new Point(60, 20),
+                Size = new Size(220, 40),
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+
+            // Email TextBox with placeholder
+            this.txtEmail = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Email",
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
+                Location = new Point(40, 80),
+                Size = new Size(260, 23)
+            };
+            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
+            this.txtEmail.LostFocus += new EventHandler(this.AddText);
+
+            // Password TextBox with placeholder and password masking
+            this.txtPassword = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Password",
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
+                Location = new Point(40, 120),
+                Size = new Size(260, 23)
+            };
+            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
+            this.txtPassword.LostFocus += new EventHandler(this.AddText);
+
+            // Register Button with gradient background and hover effect
+            this.btnRegister = new Button
+            {
+                Text = "Register",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(100, 100, 180),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(260, 35),
+                Location = new Point(40, 160)
+            };
+            this.btnRegister.FlatAppearance.BorderSize = 0;
+            this.btnRegister.Click += new EventHandler(this.btnRegister_Click);
+            this.btnRegister.Paint += new PaintEventHandler(this.BtnRegister_Paint);
+            this.btnRegister.MouseEnter += (s, e) => this.btnRegister.BackColor = ControlPaint.Light(Color.FromArgb(100, 100, 180));
+            this.btnRegister.MouseLeave += (s, e) => this.btnRegister.BackColor = Color.FromArgb(100, 100, 180);
+
+            // Add controls to panel
             this.panelMain.Controls.Add(this.lblTitle);
             this.panelMain.Controls.Add(this.txtEmail);
             this.panelMain.Controls.Add(this.txtPassword);
             this.panelMain.Controls.Add(this.btnRegister);
-            this.Controls.Add(this.panelMain);
 
             // lblTitle
             this.lblTitle.Text = "Create Account";
