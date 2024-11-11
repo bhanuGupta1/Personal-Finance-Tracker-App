@@ -78,7 +78,7 @@ namespace PersonalFinanceTrackerApp.Forms
             this.chartOverview.Legends.Add(legend);
             this.Controls.Add(this.chartOverview);
 
-            // Data Grid View Expenses and Income - Modern Styling
+            // Data Grid View Expenses and Income - Enhanced Styling
             this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200));
             this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200));
             this.Controls.Add(this.dgvExpenses);
@@ -144,23 +144,34 @@ namespace PersonalFinanceTrackerApp.Forms
             return label;
         }
 
-        // Create a stylized DataGridView
+        // Create a stylized DataGridView with enhanced visibility
         private DataGridView CreateDataGridView(Point location, Size size)
         {
             DataGridView dgv = new DataGridView
             {
                 Location = location,
                 Size = size,
-                BackgroundColor = Color.FromArgb(60, 60, 85),
+                BackgroundColor = Color.FromArgb(45, 45, 65),
                 ForeColor = Color.White,
                 BorderStyle = BorderStyle.None,
+                GridColor = Color.Gray,
+                EnableHeadersVisualStyles = false,
                 ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                    BackColor = Color.FromArgb(50, 50, 70),
+                    BackColor = Color.FromArgb(60, 60, 85),
                     ForeColor = Color.White,
                     Alignment = DataGridViewContentAlignment.MiddleCenter
-                }
+                },
+                DefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 9F),
+                    BackColor = Color.FromArgb(50, 50, 70),
+                    ForeColor = Color.White,
+                    SelectionBackColor = Color.FromArgb(100, 100, 180),
+                    SelectionForeColor = Color.White
+                },
+                RowHeadersVisible = false // Hides row headers for a cleaner look
             };
             return dgv;
         }
