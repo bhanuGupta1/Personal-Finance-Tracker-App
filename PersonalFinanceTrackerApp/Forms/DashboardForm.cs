@@ -87,5 +87,15 @@ namespace PersonalFinanceTrackerApp.Forms
             LoadDashboardData();
             UpdateChart();
         }
+
+        private void btnViewReports_Click(object sender, EventArgs e)
+        {
+            // Open the report viewing form (if available)
+            // new ReportForm().ShowDialog(); // Uncomment if you have a ReportForm
+
+            // Optionally, refresh dashboard data after viewing reports
+            LoadDashboardData();
+            UpdateChart();
+        }
     }
 }

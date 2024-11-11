@@ -6,7 +6,7 @@ using System.Windows.Forms.DataVisualization.Charting;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
-    partial class DashboardForm : Form
+    partial class DashboardForm
     {
         private Panel panelHeader;
         private Label lblTotalIncome;
@@ -89,10 +89,13 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelFooter.Dock = DockStyle.Bottom;
             this.panelFooter.BackColor = Color.Transparent;
 
-            // Add Expense Button with Hover Effect
+            // Add Expense, Add Income, and View Reports Buttons with Hover Effect and Event Handlers
             this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
+            this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
             this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LimeGreen);
+            this.btnAddIncome.Click += new EventHandler(this.btnAddIncome_Click);
             this.btnViewReports = CreateButton("View Reports", new Point(770, 15), Color.SteelBlue);
+            this.btnViewReports.Click += new EventHandler(this.btnViewReports_Click);
 
             this.panelFooter.Controls.Add(this.btnAddExpense);
             this.panelFooter.Controls.Add(this.btnAddIncome);
@@ -107,9 +110,11 @@ namespace PersonalFinanceTrackerApp.Forms
         // Gradient Background for the Form
         private void DashboardForm_Paint(object sender, PaintEventArgs e)
         {
-            LinearGradientBrush brush = new LinearGradientBrush(this.ClientRectangle,
-                Color.FromArgb(60, 130, 230), Color.FromArgb(150, 200, 255), 45);
-            e.Graphics.FillRectangle(brush, this.ClientRectangle);
+            using (LinearGradientBrush brush = new LinearGradientBrush(this.ClientRectangle,
+                Color.FromArgb(60, 130, 230), Color.FromArgb(150, 200, 255), 45))
+            {
+                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+            }
         }
 
         // Create a rounded Label with Shadow
@@ -127,14 +132,12 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             label.Paint += (s, e) =>
             {
-                var g = e.Graphics;
-                var rect = label.ClientRectangle;
                 using (var path = new GraphicsPath())
                 {
-                    path.AddEllipse(rect);
+                    path.AddRectangle(label.ClientRectangle);
                     using (var brush = new SolidBrush(Color.FromArgb(50, Color.Black)))
                     {
-                        g.FillPath(brush, path);
+                        e.Graphics.FillPath(brush, path);
                     }
                 }
             };
@@ -162,7 +165,7 @@ namespace PersonalFinanceTrackerApp.Forms
             return dgv;
         }
 
-        // Create a button with color, rounded corners, and hover effect
+        // Create a button with color, rounded corners, hover effect, and event handling
         private Button CreateButton(string text, Point location, Color color)
         {
             Button button = new Button
