@@ -181,7 +181,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
+              "Title": "IncomeForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\IncomeForm.cs",
+              "RelativeDocumentMoniker": "Forms\\IncomeForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\IncomeForm.cs [Design]",
+              "RelativeToolTip": "Forms\\IncomeForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-30T14:09:41.414Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LoginForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\LoginForm.cs",
+              "RelativeDocumentMoniker": "Forms\\LoginForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\LoginForm.cs [Design]",
+              "RelativeToolTip": "Forms\\LoginForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-30T14:43:31.83Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "LoginForm.Designer.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\LoginForm.Designer.cs",
               "RelativeDocumentMoniker": "Forms\\LoginForm.Designer.cs",
@@ -189,23 +213,12 @@
               "RelativeToolTip": "Forms\\LoginForm.Designer.cs",
               "ViewState": "AgIAAKMAAAAAAAAAAAAAALAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:43:48.465Z"
+              "WhenOpened": "2024-10-30T14:43:48.465Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "RegisterForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
-              "RelativeDocumentMoniker": "Forms\\RegisterForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
-              "RelativeToolTip": "Forms\\RegisterForm.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAcwEcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:03:05.141Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "LoginForm.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\LoginForm.cs",
               "RelativeDocumentMoniker": "Forms\\LoginForm.cs",
@@ -213,23 +226,25 @@
               "RelativeToolTip": "Forms\\LoginForm.cs",
               "ViewState": "AgIAABUAAAAAAAAAAAAIwDAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:43:33.248Z"
+              "WhenOpened": "2024-10-30T14:43:33.248Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "DashboardForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
-              "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs [Design]*",
-              "RelativeToolTip": "Forms\\DashboardForm.cs [Design]*",
+              "DocumentIndex": 10,
+              "Title": "RegisterForm.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
+              "RelativeDocumentMoniker": "Forms\\RegisterForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.cs",
+              "RelativeToolTip": "Forms\\RegisterForm.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAcwEcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:06:08.048Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2024-10-30T14:03:05.141Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "RegisterForm.Designer.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\RegisterForm.Designer.cs",
               "RelativeDocumentMoniker": "Forms\\RegisterForm.Designer.cs",
@@ -237,7 +252,8 @@
               "RelativeToolTip": "Forms\\RegisterForm.Designer.cs",
               "ViewState": "AgIAAHsAAAAAAAAAAAAIwK0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-31T02:27:42.023Z"
+              "WhenOpened": "2024-10-31T02:27:42.023Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
