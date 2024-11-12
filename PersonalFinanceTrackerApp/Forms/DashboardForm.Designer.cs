@@ -103,51 +103,29 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelFooter.BringToFront();
         }
 
-        // Gradient Background for the Form
-        private void DashboardForm_Paint(object sender, PaintEventArgs e)
-        {
-            using (LinearGradientBrush brush = new LinearGradientBrush(this.ClientRectangle,
-                Color.FromArgb(60, 130, 230), Color.FromArgb(150, 200, 255), 45))
-            {
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
-            }
-        }
-
-        // Create a rounded Label with Shadow
+        // Utility method to create labels with consistent styling
         private Label CreateLabel(string text, Point location, Color textColor)
         {
-            Label label = new Label
+            return new Label
             {
                 Text = text,
                 Font = new Font("Segoe UI", 14F, FontStyle.Bold),
                 ForeColor = textColor,
-                BackColor = Color.FromArgb(70, 255, 255, 255),
+                BackColor = Color.Transparent,
                 Size = new Size(250, 40),
                 Location = location,
                 TextAlign = ContentAlignment.MiddleCenter
             };
-            label.Paint += (s, e) =>
-            {
-                using (var path = new GraphicsPath())
-                {
-                    path.AddRectangle(label.ClientRectangle);
-                    using (var brush = new SolidBrush(Color.FromArgb(50, Color.Black)))
-                    {
-                        e.Graphics.FillPath(brush, path);
-                    }
-                }
-            };
-            return label;
         }
 
-        // Create a stylized DataGridView with enhanced visibility
+        // Utility method to create styled DataGridView
         private DataGridView CreateDataGridView(Point location, Size size)
         {
             DataGridView dgv = new DataGridView
             {
                 Location = location,
                 Size = size,
-                BackgroundColor = Color.FromArgb(45, 45, 65),
+                BackgroundColor = Color.FromArgb(50, 50, 70),
                 ForeColor = Color.White,
                 BorderStyle = BorderStyle.None,
                 GridColor = Color.Gray,
@@ -167,12 +145,12 @@ namespace PersonalFinanceTrackerApp.Forms
                     SelectionBackColor = Color.FromArgb(100, 100, 180),
                     SelectionForeColor = Color.White
                 },
-                RowHeadersVisible = false // Hides row headers for a cleaner look
+                RowHeadersVisible = false
             };
             return dgv;
         }
 
-        // Create a button with color, rounded corners, hover effect, and event handling
+        // Utility method to create styled Buttons
         private Button CreateButton(string text, Point location, Color color)
         {
             Button button = new Button
