@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -19,38 +18,33 @@ namespace PersonalFinanceTrackerApp.Forms
         private Button btnAddIncome;
         private Button btnViewReports;
         private Panel panelFooter;
+        private PictureBox backgroundGif;
 
         private void InitializeComponent()
         {
-            this.panelHeader = new Panel();
-            this.lblTotalIncome = new Label();
-            this.lblTotalExpenses = new Label();
-            this.lblBudgetRemaining = new Label();
-            this.dgvExpenses = new DataGridView();
-            this.dgvIncome = new DataGridView();
-            this.chartOverview = new Chart();
-            this.btnAddExpense = new Button();
-            this.btnAddIncome = new Button();
-            this.btnViewReports = new Button();
-            this.panelFooter = new Panel();
+            // Initialize background GIF
+            this.backgroundGif = new PictureBox();
+            this.backgroundGif.ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif"; // Path to the GIF file
+            this.backgroundGif.SizeMode = PictureBoxSizeMode.StretchImage;
+            this.backgroundGif.Dock = DockStyle.Fill;
+            this.Controls.Add(this.backgroundGif);
+            this.backgroundGif.SendToBack(); // Ensure background is behind all controls
 
-            ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).BeginInit();
-
-            // Form Styling - Gradient Background
-            this.Paint += new PaintEventHandler(DashboardForm_Paint);
+            // Form Settings
             this.ClientSize = new Size(1000, 750);
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
 
-            // Panel Header
-            this.panelHeader.Size = new Size(1000, 100);
-            this.panelHeader.Dock = DockStyle.Top;
-            this.panelHeader.BackColor = Color.Transparent;
+            // Header Panel
+            this.panelHeader = new Panel
+            {
+                Size = new Size(1000, 100),
+                Dock = DockStyle.Top,
+                BackColor = Color.FromArgb(120, 40, 40, 40) // Semi-transparent dark color
+            };
 
-            // Labels in Header with Rounded, Shadowed Background
+            // Labels in Header
             this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LimeGreen);
             this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.Crimson);
             this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Gold);
@@ -60,36 +54,35 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
             this.Controls.Add(this.panelHeader);
 
-            // Chart Overview - Transparent Background
-            this.chartOverview.Location = new Point(30, 120);
-            this.chartOverview.Size = new Size(920, 300);
-            this.chartOverview.BackColor = Color.Transparent;
+            // Chart Overview
+            this.chartOverview = new Chart
+            {
+                Location = new Point(30, 130),
+                Size = new Size(920, 300),
+                BackColor = Color.FromArgb(150, 255, 255, 255) // Semi-transparent white background
+            };
             ChartArea chartArea = new ChartArea
             {
-                BackColor = Color.Transparent,
-                BorderWidth = 0
+                BackColor = Color.Transparent
             };
             this.chartOverview.ChartAreas.Add(chartArea);
-            Legend legend = new Legend
-            {
-                BackColor = Color.Transparent,
-                Font = new Font("Segoe UI", 10)
-            };
-            this.chartOverview.Legends.Add(legend);
             this.Controls.Add(this.chartOverview);
 
-            // Data Grid View Expenses and Income - Enhanced Styling
+            // Data Grid View Expenses and Income
             this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200));
             this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200));
             this.Controls.Add(this.dgvExpenses);
             this.Controls.Add(this.dgvIncome);
 
-            // Footer Panel with Rounded Buttons
-            this.panelFooter.Size = new Size(1000, 70);
-            this.panelFooter.Dock = DockStyle.Bottom;
-            this.panelFooter.BackColor = Color.Transparent;
+            // Footer Panel
+            this.panelFooter = new Panel
+            {
+                Size = new Size(1000, 70),
+                Dock = DockStyle.Bottom,
+                BackColor = Color.Transparent
+            };
 
-            // Add Expense, Add Income, and View Reports Buttons with Hover Effect and Event Handlers
+            // Buttons
             this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
             this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
             this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LimeGreen);
@@ -102,9 +95,12 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelFooter.Controls.Add(this.btnViewReports);
             this.Controls.Add(this.panelFooter);
 
-            ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).EndInit();
+            // Ensure all other controls are layered above the background
+            this.panelHeader.BringToFront();
+            this.chartOverview.BringToFront();
+            this.dgvExpenses.BringToFront();
+            this.dgvIncome.BringToFront();
+            this.panelFooter.BringToFront();
         }
 
         // Gradient Background for the Form
