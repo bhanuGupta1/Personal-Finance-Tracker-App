@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -19,75 +18,79 @@ namespace PersonalFinanceTrackerApp.Forms
         private Button btnAddIncome;
         private Button btnViewReports;
         private Panel panelFooter;
+        private PictureBox backgroundGif;
 
         private void InitializeComponent()
         {
-            this.panelHeader = new Panel();
-            this.lblTotalIncome = new Label();
-            this.lblTotalExpenses = new Label();
-            this.lblBudgetRemaining = new Label();
-            this.dgvExpenses = new DataGridView();
-            this.dgvIncome = new DataGridView();
-            this.chartOverview = new Chart();
-            this.btnAddExpense = new Button();
-            this.btnAddIncome = new Button();
-            this.btnViewReports = new Button();
-            this.panelFooter = new Panel();
+            // Initialize background GIF
+            this.backgroundGif = new PictureBox
+            {
+                ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif",
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Dock = DockStyle.Fill
+            };
+            this.Controls.Add(this.backgroundGif);
+            this.backgroundGif.SendToBack();
 
-            ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).BeginInit();
-
-            // Form Styling - Gradient Background
-            this.Paint += new PaintEventHandler(DashboardForm_Paint);
+            // Form Settings
             this.ClientSize = new Size(1000, 750);
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
 
-            // Panel Header
-            this.panelHeader.Size = new Size(1000, 100);
-            this.panelHeader.Dock = DockStyle.Top;
-            this.panelHeader.BackColor = Color.Transparent;
+            // Header Panel with a solid color
+            this.panelHeader = new Panel
+            {
+                Size = new Size(1000, 100),
+                Dock = DockStyle.Top,
+                BackColor = Color.FromArgb(60, 60, 85) // Dark solid color
+            };
 
-            // Labels in Header with Rounded, Shadowed Background
-            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LimeGreen);
-            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.Crimson);
-            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Gold);
+            // Labels in Header
+            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LightGreen);
+            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.IndianRed);
+            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Khaki);
 
             this.panelHeader.Controls.Add(this.lblTotalIncome);
             this.panelHeader.Controls.Add(this.lblTotalExpenses);
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
             this.Controls.Add(this.panelHeader);
 
-            // Chart Overview - Transparent Background
-            this.chartOverview.Location = new Point(30, 120);
-            this.chartOverview.Size = new Size(920, 300);
-            this.chartOverview.BackColor = Color.Transparent;
+            // Chart Overview with a solid background color
+            this.chartOverview = new Chart
+            {
+                Location = new Point(30, 130),
+                Size = new Size(920, 300),
+                BackColor = Color.FromArgb(70, 70, 90) // Solid color background
+            };
             ChartArea chartArea = new ChartArea
             {
                 BackColor = Color.Transparent,
-                BorderWidth = 0
+                AxisX = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } },
+                AxisY = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } }
             };
             this.chartOverview.ChartAreas.Add(chartArea);
-            Legend legend = new Legend
+            this.chartOverview.Legends.Add(new Legend
             {
                 BackColor = Color.Transparent,
+                ForeColor = Color.LightSkyBlue,
                 Font = new Font("Segoe UI", 10)
-            };
-            this.chartOverview.Legends.Add(legend);
+            });
             this.Controls.Add(this.chartOverview);
 
-            // Data Grid View Expenses and Income - Enhanced Styling
-            this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200));
-            this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200));
+            // Data Grid Views with solid background colors
+            this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200), Color.FromArgb(60, 60, 85));
+            this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200), Color.FromArgb(60, 60, 85));
             this.Controls.Add(this.dgvExpenses);
             this.Controls.Add(this.dgvIncome);
 
-            // Footer Panel with Rounded Buttons
-            this.panelFooter.Size = new Size(1000, 70);
-            this.panelFooter.Dock = DockStyle.Bottom;
-            this.panelFooter.BackColor = Color.Transparent;
+            // Footer Panel
+            this.panelFooter = new Panel
+            {
+                Size = new Size(1000, 70),
+                Dock = DockStyle.Bottom,
+                BackColor = Color.FromArgb(60, 60, 85)
+            };
 
             // Add Expense, Add Income, and View Reports Buttons with Hover Effect and Event Handlers
             this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
