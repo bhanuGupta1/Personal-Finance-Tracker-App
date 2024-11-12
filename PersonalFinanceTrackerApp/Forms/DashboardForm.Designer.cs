@@ -92,69 +92,48 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.FromArgb(60, 60, 85)
             };
 
-            // Add Expense, Add Income, and View Reports Buttons with Hover Effect and Event Handlers
-            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
-            this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
-            this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LimeGreen);
-            this.btnAddIncome.Click += new EventHandler(this.btnAddIncome_Click);
+            // Buttons with cohesive colors
+            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.IndianRed);
+            this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LightGreen);
             this.btnViewReports = CreateButton("View Reports", new Point(770, 15), Color.SteelBlue);
-            this.btnViewReports.Click += new EventHandler(this.btnViewReports_Click);
 
             this.panelFooter.Controls.Add(this.btnAddExpense);
             this.panelFooter.Controls.Add(this.btnAddIncome);
             this.panelFooter.Controls.Add(this.btnViewReports);
             this.Controls.Add(this.panelFooter);
 
-            ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvExpenses)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvIncome)).EndInit();
+            // Bring panels and controls to front
+            this.panelHeader.BringToFront();
+            this.chartOverview.BringToFront();
+            this.dgvExpenses.BringToFront();
+            this.dgvIncome.BringToFront();
+            this.panelFooter.BringToFront();
         }
 
-        // Gradient Background for the Form
-        private void DashboardForm_Paint(object sender, PaintEventArgs e)
-        {
-            using (LinearGradientBrush brush = new LinearGradientBrush(this.ClientRectangle,
-                Color.FromArgb(60, 130, 230), Color.FromArgb(150, 200, 255), 45))
-            {
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
-            }
-        }
-
-        // Create a rounded Label with Shadow
+        // Utility method to create labels with a cohesive color
         private Label CreateLabel(string text, Point location, Color textColor)
         {
-            Label label = new Label
+            return new Label
             {
                 Text = text,
                 Font = new Font("Segoe UI", 14F, FontStyle.Bold),
                 ForeColor = textColor,
-                BackColor = Color.FromArgb(70, 255, 255, 255),
+                BackColor = Color.Transparent,
                 Size = new Size(250, 40),
                 Location = location,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                Padding = new Padding(2),
             };
-            label.Paint += (s, e) =>
-            {
-                using (var path = new GraphicsPath())
-                {
-                    path.AddRectangle(label.ClientRectangle);
-                    using (var brush = new SolidBrush(Color.FromArgb(50, Color.Black)))
-                    {
-                        e.Graphics.FillPath(brush, path);
-                    }
-                }
-            };
-            return label;
         }
 
-        // Create a stylized DataGridView with enhanced visibility
-        private DataGridView CreateDataGridView(Point location, Size size)
+        // Utility method to create DataGridView with solid background color
+        private DataGridView CreateDataGridView(Point location, Size size, Color backgroundColor)
         {
             DataGridView dgv = new DataGridView
             {
                 Location = location,
                 Size = size,
-                BackgroundColor = Color.FromArgb(45, 45, 65),
+                BackgroundColor = backgroundColor,
                 ForeColor = Color.White,
                 BorderStyle = BorderStyle.None,
                 GridColor = Color.Gray,
@@ -162,39 +141,39 @@ namespace PersonalFinanceTrackerApp.Forms
                 ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                    BackColor = Color.FromArgb(60, 60, 85),
+                    BackColor = Color.FromArgb(70, 70, 90),
                     ForeColor = Color.White,
                     Alignment = DataGridViewContentAlignment.MiddleCenter
                 },
                 DefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 9F),
-                    BackColor = Color.FromArgb(50, 50, 70),
+                    BackColor = Color.FromArgb(80, 80, 90),
                     ForeColor = Color.White,
-                    SelectionBackColor = Color.FromArgb(100, 100, 180),
+                    SelectionBackColor = Color.FromArgb(100, 100, 110),
                     SelectionForeColor = Color.White
                 },
-                RowHeadersVisible = false // Hides row headers for a cleaner look
+                RowHeadersVisible = false
             };
             return dgv;
         }
 
-        // Create a button with color, rounded corners, hover effect, and event handling
-        private Button CreateButton(string text, Point location, Color color)
+        // Utility method to create buttons with cohesive colors
+        private Button CreateButton(string text, Point location, Color baseColor)
         {
             Button button = new Button
             {
                 Text = text,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = color,
+                BackColor = baseColor,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(150, 40),
                 Location = location
             };
             button.FlatAppearance.BorderSize = 0;
-            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(color, 0.2f);
-            button.MouseLeave += (s, e) => button.BackColor = color;
+            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(baseColor, 0.2f);
+            button.MouseLeave += (s, e) => button.BackColor = baseColor;
             return button;
         }
     }
