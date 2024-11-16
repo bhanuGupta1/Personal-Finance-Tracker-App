@@ -1,0 +1,20 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/PersonalFinanceTrackerApp/.vs/PersonalFinanceTrackerApp/v17/DocumentLayout.backup.json
+/PersonalFinanceTrackerApp/.vs/PersonalFinanceTrackerApp/v17/.suo
+/PersonalFinanceTrackerApp/.vs/PersonalFinanceTrackerApp/v17/DocumentLayout.json
+/PersonalFinanceTrackerApp/bin/Debug/PersonalFinanceTrackerApp.exe
+/PersonalFinanceTrackerApp/bin/Debug/PersonalFinanceTrackerApp.pdb
+/PersonalFinanceTrackerApp/Forms/RegisterForm.cs
+/PersonalFinanceTrackerApp/Forms/RegisterForm.Designer.cs
+/PersonalFinanceTrackerApp/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.csproj.AssemblyReference.cache
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.csproj.CoreCompileInputs.cache
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.csproj.FileListAbsolute.txt
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.csproj.GenerateResource.cache
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.exe
+/PersonalFinanceTrackerApp/obj/Debug/PersonalFinanceTrackerApp.pdb
+/.gitignore
+/.gitignore
