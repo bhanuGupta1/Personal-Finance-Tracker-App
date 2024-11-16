@@ -1,16 +1,22 @@
 ﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     partial class LoginForm
     {
         private System.ComponentModel.IContainer components = null;
-        private System.Windows.Forms.TextBox txtEmail;
-        private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.Button btnLogin;
-        private System.Windows.Forms.LinkLabel linkRegister;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Panel panelMain;
+        private TextBox txtEmail;
+        private TextBox txtPassword;
+        private Button btnLogin;
+        private LinkLabel linkRegister;
+        private LinkLabel linkForgotPassword;
+        private Label lblTitle;
+        private CheckBox chkRememberMe;
+        private Panel panelMain;
+        private PictureBox backgroundPictureBox;
 
         protected override void Dispose(bool disposing)
         {
@@ -23,100 +29,175 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            this.panelMain = new System.Windows.Forms.Panel();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnLogin = new System.Windows.Forms.Button();
-            this.linkRegister = new System.Windows.Forms.LinkLabel();
-            this.SuspendLayout();
+            // Load background image
+            string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
+            this.backgroundPictureBox = new PictureBox
+            {
+                Image = Image.FromFile(imagePath),
+                Dock = DockStyle.Fill,
+                SizeMode = PictureBoxSizeMode.StretchImage
+            };
+            this.Controls.Add(this.backgroundPictureBox);
 
-            // Form styling
-            this.ClientSize = new System.Drawing.Size(400, 300);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.BackColor = System.Drawing.Color.FromArgb(50, 50, 70);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            // Main Panel with shadow effect
+            this.panelMain = new Panel
+            {
+                BackColor = Color.FromArgb(200, 30, 30, 45),  // Semi-transparent dark overlay
+                Size = new Size(340, 320),
+                Location = new Point(30, 30)
+            };
+            this.panelMain.Paint += new PaintEventHandler(this.DrawPanelShadow);
+            this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // panelMain
-            this.panelMain.BackColor = System.Drawing.Color.FromArgb(30, 30, 45);
-            this.panelMain.Size = new System.Drawing.Size(340, 240);
-            this.panelMain.Location = new System.Drawing.Point(30, 30);
-            this.panelMain.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            // Title Label
+            this.lblTitle = new Label
+            {
+                Text = "Welcome Back!",
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(60, 20)
+            };
+
+            // Email TextBox with placeholder
+            this.txtEmail = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Email",
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
+                Location = new Point(40, 80),
+                Size = new Size(260, 23)
+            };
+            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
+            this.txtEmail.LostFocus += new EventHandler(this.AddText);
+
+            // Password TextBox with placeholder and masking
+            this.txtPassword = new TextBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.Gray,
+                Text = "Password",
+                BackColor = Color.FromArgb(60, 60, 80),
+                BorderStyle = BorderStyle.None,
+                Location = new Point(40, 120),
+                Size = new Size(260, 23)
+            };
+            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
+            this.txtPassword.LostFocus += new EventHandler(this.AddText);
+
+            // Remember Me Checkbox
+            this.chkRememberMe = new CheckBox
+            {
+                Text = "Remember Me",
+                Font = new Font("Segoe UI", 9F),
+                ForeColor = Color.FromArgb(80, 80, 100),
+                Location = new Point(40, 150),
+                AutoSize = true
+            };
+
+            // Login Button with hover effect
+            this.btnLogin = new Button
+            {
+                Text = "Login",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(100, 100, 180),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(260, 35),
+                Location = new Point(40, 180)
+            };
+            this.btnLogin.FlatAppearance.BorderSize = 0;
+            this.btnLogin.Click += new EventHandler(this.btnLogin_Click);
+            this.btnLogin.Paint += new PaintEventHandler(this.BtnLogin_Paint);
+            this.btnLogin.MouseEnter += (s, e) => this.btnLogin.BackColor = ControlPaint.Light(Color.FromArgb(100, 100, 180));
+            this.btnLogin.MouseLeave += (s, e) => this.btnLogin.BackColor = Color.FromArgb(100, 100, 180);
+
+            // Forgot Password LinkLabel
+            this.linkForgotPassword = new LinkLabel
+            {
+                Text = "Forgot Password?",
+                AutoSize = true,
+                LinkColor = Color.LightBlue,
+                Font = new Font("Segoe UI", 9F),
+                Location = new Point(200, 150)
+            };
+
+            // Register LinkLabel
+            this.linkRegister = new LinkLabel
+            {
+                Text = "New user? Register here",
+                AutoSize = true,
+                LinkColor = Color.LightBlue,
+                Font = new Font("Segoe UI", 9F),
+                Location = new Point(100, 225)
+            };
+            this.linkRegister.LinkClicked += new LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
+
+            // Add controls to panel
             this.panelMain.Controls.Add(this.lblTitle);
             this.panelMain.Controls.Add(this.txtEmail);
             this.panelMain.Controls.Add(this.txtPassword);
+            this.panelMain.Controls.Add(this.chkRememberMe);
             this.panelMain.Controls.Add(this.btnLogin);
+            this.panelMain.Controls.Add(this.linkForgotPassword);
             this.panelMain.Controls.Add(this.linkRegister);
-            this.Controls.Add(this.panelMain);
 
-            // lblTitle
-            this.lblTitle.Text = "Welcome Back!";
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Size = new System.Drawing.Size(200, 40);
-            this.lblTitle.Location = new System.Drawing.Point(70, 20);
-
-            // txtEmail (with placeholder workaround)
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtEmail.ForeColor = System.Drawing.Color.Gray;
-            this.txtEmail.Text = "Email";
-            this.txtEmail.GotFocus += new System.EventHandler(this.RemoveText);
-            this.txtEmail.LostFocus += new System.EventHandler(this.AddText);
-            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(60, 60, 80);
-            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtEmail.Size = new System.Drawing.Size(260, 25);
-            this.txtEmail.Location = new System.Drawing.Point(40, 80);
-            this.txtEmail.Padding = new System.Windows.Forms.Padding(8);
-
-            // txtPassword (with placeholder workaround)
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtPassword.ForeColor = System.Drawing.Color.Gray;
-            this.txtPassword.Text = "Password";
-            this.txtPassword.GotFocus += new System.EventHandler(this.RemoveText);
-            this.txtPassword.LostFocus += new System.EventHandler(this.AddText);
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(60, 60, 80);
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPassword.Size = new System.Drawing.Size(260, 25);
-            this.txtPassword.Location = new System.Drawing.Point(40, 120);
-            this.txtPassword.Padding = new System.Windows.Forms.Padding(8);
-
-            // btnLogin
-            this.btnLogin.Text = "Login";
-            this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(100, 100, 180);
-            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.Size = new System.Drawing.Size(260, 35);
-            this.btnLogin.Location = new System.Drawing.Point(40, 160);
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-
-            // linkRegister
-            this.linkRegister.Text = "New user? Register here";
-            this.linkRegister.AutoSize = true;
-            this.linkRegister.LinkColor = System.Drawing.Color.LightBlue;
-            this.linkRegister.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.linkRegister.Location = new System.Drawing.Point(110, 210);
-            this.linkRegister.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
-
-            this.ResumeLayout(false);
+            // LoginForm properties
+            this.ClientSize = new Size(400, 400);
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.Name = "LoginForm";
         }
 
-        // Placeholder text methods
+        // Draw shadow for the main panel
+        private void DrawPanelShadow(object sender, PaintEventArgs e)
+        {
+            Panel panel = sender as Panel;
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                path.AddRectangle(new Rectangle(panel.Location.X - 5, panel.Location.Y - 5, panel.Width + 10, panel.Height + 10));
+                using (PathGradientBrush brush = new PathGradientBrush(path))
+                {
+                    brush.CenterColor = Color.Gray;
+                    brush.SurroundColors = new Color[] { Color.Transparent };
+                    e.Graphics.FillPath(brush, path);
+                }
+            }
+        }
+
+        // Custom paint method for the Login button to add gradient background
+        private void BtnLogin_Paint(object sender, PaintEventArgs e)
+        {
+            Button button = sender as Button;
+            Rectangle rect = new Rectangle(0, 0, button.Width, button.Height);
+
+            // Draw the gradient background
+            using (LinearGradientBrush brush = new LinearGradientBrush(rect, Color.FromArgb(90, 90, 180), Color.FromArgb(120, 120, 210), LinearGradientMode.Vertical))
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+
+            // Draw the text on top of the gradient
+            TextRenderer.DrawText(e.Graphics, button.Text, button.Font, rect, button.ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        // Placeholder management for Email and Password text fields
         private void RemoveText(object sender, EventArgs e)
         {
-            var textBox = sender as System.Windows.Forms.TextBox;
+            var textBox = sender as TextBox;
             if (textBox.Text == "Email" || textBox.Text == "Password")
             {
                 textBox.Text = "";
-                textBox.ForeColor = System.Drawing.Color.White;
-                if (textBox == txtPassword) textBox.PasswordChar = '•'; // Only set PasswordChar for txtPassword
+                textBox.ForeColor = Color.White;
+                if (textBox == txtPassword) textBox.PasswordChar = '•';
             }
         }
 
         private void AddText(object sender, EventArgs e)
         {
-            var textBox = sender as System.Windows.Forms.TextBox;
+            var textBox = sender as TextBox;
             if (string.IsNullOrWhiteSpace(textBox.Text))
             {
                 if (textBox == txtEmail)
@@ -126,9 +207,9 @@ namespace PersonalFinanceTrackerApp.Forms
                 else if (textBox == txtPassword)
                 {
                     textBox.Text = "Password";
-                    textBox.PasswordChar = '\0'; // Clear PasswordChar when showing placeholder
+                    textBox.PasswordChar = '\0';
                 }
-                textBox.ForeColor = System.Drawing.Color.Gray;
+                textBox.ForeColor = Color.Gray;
             }
         }
     }
