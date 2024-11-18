@@ -1,6 +1,11 @@
 ﻿using System;
+using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using PersonalFinanceTrackerApp.Data;
+using PersonalFinanceTrackerApp.Models;
+using System.IO;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
@@ -9,10 +14,59 @@ namespace PersonalFinanceTrackerApp.Forms
         public ReportsForm()
         {
             InitializeComponent();
+            Load += ReportsForm_Load;
         }
 
         private void ReportsForm_Load(object sender, EventArgs e)
         {
+            LoadReportData();
+            UpdateCharts();
+        }
+
+        private void LoadReportData()
+        {
+            // Load income and expense data from files
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
+
+            // Calculate totals
+            decimal totalIncome = incomes.Sum(i => i.Amount);
+            decimal totalExpenses = expenses.Sum(e => e.Amount);
+            decimal netBalance = totalIncome - totalExpenses;
+
+            // Update labels with summary values
+            lblTotalIncome.Text = $"Total Income: {totalIncome:C}";
+            lblTotalExpenses.Text = $"Total Expenses: {totalExpenses:C}";
+            lblNetBalance.Text = $"Net Balance: {netBalance:C}";
+
+            // Bind data to data grids
+            dgvExpenses.DataSource = expenses;
+            dgvIncome.DataSource = incomes;
+        }
+
+        private void UpdateCharts()
+        {
+            // Load income and expense data from files
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
+
+            // Clear previous series
+            pieChart.Series.Clear();
+            lineChart.Series.Clear();
+
+            // Pie Chart for Income vs Expenses
+            Series pieSeries = new Series("IncomeExpenseRatio")
+            {
+                ChartType = SeriesChartType.Pie
+            };
+            pieSeries.Points.AddXY("Income", incomes.Sum(i => i.Amount));
+            pieSeries.Points.AddXY("Expenses", expenses.Sum(e => e.Amount));
+            pieChart.Series.Add(pieSeries);
+
+            // Line Chart for trend over time
+            Series incomeSeries = new Series("Income")
+            {
+                ChartType = SeriesChartType.Line,
             // Load reports data if needed
         }
     }
