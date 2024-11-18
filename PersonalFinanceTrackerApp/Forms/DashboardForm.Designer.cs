@@ -7,61 +7,95 @@ namespace PersonalFinanceTrackerApp.Forms
 {
     partial class DashboardForm
     {
+        private Panel mainPanel;
         private Panel panelHeader;
+        private Panel panelSummary;
+        private Panel panelFooter;
         private Label lblTotalIncome;
         private Label lblTotalExpenses;
         private Label lblBudgetRemaining;
         private DataGridView dgvExpenses;
         private DataGridView dgvIncome;
         private Chart chartOverview;
+        private Chart pieChart;
         private Button btnAddExpense;
         private Button btnAddIncome;
         private Button btnViewReports;
-        private Panel panelFooter;
+        private Button btnToggleTheme;
         private PictureBox backgroundGif;
 
         private void InitializeComponent()
         {
-            // Initialize background GIF
-            this.backgroundGif = new PictureBox
-            {
-                ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif",
-                SizeMode = PictureBoxSizeMode.StretchImage,
-                Dock = DockStyle.Fill
-            };
-            this.Controls.Add(this.backgroundGif);
-            this.backgroundGif.SendToBack();
-
-            // Form Settings
-            this.ClientSize = new Size(1000, 750);
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            // Set up form properties
+            this.ClientSize = new Size(1200, 800);
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
 
-            // Header Panel with a solid color
+            // Initialize background GIF
+            this.backgroundGif = new PictureBox
+            {
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Dock = DockStyle.Fill,
+                ImageLocation = System.IO.Path.Combine(Application.StartupPath, "Background.gif")
+            };
+            if (!System.IO.File.Exists(this.backgroundGif.ImageLocation))
+            {
+                MessageBox.Show("Background GIF file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                this.Controls.Add(this.backgroundGif);
+                this.backgroundGif.SendToBack();
+            }
+
+            // Main Panel
+            this.mainPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.Transparent
+            };
+            this.Controls.Add(this.mainPanel);
+            this.mainPanel.BringToFront();
+
+            // Header Panel
             this.panelHeader = new Panel
             {
-                Size = new Size(1000, 100),
-                Dock = DockStyle.Top,
-                BackColor = Color.FromArgb(60, 60, 85) // Dark solid color
+                Size = new Size(1150, 100),
+                Location = new Point(25, 20),
+                BackColor = Color.FromArgb(85, 85, 95)
             };
+            this.mainPanel.Controls.Add(this.panelHeader);
 
             // Labels in Header
-            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LightGreen);
-            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.IndianRed);
-            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Khaki);
+            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LimeGreen);
+            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.Crimson);
+            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Gold);
 
             this.panelHeader.Controls.Add(this.lblTotalIncome);
             this.panelHeader.Controls.Add(this.lblTotalExpenses);
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
-            this.Controls.Add(this.panelHeader);
 
-            // Chart Overview with a solid background color
+            // Toggle Theme Button
+            this.btnToggleTheme = CreateButton("Toggle Theme", new Point(950, 35), Color.Gray);
+            this.btnToggleTheme.Click += new EventHandler(BtnToggleTheme_Click);
+            this.panelHeader.Controls.Add(this.btnToggleTheme);
+
+            // Summary Panel
+            this.panelSummary = new Panel
+            {
+                Size = new Size(1150, 100),
+                Location = new Point(25, 130),
+                BackColor = Color.FromArgb(85, 85, 95)
+            };
+            this.mainPanel.Controls.Add(this.panelSummary);
+
+            // Chart Overview
             this.chartOverview = new Chart
             {
-                Location = new Point(30, 130),
-                Size = new Size(920, 300),
-                BackColor = Color.FromArgb(70, 70, 90) // Solid color background
+                Location = new Point(30, 250),
+                Size = new Size(560, 300),
+                BackColor = Color.FromArgb(80, 80, 90)
             };
             ChartArea chartArea = new ChartArea
             {
@@ -76,7 +110,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.LightSkyBlue,
                 Font = new Font("Segoe UI", 10)
             });
-            this.Controls.Add(this.chartOverview);
+            this.mainPanel.Controls.Add(this.chartOverview);
 
             // Data Grid Views with solid background colors
             this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200), Color.FromArgb(60, 60, 85));
