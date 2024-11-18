@@ -38,7 +38,7 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "background.jpg"))
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "login_background.jpg"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 

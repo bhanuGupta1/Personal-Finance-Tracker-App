@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -10,17 +11,19 @@ namespace PersonalFinanceTrackerApp.Forms
     public partial class DashboardForm : Form
     {
         private decimal monthlyBudget = 1000m;
+        private bool isDarkMode = true; // Default theme
 
         public DashboardForm()
         {
             InitializeComponent();
-            Load += DashboardForm_Load; // Only one Load event handler assignment
+            Load += DashboardForm_Load;
         }
 
         private void DashboardForm_Load(object sender, EventArgs e)
         {
             LoadDashboardData();
             UpdateChart();
+            ApplyTheme(); // Apply initial theme on load
         }
 
         private void LoadDashboardData()
@@ -90,12 +93,36 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void btnViewReports_Click(object sender, EventArgs e)
         {
-            // Open the report viewing form (if available)
-            // new ReportForm().ShowDialog(); // Uncomment if you have a ReportForm
+            // Placeholder for report viewing functionality
+        }
 
-            // Optionally, refresh dashboard data after viewing reports
-            LoadDashboardData();
-            UpdateChart();
+        private void BtnToggleTheme_Click(object sender, EventArgs e)
+        {
+            isDarkMode = !isDarkMode;
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            Color backgroundColor = isDarkMode ? Color.FromArgb(70, 70, 85) : Color.FromArgb(245, 245, 245);
+            Color panelColor = isDarkMode ? Color.FromArgb(85, 85, 95) : Color.FromArgb(230, 230, 230);
+            Color textColor = isDarkMode ? Color.LightGray : Color.DarkSlateGray;
+
+            mainPanel.BackColor = backgroundColor;
+            panelHeader.BackColor = panelColor;
+            panelSummary.BackColor = panelColor;
+            panelFooter.BackColor = panelColor;
+
+            lblTotalIncome.ForeColor = textColor;
+            lblTotalExpenses.ForeColor = textColor;
+            lblBudgetRemaining.ForeColor = textColor;
+            btnToggleTheme.BackColor = isDarkMode ? Color.DarkGray : Color.LightGray;
+            btnToggleTheme.ForeColor = textColor;
+
+            dgvExpenses.BackgroundColor = panelColor;
+            dgvIncome.BackgroundColor = panelColor;
+            chartOverview.BackColor = panelColor;
+            pieChart.BackColor = panelColor;
         }
     }
 }

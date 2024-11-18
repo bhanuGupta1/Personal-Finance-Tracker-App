@@ -34,3 +34,21 @@ C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\Pe
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Personal.8FB55B74.Up2Date
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.exe.config
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.exe
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.pdb
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\bin\Debug\Newtonsoft.Json.dll
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\bin\Debug\Newtonsoft.Json.xml
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.AssemblyReference.cache
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.DashboardForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ExpenseForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.LoginForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.IncomeForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.RegisterForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ReportsForm.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Properties.Resources.resources
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.GenerateResource.cache
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.CoreCompileInputs.cache
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\Personal.8FB55B74.Up2Date
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
+C:\Users\ts775\OneDrive\Desktop\New folder\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb

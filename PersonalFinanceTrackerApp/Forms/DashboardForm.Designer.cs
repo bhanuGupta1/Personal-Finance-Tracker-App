@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -7,31 +8,46 @@ namespace PersonalFinanceTrackerApp.Forms
 {
     partial class DashboardForm
     {
+        private Panel mainPanel;
         private Panel panelHeader;
+        private Panel panelSummary;
+        private Panel panelFooter;
         private Label lblTotalIncome;
         private Label lblTotalExpenses;
         private Label lblBudgetRemaining;
         private DataGridView dgvExpenses;
         private DataGridView dgvIncome;
         private Chart chartOverview;
+        private Chart pieChart;
         private Button btnAddExpense;
         private Button btnAddIncome;
         private Button btnViewReports;
-        private Panel panelFooter;
+        private Button btnToggleTheme;
         private PictureBox backgroundGif;
 
         private void InitializeComponent()
         {
-            // Initialize background GIF
-            this.backgroundGif = new PictureBox();
-            this.backgroundGif.ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif"; // Path to the GIF file
-            this.backgroundGif.SizeMode = PictureBoxSizeMode.StretchImage;
-            this.backgroundGif.Dock = DockStyle.Fill;
+            // Initialize Background GIF
+            this.backgroundGif = new PictureBox
+            {
+                ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif",
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Dock = DockStyle.Fill
+            };
             this.Controls.Add(this.backgroundGif);
-            this.backgroundGif.SendToBack(); // Ensure background is behind all controls
+            this.backgroundGif.SendToBack();
+
+            // Main Panel Setup
+            this.mainPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.FromArgb(70, 70, 85) // Dark color that complements the background
+            };
+            this.Controls.Add(this.mainPanel);
+            this.mainPanel.BringToFront();
 
             // Form Settings
-            this.ClientSize = new Size(1000, 750);
+            this.WindowState = FormWindowState.Maximized;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
@@ -39,71 +55,107 @@ namespace PersonalFinanceTrackerApp.Forms
             // Header Panel
             this.panelHeader = new Panel
             {
-                Size = new Size(1000, 100),
-                Dock = DockStyle.Top,
-                BackColor = Color.FromArgb(120, 40, 40, 40) // Semi-transparent dark color
+                Size = new Size(1150, 100),
+                Location = new Point(25, 20),
+                BackColor = Color.FromArgb(85, 85, 95)
             };
+            this.mainPanel.Controls.Add(this.panelHeader);
 
-            // Labels in Header
-            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LimeGreen);
-            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(350, 35), Color.Crimson);
-            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(670, 35), Color.Gold);
-
+            // Labels in Header for Budget Summary
+            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LightGreen);
+            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(400, 35), Color.IndianRed);
+            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(800, 35), Color.Khaki);
             this.panelHeader.Controls.Add(this.lblTotalIncome);
             this.panelHeader.Controls.Add(this.lblTotalExpenses);
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
-            this.Controls.Add(this.panelHeader);
 
-            // Chart Overview
+            // Light/Dark Mode Toggle Button
+            this.btnToggleTheme = CreateButton("Toggle Theme", new Point(980, 35), Color.Gray);
+            this.btnToggleTheme.Click += BtnToggleTheme_Click;
+            this.panelHeader.Controls.Add(this.btnToggleTheme);
+
+            // Summary Panel
+            this.panelSummary = new Panel
+            {
+                Size = new Size(1150, 100),
+                Location = new Point(25, 130),
+                BackColor = Color.FromArgb(85, 85, 95),
+            };
+            this.mainPanel.Controls.Add(this.panelSummary);
+
+            // Overview Chart
             this.chartOverview = new Chart
             {
-                Location = new Point(30, 130),
-                Size = new Size(920, 300),
-                BackColor = Color.FromArgb(150, 255, 255, 255) // Semi-transparent white background
+                Location = new Point(30, 250),
+                Size = new Size(560, 300),
+                BackColor = Color.FromArgb(80, 80, 90)
             };
             ChartArea chartArea = new ChartArea
             {
-                BackColor = Color.Transparent
+                BackColor = Color.Transparent,
+                AxisX = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } },
+                AxisY = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } }
             };
             this.chartOverview.ChartAreas.Add(chartArea);
-            this.Controls.Add(this.chartOverview);
+            this.chartOverview.Legends.Add(new Legend
+            {
+                BackColor = Color.Transparent,
+                ForeColor = Color.LightSkyBlue,
+                Font = new Font("Segoe UI", 10)
+            });
+            this.mainPanel.Controls.Add(this.chartOverview);
 
-            // Data Grid View Expenses and Income
-            this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200));
-            this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200));
-            this.Controls.Add(this.dgvExpenses);
-            this.Controls.Add(this.dgvIncome);
+            // Pie Chart for Income vs Expenses
+            this.pieChart = new Chart
+            {
+                Location = new Point(600, 250),
+                Size = new Size(560, 300),
+                BackColor = Color.FromArgb(80, 80, 90)
+            };
+            ChartArea pieArea = new ChartArea
+            {
+                BackColor = Color.Transparent
+            };
+            this.pieChart.ChartAreas.Add(pieArea);
+            Series pieSeries = new Series
+            {
+                ChartType = SeriesChartType.Pie,
+                Name = "IncomeExpenseRatio"
+            };
+            pieSeries.Points.AddXY("Income", 70); // Sample data
+            pieSeries.Points.AddXY("Expenses", 30);
+            this.pieChart.Series.Add(pieSeries);
+            this.mainPanel.Controls.Add(this.pieChart);
+
+            // Data Grid Views
+            this.dgvExpenses = CreateDataGridView(new Point(30, 580), new Size(560, 180), Color.FromArgb(85, 85, 100));
+            this.dgvIncome = CreateDataGridView(new Point(590, 580), new Size(560, 180), Color.FromArgb(85, 85, 100));
+            this.mainPanel.Controls.Add(this.dgvExpenses);
+            this.mainPanel.Controls.Add(this.dgvIncome);
 
             // Footer Panel
             this.panelFooter = new Panel
             {
-                Size = new Size(1000, 70),
-                Dock = DockStyle.Bottom,
-                BackColor = Color.Transparent
+                Size = new Size(1150, 60),
+                Location = new Point(25, 770),
+                BackColor = Color.FromArgb(85, 85, 95),
+                Dock = DockStyle.Bottom
             };
+            this.mainPanel.Controls.Add(this.panelFooter);
 
-            // Buttons
-            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
-            this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
-            this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LimeGreen);
-            this.btnAddIncome.Click += new EventHandler(this.btnAddIncome_Click);
-            this.btnViewReports = CreateButton("View Reports", new Point(770, 15), Color.SteelBlue);
-            this.btnViewReports.Click += new EventHandler(this.btnViewReports_Click);
+            // Footer Buttons
+            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 10), Color.IndianRed);
+            this.btnAddExpense.Click += btnAddExpense_Click;
+            this.btnAddIncome = CreateButton("Add Income", new Point(500, 10), Color.LightGreen);
+            this.btnAddIncome.Click += btnAddIncome_Click;
+            this.btnViewReports = CreateButton("View Reports", new Point(920, 10), Color.SteelBlue);
+            this.btnViewReports.Click += btnViewReports_Click;
 
             this.panelFooter.Controls.Add(this.btnAddExpense);
             this.panelFooter.Controls.Add(this.btnAddIncome);
             this.panelFooter.Controls.Add(this.btnViewReports);
-            this.Controls.Add(this.panelFooter);
-
-            // Ensure all other controls are layered above the background
-            this.panelHeader.BringToFront();
-            this.chartOverview.BringToFront();
-            this.dgvExpenses.BringToFront();
-            this.dgvIncome.BringToFront();
-            this.panelFooter.BringToFront();
         }
 
-        // Utility method to create labels with consistent styling
         private Label CreateLabel(string text, Point location, Color textColor)
         {
             return new Label
@@ -111,21 +163,18 @@ namespace PersonalFinanceTrackerApp.Forms
                 Text = text,
                 Font = new Font("Segoe UI", 14F, FontStyle.Bold),
                 ForeColor = textColor,
-                BackColor = Color.Transparent,
-                Size = new Size(250, 40),
                 Location = location,
-                TextAlign = ContentAlignment.MiddleCenter
+                AutoSize = true
             };
         }
 
-        // Utility method to create styled DataGridView
-        private DataGridView CreateDataGridView(Point location, Size size)
+        private DataGridView CreateDataGridView(Point location, Size size, Color backgroundColor)
         {
-            DataGridView dgv = new DataGridView
+            return new DataGridView
             {
                 Location = location,
                 Size = size,
-                BackgroundColor = Color.FromArgb(50, 50, 70),
+                BackgroundColor = backgroundColor,
                 ForeColor = Color.White,
                 BorderStyle = BorderStyle.None,
                 GridColor = Color.Gray,
@@ -133,39 +182,35 @@ namespace PersonalFinanceTrackerApp.Forms
                 ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                    BackColor = Color.FromArgb(60, 60, 85),
-                    ForeColor = Color.White,
-                    Alignment = DataGridViewContentAlignment.MiddleCenter
+                    BackColor = backgroundColor,
+                    ForeColor = Color.White
                 },
                 DefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 9F),
-                    BackColor = Color.FromArgb(50, 50, 70),
+                    BackColor = backgroundColor,
                     ForeColor = Color.White,
-                    SelectionBackColor = Color.FromArgb(100, 100, 180),
-                    SelectionForeColor = Color.White
+                    SelectionBackColor = Color.FromArgb(120, 100, 100, 180)
                 },
                 RowHeadersVisible = false
             };
-            return dgv;
         }
 
-        // Utility method to create styled Buttons
-        private Button CreateButton(string text, Point location, Color color)
+        private Button CreateButton(string text, Point location, Color baseColor)
         {
             Button button = new Button
             {
                 Text = text,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = color,
+                BackColor = baseColor,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(150, 40),
                 Location = location
             };
             button.FlatAppearance.BorderSize = 0;
-            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(color, 0.2f);
-            button.MouseLeave += (s, e) => button.BackColor = color;
+            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(baseColor, 0.2f);
+            button.MouseLeave += (s, e) => button.BackColor = baseColor;
             return button;
         }
     }
