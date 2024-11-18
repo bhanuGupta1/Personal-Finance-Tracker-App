@@ -67,7 +67,54 @@ namespace PersonalFinanceTrackerApp.Forms
             Series incomeSeries = new Series("Income")
             {
                 ChartType = SeriesChartType.Line,
-            // Load reports data if needed
+                XValueType = ChartValueType.Date
+            };
+            Series expenseSeries = new Series("Expenses")
+            {
+                ChartType = SeriesChartType.Line,
+                XValueType = ChartValueType.Date
+            };
+
+            foreach (var income in incomes)
+            {
+                incomeSeries.Points.AddXY(income.Date, income.Amount);
+            }
+            foreach (var expense in expenses)
+            {
+                expenseSeries.Points.AddXY(expense.Date, expense.Amount);
+            }
+            lineChart.Series.Add(incomeSeries);
+            lineChart.Series.Add(expenseSeries);
+        }
+
+        private void btnExportToCSV_Click(object sender, EventArgs e)
+        {
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
+
+            using (SaveFileDialog sfd = new SaveFileDialog() { Filter = "CSV file|*.csv", FileName = "FinanceReport.csv" })
+            {
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    using (StreamWriter sw = new StreamWriter(sfd.FileName))
+                    {
+                        sw.WriteLine("Income Report");
+                        sw.WriteLine("Date,Amount,Source");
+                        foreach (var income in incomes)
+                        {
+                            sw.WriteLine($"{income.Date},{income.Amount},{income.Source}");
+                        }
+
+                        sw.WriteLine("\nExpense Report");
+                        sw.WriteLine("Date,Amount,Category");
+                        foreach (var expense in expenses)
+                        {
+                            sw.WriteLine($"{expense.Date},{expense.Amount},{expense.Category}");
+                        }
+                    }
+                    MessageBox.Show("Report exported successfully.", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
         }
     }
 }
