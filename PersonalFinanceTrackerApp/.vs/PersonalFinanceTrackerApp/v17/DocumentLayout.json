@@ -115,7 +115,7 @@
               "RelativeDocumentMoniker": "Forms\\DashboardForm.Designer.cs",
               "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.Designer.cs",
               "RelativeToolTip": "Forms\\DashboardForm.Designer.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAAwCYAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAwDwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-30T14:12:47.727Z",
               "IsPinned": true,
@@ -124,6 +124,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
