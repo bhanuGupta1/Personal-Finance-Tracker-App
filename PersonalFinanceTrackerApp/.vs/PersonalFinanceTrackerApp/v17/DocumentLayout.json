@@ -3,34 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|PersonalFinanceTrackerApp||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\forms\\onboardingform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\models\\onboardingdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\models\\onboardingdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:models\\onboardingdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\onboardingtestprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:onboardingtestprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\bhanu\u0027s repo\\personalfinancetrackerapp\\||{B270807C-D8C6-49EB-8EBE-8E8D566637A1}|5e9a8ac2-4f34-4521-858f-4c248ba31532"
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\forms\\onboardingform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\onboardingform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -40,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -59,59 +57,50 @@
               "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PersonalFinanceTrackerApp",
-              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp.csproj",
-              "RelativeDocumentMoniker": "PersonalFinanceTrackerApp.csproj",
-              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp.csproj",
-              "RelativeToolTip": "PersonalFinanceTrackerApp.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2024-11-17T00:48:37.214Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "OnboardingForm.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.Designer.cs",
-              "RelativeDocumentMoniker": "Forms\\OnboardingForm.Designer.cs",
-              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.Designer.cs",
-              "RelativeToolTip": "Forms\\OnboardingForm.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-17T00:30:50.638Z",
-              "EditorCaption": ""
+              "DocumentIndex": 4,
+              "Title": "packages.config",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\packages.config",
+              "RelativeDocumentMoniker": "packages.config",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\packages.config",
+              "RelativeToolTip": "packages.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2024-11-17T01:19:16.293Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "OnboardingForm.cs",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.cs",
               "RelativeDocumentMoniker": "Forms\\OnboardingForm.cs",
               "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.cs",
               "RelativeToolTip": "Forms\\OnboardingForm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAcAAAATAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-17T00:03:14.879Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "OnboardingData.cs",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Models\\OnboardingData.cs",
               "RelativeDocumentMoniker": "Models\\OnboardingData.cs",
               "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Models\\OnboardingData.cs",
               "RelativeToolTip": "Models\\OnboardingData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-16T23:58:27.303Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "OnboardingForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.cs",
               "RelativeDocumentMoniker": "Forms\\OnboardingForm.cs",
@@ -123,20 +112,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "OnboardingTestProgram.cs",
-              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\OnboardingTestProgram.cs",
-              "RelativeDocumentMoniker": "OnboardingTestProgram.cs",
-              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\OnboardingTestProgram.cs",
-              "RelativeToolTip": "OnboardingTestProgram.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-17T00:25:23.458Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -144,7 +120,32 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:03:41.069Z",
+              "WhenOpened": "2024-10-30T14:03:41.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OnboardingTestProgram.cs",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\OnboardingTestProgram.cs",
+              "RelativeDocumentMoniker": "OnboardingTestProgram.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\OnboardingTestProgram.cs",
+              "RelativeToolTip": "OnboardingTestProgram.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-17T01:13:28.042Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OnboardingForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\OnboardingForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\Bhanu\u0027s Repo\\PersonalFinanceTrackerApp\\Forms\\OnboardingForm.Designer.cs",
+              "RelativeToolTip": "Forms\\OnboardingForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-17T00:30:50.638Z",
               "EditorCaption": ""
             }
           ]
