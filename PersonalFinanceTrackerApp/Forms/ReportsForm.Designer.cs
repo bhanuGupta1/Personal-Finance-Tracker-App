@@ -63,8 +63,64 @@ namespace PersonalFinanceTrackerApp.Forms
             this.dgvExpenses = CreateDataGridView(new Point(30, 400), new Size(500, 300));
             this.Controls.Add(this.dgvExpenses);
 
-            ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).EndInit();
-            this.ResumeLayout(false);
+            // DataGridView for Income
+            this.dgvIncome = CreateDataGridView(new Point(550, 400), new Size(500, 300));
+            this.Controls.Add(this.dgvIncome);
+
+            // Export to CSV Button
+            this.btnExportToCSV = new Button
+            {
+                Text = "Export to CSV",
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.SteelBlue,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(150, 40),
+                Location = new Point(1000, 20)
+            };
+            this.btnExportToCSV.FlatAppearance.BorderSize = 0;
+            this.btnExportToCSV.Click += new EventHandler(this.btnExportToCSV_Click);
+            this.Controls.Add(this.btnExportToCSV);
+        }
+
+        private Label CreateLabel(string text, Point location, Color color)
+        {
+            return new Label
+            {
+                Text = text,
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                ForeColor = color,
+                Location = location,
+                AutoSize = true
+            };
+        }
+
+        private DataGridView CreateDataGridView(Point location, Size size)
+        {
+            return new DataGridView
+            {
+                Location = location,
+                Size = size,
+                BackgroundColor = Color.FromArgb(50, 50, 70),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                GridColor = Color.Gray,
+                EnableHeadersVisualStyles = false,
+                ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                    BackColor = Color.FromArgb(60, 60, 85),
+                    ForeColor = Color.White
+                },
+                DefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 9F),
+                    BackColor = Color.FromArgb(50, 50, 70),
+                    ForeColor = Color.White,
+                    SelectionBackColor = Color.FromArgb(100, 100, 180)
+                },
+                RowHeadersVisible = false
+            };
         }
     }
 }
