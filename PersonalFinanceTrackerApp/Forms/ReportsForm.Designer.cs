@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -6,54 +7,61 @@ namespace PersonalFinanceTrackerApp.Forms
 {
     partial class ReportsForm
     {
-        private Chart chartOverview;
-        private Label lblTitle;
-        private Panel panelHeader;
+        private Label lblTotalIncome;
+        private Label lblTotalExpenses;
+        private Label lblNetBalance;
+        private DataGridView dgvExpenses;
+        private DataGridView dgvIncome;
+        private Chart pieChart;
+        private Chart lineChart;
+        private Button btnExportToCSV;
 
         private void InitializeComponent()
         {
-            // Initialize components
-            this.chartOverview = new Chart();
-            this.lblTitle = new Label();
-            this.panelHeader = new Panel();
-
-            // ChartArea Setup
-            ChartArea chartArea = new ChartArea("MainChart");
-            chartArea.AxisX.Title = "Date";
-            chartArea.AxisX.TitleFont = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            chartArea.AxisY.Title = "Amount";
-            chartArea.AxisY.TitleFont = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.chartOverview.ChartAreas.Add(chartArea);
-
-            // Panel Header Configuration
-            this.panelHeader.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.panelHeader.Dock = DockStyle.Top;
-            this.panelHeader.Size = new System.Drawing.Size(800, 60);
-            this.panelHeader.Controls.Add(this.lblTitle);
-
-            // Title Label Configuration
-            this.lblTitle.Text = "Financial Overview";
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(20, 15);
-
-            // Chart Overview Configuration
-            this.chartOverview.BackColor = System.Drawing.Color.FromArgb(45, 45, 65);
-            this.chartOverview.Location = new System.Drawing.Point(12, 80);
-            this.chartOverview.Size = new System.Drawing.Size(760, 350);
-            this.chartOverview.TabIndex = 0;
-            this.chartOverview.Text = "chartOverview";
-
-            // ReportsForm Configuration
-            this.BackColor = System.Drawing.Color.FromArgb(40, 40, 55);
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.chartOverview);
-            this.Controls.Add(this.panelHeader);
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.ClientSize = new Size(1200, 800);
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.Name = "ReportsForm";
-            this.Text = "Reports";
-            this.Load += new System.EventHandler(this.ReportsForm_Load);
+            this.Text = "Finance Reports";
+
+            // Summary Labels
+            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 20), Color.LimeGreen);
+            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(300, 20), Color.Crimson);
+            this.lblNetBalance = CreateLabel("Net Balance: $0", new Point(600, 20), Color.Gold);
+
+            this.Controls.Add(this.lblTotalIncome);
+            this.Controls.Add(this.lblTotalExpenses);
+            this.Controls.Add(this.lblNetBalance);
+
+            // Pie Chart for Income vs Expenses
+            this.pieChart = new Chart
+            {
+                Location = new Point(30, 70),
+                Size = new Size(500, 300),
+                BackColor = Color.Transparent
+            };
+            ChartArea pieArea = new ChartArea { BackColor = Color.Transparent };
+            this.pieChart.ChartAreas.Add(pieArea);
+            this.Controls.Add(this.pieChart);
+
+            // Line Chart for trend over time
+            this.lineChart = new Chart
+            {
+                Location = new Point(550, 70),
+                Size = new Size(600, 300),
+                BackColor = Color.Transparent
+            };
+            ChartArea lineArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
+                AxisX = { LabelStyle = { ForeColor = Color.Gray }, MajorGrid = { LineColor = Color.LightGray } },
+                AxisY = { LabelStyle = { ForeColor = Color.Gray }, MajorGrid = { LineColor = Color.LightGray } }
+            };
+            this.lineChart.ChartAreas.Add(lineArea);
+            this.Controls.Add(this.lineChart);
+
+            // DataGridView for Expenses
+            this.dgvExpenses = CreateDataGridView(new Point(30, 400), new Size(500, 300));
+            this.Controls.Add(this.dgvExpenses);
 
             ((System.ComponentModel.ISupportInitialize)(this.chartOverview)).EndInit();
             this.ResumeLayout(false);
