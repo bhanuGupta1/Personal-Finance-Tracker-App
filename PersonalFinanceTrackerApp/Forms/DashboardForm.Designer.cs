@@ -112,39 +112,54 @@ namespace PersonalFinanceTrackerApp.Forms
             });
             this.mainPanel.Controls.Add(this.chartOverview);
 
-            // Data Grid Views with solid background colors
-            this.dgvExpenses = CreateDataGridView(new Point(30, 450), new Size(450, 200), Color.FromArgb(60, 60, 85));
-            this.dgvIncome = CreateDataGridView(new Point(500, 450), new Size(450, 200), Color.FromArgb(60, 60, 85));
-            this.Controls.Add(this.dgvExpenses);
-            this.Controls.Add(this.dgvIncome);
+            // Pie Chart for Income vs Expenses
+            this.pieChart = new Chart
+            {
+                Location = new Point(600, 250),
+                Size = new Size(560, 300),
+                BackColor = Color.FromArgb(80, 80, 90)
+            };
+            ChartArea pieArea = new ChartArea { BackColor = Color.Transparent };
+            this.pieChart.ChartAreas.Add(pieArea);
+            Series pieSeries = new Series
+            {
+                ChartType = SeriesChartType.Pie,
+                Name = "IncomeExpenseRatio"
+            };
+            pieSeries.Points.AddXY("Income", 70); // Sample data
+            pieSeries.Points.AddXY("Expenses", 30);
+            this.pieChart.Series.Add(pieSeries);
+            this.mainPanel.Controls.Add(this.pieChart);
+
+            // Data Grid Views
+            this.dgvExpenses = CreateDataGridView(new Point(30, 580), new Size(560, 180), Color.FromArgb(85, 85, 100));
+            this.dgvIncome = CreateDataGridView(new Point(600, 580), new Size(560, 180), Color.FromArgb(85, 85, 100));
+            this.mainPanel.Controls.Add(this.dgvExpenses);
+            this.mainPanel.Controls.Add(this.dgvIncome);
 
             // Footer Panel
             this.panelFooter = new Panel
             {
-                Size = new Size(1000, 70),
-                Dock = DockStyle.Bottom,
-                BackColor = Color.FromArgb(60, 60, 85)
+                Size = new Size(1150, 70),
+                Location = new Point(25, 770),
+                BackColor = Color.FromArgb(85, 85, 95),
+                Dock = DockStyle.Bottom
             };
+            this.mainPanel.Controls.Add(this.panelFooter);
 
-            // Buttons with cohesive colors
-            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.IndianRed);
-            this.btnAddIncome = CreateButton("Add Income", new Point(425, 15), Color.LightGreen);
-            this.btnViewReports = CreateButton("View Reports", new Point(770, 15), Color.SteelBlue);
+            // Footer Buttons
+            this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
+            this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
+            this.btnAddIncome = CreateButton("Add Income", new Point(500, 15), Color.LimeGreen);
+            this.btnAddIncome.Click += new EventHandler(this.btnAddIncome_Click);
+            this.btnViewReports = CreateButton("View Reports", new Point(920, 15), Color.SteelBlue);
+            this.btnViewReports.Click += new EventHandler(this.btnViewReports_Click);
 
             this.panelFooter.Controls.Add(this.btnAddExpense);
             this.panelFooter.Controls.Add(this.btnAddIncome);
             this.panelFooter.Controls.Add(this.btnViewReports);
-            this.Controls.Add(this.panelFooter);
-
-            // Bring panels and controls to front
-            this.panelHeader.BringToFront();
-            this.chartOverview.BringToFront();
-            this.dgvExpenses.BringToFront();
-            this.dgvIncome.BringToFront();
-            this.panelFooter.BringToFront();
         }
 
-        // Utility method to create labels with a cohesive color
         private Label CreateLabel(string text, Point location, Color textColor)
         {
             return new Label
@@ -152,18 +167,14 @@ namespace PersonalFinanceTrackerApp.Forms
                 Text = text,
                 Font = new Font("Segoe UI", 14F, FontStyle.Bold),
                 ForeColor = textColor,
-                BackColor = Color.Transparent,
-                Size = new Size(250, 40),
                 Location = location,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Padding = new Padding(2),
+                AutoSize = true
             };
         }
 
-        // Utility method to create DataGridView with solid background color
         private DataGridView CreateDataGridView(Point location, Size size, Color backgroundColor)
         {
-            DataGridView dgv = new DataGridView
+            return new DataGridView
             {
                 Location = location,
                 Size = size,
@@ -175,24 +186,20 @@ namespace PersonalFinanceTrackerApp.Forms
                 ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                    BackColor = Color.FromArgb(70, 70, 90),
-                    ForeColor = Color.White,
-                    Alignment = DataGridViewContentAlignment.MiddleCenter
+                    BackColor = backgroundColor,
+                    ForeColor = Color.White
                 },
                 DefaultCellStyle = new DataGridViewCellStyle
                 {
                     Font = new Font("Segoe UI", 9F),
-                    BackColor = Color.FromArgb(80, 80, 90),
+                    BackColor = backgroundColor,
                     ForeColor = Color.White,
-                    SelectionBackColor = Color.FromArgb(100, 100, 110),
-                    SelectionForeColor = Color.White
+                    SelectionBackColor = Color.FromArgb(120, 100, 100, 180)
                 },
                 RowHeadersVisible = false
             };
-            return dgv;
         }
 
-        // Utility method to create buttons with cohesive colors
         private Button CreateButton(string text, Point location, Color baseColor)
         {
             Button button = new Button
