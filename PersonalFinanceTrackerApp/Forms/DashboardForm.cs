@@ -17,63 +17,110 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             InitializeComponent();
             Load += DashboardForm_Load;
+            Resize += DashboardForm_Resize; // Ensure dynamic resizing for the loading GIF
         }
 
         private void DashboardForm_Load(object sender, EventArgs e)
         {
-            LoadDashboardData();
-            UpdateChart();
-            ApplyTheme(); // Apply initial theme on load
+            StartLoadingGif(); // Start the loading animation
+            try
+            {
+                LoadDashboardData();
+                UpdateChart();
+            }
+            finally
+            {
+                StopLoadingGif(); // Stop the loading animation
+            }
+            ApplyTheme(); // Apply the initial theme on load
+        }
+
+        private void DashboardForm_Resize(object sender, EventArgs e)
+        {
+            CenterLoadingGif(); // Adjust the position of the loading GIF on resize
         }
 
         private void LoadDashboardData()
         {
-            var expenses = DataHandler.LoadData<Expense>("expenses.json");
-            var incomes = DataHandler.LoadData<Income>("incomes.json");
+            try
+            {
+                var expenses = DataHandler.LoadData<Expense>("expenses.json");
+                var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-            decimal totalIncome = incomes.Sum(i => i.Amount);
-            decimal totalExpenses = expenses.Sum(e => e.Amount);
-            decimal budgetRemaining = monthlyBudget - totalExpenses;
+                decimal totalIncome = incomes.Sum(i => i.Amount);
+                decimal totalExpenses = expenses.Sum(e => e.Amount);
+                decimal budgetRemaining = monthlyBudget - totalExpenses;
 
-            lblTotalIncome.Text = $"Total Income: {totalIncome:C}";
-            lblTotalExpenses.Text = $"Total Expenses: {totalExpenses:C}";
-            lblBudgetRemaining.Text = budgetRemaining >= 0
-                ? $"Budget Remaining: {budgetRemaining:C}"
-                : "Budget Exceeded!";
+                lblTotalIncome.Text = $"Total Income: {totalIncome:C}";
+                lblTotalExpenses.Text = $"Total Expenses: {totalExpenses:C}";
+                lblBudgetRemaining.Text = budgetRemaining >= 0
+                    ? $"Budget Remaining: {budgetRemaining:C}"
+                    : "Budget Exceeded!";
 
-            dgvExpenses.DataSource = expenses;
-            dgvIncome.DataSource = incomes;
+                dgvExpenses.DataSource = expenses;
+                dgvIncome.DataSource = incomes;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void UpdateChart()
         {
-            chartOverview.Series.Clear();
-
-            var incomeSeries = new Series("Income")
+            try
             {
-                ChartType = SeriesChartType.Line,
-                XValueType = ChartValueType.Date
-            };
-            var expensesSeries = new Series("Expenses")
-            {
-                ChartType = SeriesChartType.Line,
-                XValueType = ChartValueType.Date
-            };
+                // Load data for incomes and expenses
+                var expenses = DataHandler.LoadData<Expense>("expenses.json");
+                var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-            chartOverview.Series.Add(incomeSeries);
-            chartOverview.Series.Add(expensesSeries);
+                // Clear previous data in the chart
+                if (chartOverview != null)
+                {
+                    chartOverview.Series.Clear();
 
-            var expenses = DataHandler.LoadData<Expense>("expenses.json");
-            var incomes = DataHandler.LoadData<Income>("incomes.json");
+                    var incomeSeries = new Series("Income")
+                    {
+                        ChartType = SeriesChartType.Line,
+                        XValueType = ChartValueType.Date
+                    };
+                    var expensesSeries = new Series("Expenses")
+                    {
+                        ChartType = SeriesChartType.Line,
+                        XValueType = ChartValueType.Date
+                    };
 
-            foreach (var income in incomes)
-            {
-                incomeSeries.Points.AddXY(income.Date, income.Amount);
+                    chartOverview.Series.Add(incomeSeries);
+                    chartOverview.Series.Add(expensesSeries);
+
+                    foreach (var income in incomes)
+                    {
+                        incomeSeries.Points.AddXY(income.Date, income.Amount);
+                    }
+
+                    foreach (var expense in expenses)
+                    {
+                        expensesSeries.Points.AddXY(expense.Date, expense.Amount);
+                    }
+                }
+
+                // Update Pie Chart
+                if (pieChart != null)
+                {
+                    pieChart.Series.Clear();
+                    var pieSeries = new Series
+                    {
+                        ChartType = SeriesChartType.Pie,
+                        Name = "IncomeExpenseRatio"
+                    };
+                    pieSeries.Points.AddXY("Income", incomes.Sum(i => i.Amount));
+                    pieSeries.Points.AddXY("Expenses", expenses.Sum(e => e.Amount));
+                    pieChart.Series.Add(pieSeries);
+                }
             }
-
-            foreach (var expense in expenses)
+            catch (Exception ex)
             {
-                expensesSeries.Points.AddXY(expense.Date, expense.Amount);
+                MessageBox.Show($"Error updating charts: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -93,8 +140,12 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void btnViewReports_Click(object sender, EventArgs e)
         {
-            // Placeholder for report viewing functionality
+            using (var reportsForm = new ReportsForm())
+            {
+                reportsForm.ShowDialog();
+            }
         }
+
 
         private void BtnToggleTheme_Click(object sender, EventArgs e)
         {
@@ -121,8 +172,40 @@ namespace PersonalFinanceTrackerApp.Forms
 
             dgvExpenses.BackgroundColor = panelColor;
             dgvIncome.BackgroundColor = panelColor;
-            chartOverview.BackColor = panelColor;
-            pieChart.BackColor = panelColor;
+            if (chartOverview != null)
+                chartOverview.BackColor = panelColor;
+            if (pieChart != null)
+                pieChart.BackColor = panelColor;
+        }
+
+        private void StartLoadingGif()
+        {
+            if (loadingGif != null)
+            {
+                loadingGif.Visible = true;
+                CenterLoadingGif();
+            }
+        }
+
+        private void StopLoadingGif()
+        {
+            if (loadingGif != null)
+            {
+                loadingGif.Visible = false;
+                loadingGif.SendToBack();
+            }
+        }
+
+        private void CenterLoadingGif()
+        {
+            if (loadingGif != null)
+            {
+                loadingGif.Location = new Point(
+                    (this.ClientSize.Width - loadingGif.Width) / 2,
+                    (this.ClientSize.Height - loadingGif.Height) / 2
+                );
+                loadingGif.BringToFront(); // Keep it on top
+            }
         }
     }
 }

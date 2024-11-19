@@ -28,5 +28,11 @@
     "Category": "Grocery",
     "Amount": 100.0,
     "Date": "2024-11-11T14:38:16.5151785+13:00"
+  },
+  {
+    "Id": "ae4d18ba-a89f-43f3-a6a7-2184301a14fb",
+    "Category": "Car Payment",
+    "Amount": 200.0,
+    "Date": "2025-02-13T15:44:21"
   }
 ]

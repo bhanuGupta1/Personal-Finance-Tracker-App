@@ -3,5 +3,10 @@
     "Email": "Bhanu",
     "PasswordHash": "9dcbda748f32d315eac6e1d997c2e85a786597b626dc003ec5f14ab977d02a05",
     "Role": "User"
+  },
+  {
+    "Email": "Rishi",
+    "PasswordHash": "46e472606f91bd498eb2e7e926e4e33a1e61e47b9cf5ae5b3585f4a19220cef3",
+    "Role": "User"
   }
 ]

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -24,24 +23,43 @@ namespace PersonalFinanceTrackerApp.Forms
         private Button btnViewReports;
         private Button btnToggleTheme;
         private PictureBox backgroundGif;
+        private PictureBox loadingGif;
 
         private void InitializeComponent()
         {
             // Initialize Background GIF
             this.backgroundGif = new PictureBox
             {
-                ImageLocation = "starfall-night-sky-mountains-aesthetic-gif-preview-desktop-wallpaper.gif",
+                ImageLocation = "Background.gif", // Path relative to bin\Debug
                 SizeMode = PictureBoxSizeMode.StretchImage,
                 Dock = DockStyle.Fill
             };
+            if (!System.IO.File.Exists(backgroundGif.ImageLocation))
+            {
+                MessageBox.Show("Background GIF not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             this.Controls.Add(this.backgroundGif);
             this.backgroundGif.SendToBack();
+
+            // Initialize Loading GIF
+            this.loadingGif = new PictureBox
+            {
+                ImageLocation = "Loading.gif", // Path relative to bin\Debug
+                SizeMode = PictureBoxSizeMode.AutoSize,
+                BackColor = Color.Transparent,
+                Visible = false // Initially hidden
+            };
+            if (!System.IO.File.Exists(loadingGif.ImageLocation))
+            {
+                MessageBox.Show("Loading GIF not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            this.Controls.Add(this.loadingGif);
 
             // Main Panel Setup
             this.mainPanel = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(70, 70, 85) // Dark color that complements the background
+                BackColor = Color.FromArgb(70, 70, 85)
             };
             this.Controls.Add(this.mainPanel);
             this.mainPanel.BringToFront();
@@ -69,7 +87,7 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelHeader.Controls.Add(this.lblTotalExpenses);
             this.panelHeader.Controls.Add(this.lblBudgetRemaining);
 
-            // Light/Dark Mode Toggle Button
+            // Toggle Theme Button
             this.btnToggleTheme = CreateButton("Toggle Theme", new Point(980, 35), Color.Gray);
             this.btnToggleTheme.Click += BtnToggleTheme_Click;
             this.panelHeader.Controls.Add(this.btnToggleTheme);
@@ -79,7 +97,7 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Size = new Size(1150, 100),
                 Location = new Point(25, 130),
-                BackColor = Color.FromArgb(85, 85, 95),
+                BackColor = Color.FromArgb(85, 85, 95)
             };
             this.mainPanel.Controls.Add(this.panelSummary);
 

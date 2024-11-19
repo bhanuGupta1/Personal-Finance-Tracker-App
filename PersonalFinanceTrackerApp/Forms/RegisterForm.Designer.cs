@@ -24,16 +24,17 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
+            // Initialize components container
             this.components = new System.ComponentModel.Container();
 
-            // Set form properties for full-screen
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            // Configure form properties for a seamless full-screen experience
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
+            this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
             this.BackColor = Color.Black;
 
-            // Background image
+            // Set up background image for enhanced UI
             this.backgroundPictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
@@ -42,50 +43,50 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Main panel
+            // Create main container panel with semi-transparent background
             this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(200, 30, 30, 45),
-                Size = new Size(400, 400),
+                BackColor = Color.FromArgb(200, 30, 30, 50),
+                Size = new Size(420, 420),
                 Location = new Point(
-                    (this.ClientSize.Width - 400) / 2,
-                    (this.ClientSize.Height - 400) / 2
+                    (this.ClientSize.Width - 420) / 2,
+                    (this.ClientSize.Height - 420) / 2
                 )
             };
             this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // Title label
+            // Add title label with improved styling
             this.lblTitle = new Label
             {
-                Text = "Create Account",
-                Font = new Font("Segoe UI", 20F, FontStyle.Bold),
+                Text = "Sign Up Now",
+                Font = new Font("Segoe UI", 22F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Size = new Size(300, 50),
-                Location = new Point((this.panelMain.Width - 300) / 2, 20),
+                Size = new Size(320, 50),
+                Location = new Point((this.panelMain.Width - 320) / 2, 20),
                 TextAlign = ContentAlignment.MiddleCenter
             };
             this.panelMain.Controls.Add(this.lblTitle);
 
-            // Email textbox
+            // Add email input field with placeholder text
             this.txtEmail = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
-                ForeColor = Color.Gray,
-                Text = "Email",
-                BackColor = Color.FromArgb(60, 60, 80),
+                ForeColor = Color.LightGray,
+                Text = "Enter your email",
+                BackColor = Color.FromArgb(60, 60, 85),
                 BorderStyle = BorderStyle.FixedSingle,
                 Size = new Size(300, 30),
                 Location = new Point((this.panelMain.Width - 300) / 2, 100)
             };
             this.panelMain.Controls.Add(this.txtEmail);
 
-            // Password textbox
+            // Add password input field with visibility toggle option
             this.txtPassword = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
-                ForeColor = Color.Gray,
-                Text = "Password",
-                BackColor = Color.FromArgb(60, 60, 80),
+                ForeColor = Color.LightGray,
+                Text = "Enter your password",
+                BackColor = Color.FromArgb(60, 60, 85),
                 BorderStyle = BorderStyle.FixedSingle,
                 Size = new Size(300, 30),
                 Location = new Point((this.panelMain.Width - 300) / 2, 160),
@@ -93,13 +94,13 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.panelMain.Controls.Add(this.txtPassword);
 
-            // Register button
+            // Add a stylized Register button
             this.btnRegister = new Button
             {
-                Text = "Register",
+                Text = "Register Now",
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = Color.FromArgb(90, 90, 180),
+                BackColor = Color.FromArgb(100, 100, 200),
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(300, 40),
                 Location = new Point((this.panelMain.Width - 300) / 2, 220)
