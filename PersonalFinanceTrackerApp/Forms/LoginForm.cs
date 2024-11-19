@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using PersonalFinanceTrackerApp.Data;
@@ -10,39 +11,100 @@ namespace PersonalFinanceTrackerApp.Forms
     {
         public LoginForm()
         {
-            InitializeComponent(); // Initialize UI components from the Designer file
+            InitializeComponent();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string email = txtEmail.Text;
-            string password = txtPassword.Text;
-            string hashedPassword = User.HashPassword(password);
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Text.Trim();
+
+            if (string.IsNullOrEmpty(email) || email == "Email")
+            {
+                MessageBox.Show("Please enter a valid email.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtEmail.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(password) || password == "Password")
+            {
+                MessageBox.Show("Please enter a password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtPassword.Focus();
+                return;
+            }
 
             var users = DataHandler.LoadUsers();
-            var user = users.FirstOrDefault(u => u.Email == email && u.PasswordHash == hashedPassword);
 
+            var user = users.FirstOrDefault(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase)
+                                                 && u.PasswordHash == User.HashPassword(password));
             if (user != null)
             {
-                MessageBox.Show("Login successful!");
+                MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 new DashboardForm().Show();
                 this.Hide();
             }
             else
             {
-                MessageBox.Show("Invalid credentials. Please try again.");
+                MessageBox.Show("Invalid email or password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Focus();
+            }
+        }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+            txtEmail.Text = "Email";
+            txtEmail.ForeColor = Color.Gray;
+
+            txtPassword.Text = "Password";
+            txtPassword.ForeColor = Color.Gray;
+            txtPassword.PasswordChar = '\0'; // Unmasked for placeholder
+
+            // Attach focus events for placeholders
+            txtEmail.GotFocus += RemovePlaceholderText;
+            txtEmail.LostFocus += AddPlaceholderText;
+
+            txtPassword.GotFocus += RemovePlaceholderText;
+            txtPassword.LostFocus += AddPlaceholderText;
+        }
+
+        private void RemovePlaceholderText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (textBox.Text == "Email" || textBox.Text == "Password")
+            {
+                textBox.Text = "";
+                textBox.ForeColor = Color.White;
+
+                if (textBox == txtPassword)
+                {
+                    txtPassword.PasswordChar = '•'; // Mask password
+                }
+            }
+        }
+
+        private void AddPlaceholderText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                if (textBox == txtEmail)
+                {
+                    textBox.Text = "Email";
+                }
+                else if (textBox == txtPassword)
+                {
+                    textBox.Text = "Password";
+                    txtPassword.PasswordChar = '\0'; // Unmask for placeholder
+                }
+                textBox.ForeColor = Color.Gray;
             }
         }
 
         private void linkRegister_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            new RegisterForm().Show();
+            var registerForm = new RegisterForm();
+            registerForm.Show();
             this.Hide();
-        }
-
-        private void LoginForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
