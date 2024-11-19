@@ -34,3 +34,7 @@ C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\Pe
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Personal.8FB55B74.Up2Date
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
+C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.ForgotPasswordForm.resources
+C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.MediaPlayer.dll
+C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.WMPLib.dll
+C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.ResolveComReference.cache
