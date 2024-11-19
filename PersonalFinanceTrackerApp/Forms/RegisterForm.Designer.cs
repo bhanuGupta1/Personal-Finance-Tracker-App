@@ -6,11 +6,11 @@ namespace PersonalFinanceTrackerApp.Forms
     partial class RegisterForm
     {
         private System.ComponentModel.IContainer components = null;
-        private TextBox txtEmail;
-        private TextBox txtPassword;
-        private Button btnRegister;
-        private Label lblTitle;
-        private Panel panelMain;
+        private TextBox emailTextBox;
+        private TextBox passwordTextBox;
+        private Button registerButton;
+        private Label titleLabel;
+        private Panel mainPanel;
         private PictureBox backgroundPictureBox;
 
         protected override void Dispose(bool disposing)
@@ -27,87 +27,87 @@ namespace PersonalFinanceTrackerApp.Forms
             // Initialize components container
             this.components = new System.ComponentModel.Container();
 
-            // Configure form properties for a seamless full-screen experience
+            // Configure form for full-screen mode
             this.AutoScaleMode = AutoScaleMode.Font;
             this.ClientSize = new Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
             this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
             this.BackColor = Color.Black;
 
-            // Set up background image for enhanced UI
+            // Add a background image to the form
             this.backgroundPictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "login_background.jpg"))
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "register_background.jpg"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Create main container panel with semi-transparent background
-            this.panelMain = new Panel
+            // Main panel with updated background transparency and alignment
+            this.mainPanel = new Panel
             {
-                BackColor = Color.FromArgb(200, 30, 30, 50),
-                Size = new Size(420, 420),
+                BackColor = Color.FromArgb(220, 35, 35, 50),
+                Size = new Size(430, 430),
                 Location = new Point(
-                    (this.ClientSize.Width - 420) / 2,
-                    (this.ClientSize.Height - 420) / 2
+                    (this.ClientSize.Width - 430) / 2,
+                    (this.ClientSize.Height - 430) / 2
                 )
             };
-            this.backgroundPictureBox.Controls.Add(this.panelMain);
+            this.backgroundPictureBox.Controls.Add(this.mainPanel);
 
-            // Add title label with improved styling
-            this.lblTitle = new Label
+            // Title label with updated text alignment
+            this.titleLabel = new Label
             {
-                Text = "Sign Up Now",
+                Text = "Register Account",
                 Font = new Font("Segoe UI", 22F, FontStyle.Bold),
-                ForeColor = Color.White,
+                ForeColor = Color.WhiteSmoke,
                 Size = new Size(320, 50),
-                Location = new Point((this.panelMain.Width - 320) / 2, 20),
+                Location = new Point((this.mainPanel.Width - 320) / 2, 25),
                 TextAlign = ContentAlignment.MiddleCenter
             };
-            this.panelMain.Controls.Add(this.lblTitle);
+            this.mainPanel.Controls.Add(this.titleLabel);
 
-            // Add email input field with placeholder text
-            this.txtEmail = new TextBox
+            // Email input field with refined placeholder text
+            this.emailTextBox = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.LightGray,
-                Text = "Enter your email",
-                BackColor = Color.FromArgb(60, 60, 85),
+                Text = "Enter email address",
+                BackColor = Color.FromArgb(65, 65, 90),
                 BorderStyle = BorderStyle.FixedSingle,
-                Size = new Size(300, 30),
-                Location = new Point((this.panelMain.Width - 300) / 2, 100)
+                Size = new Size(310, 30),
+                Location = new Point((this.mainPanel.Width - 310) / 2, 110)
             };
-            this.panelMain.Controls.Add(this.txtEmail);
+            this.mainPanel.Controls.Add(this.emailTextBox);
 
-            // Add password input field with visibility toggle option
-            this.txtPassword = new TextBox
+            // Password input field with enhanced background
+            this.passwordTextBox = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.LightGray,
                 Text = "Enter your password",
-                BackColor = Color.FromArgb(60, 60, 85),
+                BackColor = Color.FromArgb(65, 65, 90),
                 BorderStyle = BorderStyle.FixedSingle,
-                Size = new Size(300, 30),
-                Location = new Point((this.panelMain.Width - 300) / 2, 160),
+                Size = new Size(310, 30),
+                Location = new Point((this.mainPanel.Width - 310) / 2, 170),
                 UseSystemPasswordChar = false
             };
-            this.panelMain.Controls.Add(this.txtPassword);
+            this.mainPanel.Controls.Add(this.passwordTextBox);
 
-            // Add a stylized Register button
-            this.btnRegister = new Button
+            // Register button with additional hover effects
+            this.registerButton = new Button
             {
-                Text = "Register Now",
+                Text = "Sign Up",
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = Color.FromArgb(100, 100, 200),
+                BackColor = Color.FromArgb(100, 100, 220),
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(300, 40),
-                Location = new Point((this.panelMain.Width - 300) / 2, 220)
+                Size = new Size(310, 45),
+                Location = new Point((this.mainPanel.Width - 310) / 2, 240)
             };
-            this.btnRegister.FlatAppearance.BorderSize = 0;
-            this.btnRegister.Click += btnRegister_Click;
-            this.panelMain.Controls.Add(this.btnRegister);
+            this.registerButton.FlatAppearance.BorderSize = 0;
+            this.registerButton.Click += registerButton_Click;
+            this.mainPanel.Controls.Add(this.registerButton);
         }
     }
 }
