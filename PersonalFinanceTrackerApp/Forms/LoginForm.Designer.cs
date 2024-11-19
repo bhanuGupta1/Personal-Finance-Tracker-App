@@ -1,6 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
@@ -11,12 +9,10 @@ namespace PersonalFinanceTrackerApp.Forms
         private TextBox txtEmail;
         private TextBox txtPassword;
         private Button btnLogin;
-        private LinkLabel linkRegister;
-        private LinkLabel linkForgotPassword;
         private Label lblTitle;
-        private CheckBox chkRememberMe;
         private Panel panelMain;
         private PictureBox backgroundPictureBox;
+        private LinkLabel linkRegister;
 
         protected override void Dispose(bool disposing)
         {
@@ -29,79 +25,80 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Load background image
-            string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
+            this.components = new System.ComponentModel.Container();
+
+            // Set form properties
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.WindowState = FormWindowState.Maximized;
+            this.BackColor = Color.Black;
+
+            // Background image
             this.backgroundPictureBox = new PictureBox
             {
-                Image = Image.FromFile(imagePath),
                 Dock = DockStyle.Fill,
-                SizeMode = PictureBoxSizeMode.StretchImage
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "login_background.jpg"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Main Panel with shadow effect
+            // Main panel
             this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(200, 30, 30, 45),  // Semi-transparent dark overlay
-                Size = new Size(340, 320),
-                Location = new Point(30, 30)
+                BackColor = Color.FromArgb(200, 30, 30, 45),
+                Size = new Size(400, 400),
+                Location = new Point(
+                    (this.ClientSize.Width - 400) / 2,
+                    (this.ClientSize.Height - 400) / 2
+                )
             };
-            this.panelMain.Paint += new PaintEventHandler(this.DrawPanelShadow);
             this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // Title Label
+            // Title label
             this.lblTitle = new Label
             {
-                Text = "Welcome Back!",
-                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                Text = "Login",
+                Font = new Font("Segoe UI", 20F, FontStyle.Bold),
                 ForeColor = Color.White,
-                AutoSize = true,
-                Location = new Point(60, 20)
+                Size = new Size(300, 50),
+                Location = new Point((this.panelMain.Width - 300) / 2, 20),
+                TextAlign = ContentAlignment.MiddleCenter
             };
+            this.panelMain.Controls.Add(this.lblTitle);
 
-            // Email TextBox with placeholder
+            // Email textbox
             this.txtEmail = new TextBox
             {
-                Font = new Font("Segoe UI", 10F),
+                Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.Gray,
                 Text = "Email",
                 BackColor = Color.FromArgb(60, 60, 80),
-                BorderStyle = BorderStyle.None,
-                Location = new Point(40, 80),
-                Size = new Size(260, 23)
+                BorderStyle = BorderStyle.FixedSingle,
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 100)
             };
-            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
-            this.txtEmail.LostFocus += new EventHandler(this.AddText);
+            this.panelMain.Controls.Add(this.txtEmail);
 
-            // Password TextBox with placeholder and masking
+            // Password textbox
             this.txtPassword = new TextBox
             {
-                Font = new Font("Segoe UI", 10F),
+                Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.Gray,
                 Text = "Password",
                 BackColor = Color.FromArgb(60, 60, 80),
-                BorderStyle = BorderStyle.None,
-                Location = new Point(40, 120),
-                Size = new Size(260, 23)
+                BorderStyle = BorderStyle.FixedSingle,
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 160),
+                UseSystemPasswordChar = false // Placeholder visible initially
             };
-            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
-            this.txtPassword.LostFocus += new EventHandler(this.AddText);
+            this.panelMain.Controls.Add(this.txtPassword);
 
-            // Remember Me Checkbox
-            this.chkRememberMe = new CheckBox
-            {
-                Text = "Remember Me",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = Color.FromArgb(80, 80, 100),
-                Location = new Point(40, 150),
-                AutoSize = true
-            };
-
-            // Login Button with hover effect
+            // Login button
             this.btnLogin = new Button
             {
                 Text = "Login",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
                 BackColor = Color.FromArgb(100, 100, 180),
                 FlatStyle = FlatStyle.Flat,
