@@ -1,6 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
@@ -26,86 +24,88 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Load the background image from the application's folder
-            string imagePath = System.IO.Path.Combine(Application.StartupPath, "login_background.jpg");
+            this.components = new System.ComponentModel.Container();
+
+            // Set form properties
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.WindowState = FormWindowState.Maximized;
+            this.BackColor = Color.Black;
+
+            // Background image
             this.backgroundPictureBox = new PictureBox
             {
-                Image = Image.FromFile(imagePath),
                 Dock = DockStyle.Fill,
-                SizeMode = PictureBoxSizeMode.StretchImage
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "Login_background.jpg"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Main Panel with semi-transparent background, rounded corners, and shadow
+            // Main panel
             this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(200, 30, 30, 45), // Semi-transparent dark overlay
-                Size = new Size(340, 280),
-                Location = new Point(30, 30),
+                BackColor = Color.FromArgb(200, 30, 30, 45),
+                Size = new Size(400, 400),
+                Location = new Point(
+                    (this.ClientSize.Width - 400) / 2,
+                    (this.ClientSize.Height - 400) / 2
+                )
             };
-            this.panelMain.Paint += new PaintEventHandler(this.PanelMain_Paint);
             this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // Title Label
+            // Title label
             this.lblTitle = new Label
             {
                 Text = "Create Account",
-                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 20F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(60, 20),
-                Size = new Size(220, 40),
+                Size = new Size(300, 50),
+                Location = new Point((this.panelMain.Width - 300) / 2, 20),
                 TextAlign = ContentAlignment.MiddleCenter
             };
+            this.panelMain.Controls.Add(this.lblTitle);
 
-            // Email TextBox with placeholder
+            // Email textbox
             this.txtEmail = new TextBox
             {
-                Font = new Font("Segoe UI", 10F),
+                Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.Gray,
                 Text = "Email",
                 BackColor = Color.FromArgb(60, 60, 80),
-                BorderStyle = BorderStyle.None,
-                Location = new Point(40, 80),
-                Size = new Size(260, 23)
+                BorderStyle = BorderStyle.FixedSingle,
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 100)
             };
-            this.txtEmail.GotFocus += new EventHandler(this.RemoveText);
-            this.txtEmail.LostFocus += new EventHandler(this.AddText);
+            this.panelMain.Controls.Add(this.txtEmail);
 
-            // Password TextBox with placeholder and password masking
+            // Password textbox
             this.txtPassword = new TextBox
             {
-                Font = new Font("Segoe UI", 10F),
+                Font = new Font("Segoe UI", 12F),
                 ForeColor = Color.Gray,
                 Text = "Password",
                 BackColor = Color.FromArgb(60, 60, 80),
-                BorderStyle = BorderStyle.None,
-                Location = new Point(40, 120),
-                Size = new Size(260, 23)
+                BorderStyle = BorderStyle.FixedSingle,
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 160),
+                UseSystemPasswordChar = false
             };
-            this.txtPassword.GotFocus += new EventHandler(this.RemoveText);
-            this.txtPassword.LostFocus += new EventHandler(this.AddText);
+            this.panelMain.Controls.Add(this.txtPassword);
 
-            // Register Button with gradient background and hover effect
+            // Register button
             this.btnRegister = new Button
             {
                 Text = "Register",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = Color.FromArgb(100, 100, 180),
+                BackColor = Color.FromArgb(90, 90, 180),
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(260, 35),
-                Location = new Point(40, 160)
+                Size = new Size(300, 40),
+                Location = new Point((this.panelMain.Width - 300) / 2, 220)
             };
             this.btnRegister.FlatAppearance.BorderSize = 0;
-            this.btnRegister.Click += new EventHandler(this.btnRegister_Click);
-            this.btnRegister.Paint += new PaintEventHandler(this.BtnRegister_Paint);
-            this.btnRegister.MouseEnter += (s, e) => this.btnRegister.BackColor = ControlPaint.Light(Color.FromArgb(100, 100, 180));
-            this.btnRegister.MouseLeave += (s, e) => this.btnRegister.BackColor = Color.FromArgb(100, 100, 180);
-
-            // Add controls to panel
-            this.panelMain.Controls.Add(this.lblTitle);
-            this.panelMain.Controls.Add(this.txtEmail);
-            this.panelMain.Controls.Add(this.txtPassword);
+            this.btnRegister.Click += btnRegister_Click;
             this.panelMain.Controls.Add(this.btnRegister);
 
             // RegisterForm properties
