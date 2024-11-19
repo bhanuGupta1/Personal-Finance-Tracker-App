@@ -24,6 +24,8 @@ namespace PersonalFinanceTrackerApp.Forms
         private Button btnToggleTheme;
         private PictureBox backgroundGif;
 
+        private ToolTip toolTip = new ToolTip(); // Declare ToolTip instance
+
         private void InitializeComponent()
         {
             // Set up form properties
@@ -91,6 +93,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Toggle Theme Button
             this.btnToggleTheme = CreateButton("Toggle Theme", new Point(950, 35), Color.Gray);
+            this.toolTip.SetToolTip(this.btnToggleTheme, "Click to toggle light/dark mode");
             this.btnToggleTheme.Click += new EventHandler(BtnToggleTheme_Click);
             this.panelHeader.Controls.Add(this.btnToggleTheme);
         }
@@ -127,10 +130,15 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Footer Buttons
             this.btnAddExpense = CreateButton("Add Expense", new Point(80, 15), Color.Crimson);
+            this.toolTip.SetToolTip(this.btnAddExpense, "Add a new expense");
             this.btnAddExpense.Click += new EventHandler(this.btnAddExpense_Click);
+
             this.btnAddIncome = CreateButton("Add Income", new Point(500, 15), Color.LimeGreen);
+            this.toolTip.SetToolTip(this.btnAddIncome, "Add a new income");
             this.btnAddIncome.Click += new EventHandler(this.btnAddIncome_Click);
+
             this.btnViewReports = CreateButton("View Reports", new Point(920, 15), Color.SteelBlue);
+            this.toolTip.SetToolTip(this.btnViewReports, "View financial reports");
             this.btnViewReports.Click += new EventHandler(this.btnViewReports_Click);
 
             this.panelFooter.Controls.Add(this.btnAddExpense);
@@ -139,3 +147,4 @@ namespace PersonalFinanceTrackerApp.Forms
         }
     }
 }
+
