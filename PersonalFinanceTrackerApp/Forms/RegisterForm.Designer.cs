@@ -6,11 +6,11 @@ namespace PersonalFinanceTrackerApp.Forms
     partial class RegisterForm
     {
         private System.ComponentModel.IContainer components = null;
-        private TextBox emailTextBox;
-        private TextBox passwordTextBox;
-        private Button registerButton;
-        private Label titleLabel;
-        private Panel mainPanel;
+        private TextBox txtEmail;
+        private TextBox txtPassword;
+        private Button btnRegister;
+        private Label lblTitle;
+        private Panel panelMain;
         private PictureBox backgroundPictureBox;
 
         protected override void Dispose(bool disposing)
@@ -24,90 +24,89 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Initialize components container
             this.components = new System.ComponentModel.Container();
 
-            // Configure form for full-screen mode
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
-            this.FormBorderStyle = FormBorderStyle.None;
+            // Set form properties for full-screen
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
             this.BackColor = Color.Black;
 
-            // Add a background image to the form
+            // Background image
             this.backgroundPictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "register_background.jpg"))
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "login_background.jpg"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-            // Main panel with updated background transparency and alignment
-            this.mainPanel = new Panel
+            // Main panel
+            this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(220, 35, 35, 50),
-                Size = new Size(430, 430),
+                BackColor = Color.FromArgb(200, 30, 30, 45),
+                Size = new Size(400, 400),
                 Location = new Point(
-                    (this.ClientSize.Width - 430) / 2,
-                    (this.ClientSize.Height - 430) / 2
+                    (this.ClientSize.Width - 400) / 2,
+                    (this.ClientSize.Height - 400) / 2
                 )
             };
-            this.backgroundPictureBox.Controls.Add(this.mainPanel);
+            this.backgroundPictureBox.Controls.Add(this.panelMain);
 
-            // Title label with updated text alignment
-            this.titleLabel = new Label
+            // Title label
+            this.lblTitle = new Label
             {
-                Text = "Register Account",
-                Font = new Font("Segoe UI", 22F, FontStyle.Bold),
-                ForeColor = Color.WhiteSmoke,
-                Size = new Size(320, 50),
-                Location = new Point((this.mainPanel.Width - 320) / 2, 25),
+                Text = "Create Account",
+                Font = new Font("Segoe UI", 20F, FontStyle.Bold),
+                ForeColor = Color.White,
+                Size = new Size(300, 50),
+                Location = new Point((this.panelMain.Width - 300) / 2, 20),
                 TextAlign = ContentAlignment.MiddleCenter
             };
-            this.mainPanel.Controls.Add(this.titleLabel);
+            this.panelMain.Controls.Add(this.lblTitle);
 
-            // Email input field with refined placeholder text
-            this.emailTextBox = new TextBox
+            // Email textbox
+            this.txtEmail = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
-                ForeColor = Color.LightGray,
-                Text = "Enter email address",
-                BackColor = Color.FromArgb(65, 65, 90),
+                ForeColor = Color.Gray,
+                Text = "Email",
+                BackColor = Color.FromArgb(60, 60, 80),
                 BorderStyle = BorderStyle.FixedSingle,
-                Size = new Size(310, 30),
-                Location = new Point((this.mainPanel.Width - 310) / 2, 110)
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 100)
             };
-            this.mainPanel.Controls.Add(this.emailTextBox);
+            this.panelMain.Controls.Add(this.txtEmail);
 
-            // Password input field with enhanced background
-            this.passwordTextBox = new TextBox
+            // Password textbox
+            this.txtPassword = new TextBox
             {
                 Font = new Font("Segoe UI", 12F),
-                ForeColor = Color.LightGray,
-                Text = "Enter your password",
-                BackColor = Color.FromArgb(65, 65, 90),
+                ForeColor = Color.Gray,
+                Text = "Password",
+                BackColor = Color.FromArgb(60, 60, 80),
                 BorderStyle = BorderStyle.FixedSingle,
-                Size = new Size(310, 30),
-                Location = new Point((this.mainPanel.Width - 310) / 2, 170),
+                Size = new Size(300, 30),
+                Location = new Point((this.panelMain.Width - 300) / 2, 160),
                 UseSystemPasswordChar = false
             };
-            this.mainPanel.Controls.Add(this.passwordTextBox);
+            this.panelMain.Controls.Add(this.txtPassword);
 
-            // Register button with additional hover effects
-            this.registerButton = new Button
+            // Register button
+            this.btnRegister = new Button
             {
-                Text = "Sign Up",
+                Text = "Register",
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = Color.FromArgb(100, 100, 220),
+                BackColor = Color.FromArgb(90, 90, 180),
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(310, 45),
-                Location = new Point((this.mainPanel.Width - 310) / 2, 240)
+                Size = new Size(300, 40),
+                Location = new Point((this.panelMain.Width - 300) / 2, 220)
             };
-            this.registerButton.FlatAppearance.BorderSize = 0;
-            this.registerButton.Click += registerButton_Click;
-            this.mainPanel.Controls.Add(this.registerButton);
+            this.btnRegister.FlatAppearance.BorderSize = 0;
+            this.btnRegister.Click += btnRegister_Click;
+            this.panelMain.Controls.Add(this.btnRegister);
         }
     }
 }
