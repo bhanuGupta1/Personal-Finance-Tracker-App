@@ -16,27 +16,62 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void btnRegister_Click(object sender, EventArgs e)
         {
-            string email = txtEmail.Text;
-            string password = txtPassword.Text;
-            var users = DataHandler.LoadUsers();
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Text.Trim();
 
-            if (users.Any(u => u.Email == email))
+            if (string.IsNullOrEmpty(email) || email == "Email")
             {
-                MessageBox.Show("User already exists.");
+                MessageBox.Show("Please enter a valid email.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtEmail.Focus();
                 return;
             }
 
-            users.Add(new User { Email = email, PasswordHash = User.HashPassword(password), Role = "User" });
+            if (string.IsNullOrEmpty(password) || password == "Password")
+            {
+                MessageBox.Show("Please enter a password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtPassword.Focus();
+                return;
+            }
+
+            var users = DataHandler.LoadUsers();
+
+            if (users.Any(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase)))
+            {
+                MessageBox.Show("A user with this email already exists.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtEmail.Focus();
+                return;
+            }
+
+            var newUser = new User
+            {
+                Email = email,
+                PasswordHash = User.HashPassword(password),
+                Role = "User"
+            };
+            users.Add(newUser);
             DataHandler.SaveUsers(users);
 
-            MessageBox.Show("Registration successful!");
-            new LoginForm().Show();
+            MessageBox.Show("Registration successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            var loginForm = new LoginForm();
+            loginForm.Show();
             this.Hide();
         }
 
         private void RegisterForm_Load(object sender, EventArgs e)
         {
-            // Additional initialization if needed
+            txtEmail.Text = "Email";
+            txtEmail.ForeColor = Color.Gray;
+
+            txtPassword.Text = "Password";
+            txtPassword.ForeColor = Color.Gray;
+            txtPassword.PasswordChar = '\0';
+
+            txtEmail.GotFocus += RemoveText;
+            txtEmail.LostFocus += AddText;
+
+            txtPassword.GotFocus += RemoveText;
+            txtPassword.LostFocus += AddText;
         }
 
         private void RemoveText(object sender, EventArgs e)
@@ -46,7 +81,10 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 textBox.Text = "";
                 textBox.ForeColor = Color.White;
-                if (textBox == txtPassword) textBox.PasswordChar = '•'; // Mask password input
+                if (textBox == txtPassword)
+                {
+                    txtPassword.PasswordChar = '•';
+                }
             }
         }
 
@@ -57,12 +95,12 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 if (textBox == txtEmail)
                 {
-                    textBox.Text = "Email";
+                    txtEmail.Text = "Email";
                 }
                 else if (textBox == txtPassword)
                 {
-                    textBox.Text = "Password";
-                    textBox.PasswordChar = '\0'; // Remove password mask
+                    txtPassword.Text = "Password";
+                    txtPassword.PasswordChar = '\0';
                 }
                 textBox.ForeColor = Color.Gray;
             }
