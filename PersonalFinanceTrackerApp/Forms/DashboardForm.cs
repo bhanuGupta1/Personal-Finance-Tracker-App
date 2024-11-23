@@ -428,68 +428,26 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new Padding(15)
             };
 
-            Label lblTitle = new Label
-            {
-                Text = title,
-                Font = new Font("Segoe UI Semibold", 12),
-                ForeColor = Color.White,
-                Location = new Point(50, 15),
-                AutoSize = true
-            };
-
-            Label lblDate = new Label
-            {
-                Text = GetFormattedDate(date),
-                Font = new Font("Segoe UI", 9),
-                ForeColor = Color.Gray,
-                Location = new Point(50, 40),
-                AutoSize = true
-            };
-
-            Label lblAmount = new Label
-            {
-                Text = $"{(isIncome ? "+" : "-")}${Math.Abs(amount):N2}",
-                Font = new Font("Segoe UI Semibold", 12),
-                ForeColor = isIncome ? accentGreen : accentRed,
-                TextAlign = ContentAlignment.MiddleRight,
-                AutoSize = true
-            };
-            lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 25);
-
-            Color originalColor = panel.BackColor;
-            panel.MouseEnter += (s, e) =>
-            {
-                panel.BackColor = ControlPaint.Light(originalColor, 0.1f);
-                panel.Cursor = Cursors.Hand;
-            };
-            panel.MouseLeave += (s, e) => panel.BackColor = originalColor;
-
-            panel.Click += (s, e) => ShowTransactionDetails(title, date, amount, isIncome);
-
-            panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
-            return panel;
-        }
-        private Panel CreateTransactionItem(string title, DateTime date, decimal amount, bool isIncome)
-        {
-            Panel panel = new Panel
-            {
-                Width = transactionsList.Width - 40,
-                Height = 70,
-                BackColor = darkPanel,
-                Margin = new Padding(0, 0, 0, 10),
-                Tag = date,
-                Padding = new Padding(15)
-            };
-
-            // Add transaction category icon
+            // Add icon based on category/type
             PictureBox icon = new PictureBox
             {
                 Size = new Size(24, 24),
                 Location = new Point(15, 23),
-                Image = GetCategoryIcon(title), // Placeholder for an icon based on the title/category
-                SizeMode = PictureBoxSizeMode.Zoom
+                BackColor = Color.Transparent,
+                SizeMode = PictureBoxSizeMode.StretchImage
             };
-            panel.Controls.Add(icon);
+
+            // Set icon color based on transaction type
+            using (Bitmap bmp = new Bitmap(24, 24))
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.Clear(Color.Transparent);
+                using (Brush brush = new SolidBrush(isIncome ? accentGreen : accentRed))
+                {
+                    g.FillEllipse(brush, 4, 4, 16, 16);
+                }
+                icon.Image = bmp;
+            }
 
             Label lblTitle = new Label
             {
@@ -519,19 +477,20 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 25);
 
-            // Improved hover effect
+            // Add hover animation
             Color originalColor = panel.BackColor;
             panel.MouseEnter += (s, e) =>
             {
-                panel.BackColor = Color.FromArgb(45, 45, 45); // Slightly brighter on hover
+                panel.BackColor = Color.FromArgb(45, 45, 45);
                 panel.Cursor = Cursors.Hand;
             };
             panel.MouseLeave += (s, e) => panel.BackColor = originalColor;
 
+            // Add click effect
             panel.Click += (s, e) => ShowTransactionDetails(title, date, amount, isIncome);
 
-            panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
-
+            // Add controls to panel
+            panel.Controls.AddRange(new Control[] { icon, lblTitle, lblDate, lblAmount });
             return panel;
         }
 
