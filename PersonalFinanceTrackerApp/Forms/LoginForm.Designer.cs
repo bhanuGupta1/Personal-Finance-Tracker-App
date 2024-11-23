@@ -54,7 +54,7 @@ namespace PersonalFinanceTrackerApp.Forms
                     (this.ClientSize.Height - 450) / 2
                 )
             };
-            this.backgroundPictureBox.Controls.Add(this.panelMain);
+            this.backgroundPictureBox.Controls.Add(this.panelMain); // Ensure it is added to the Controls collection
 
             // Title label
             this.lblTitle = new Label
@@ -134,9 +134,40 @@ namespace PersonalFinanceTrackerApp.Forms
             this.linkRegister.LinkClicked += linkRegister_LinkClicked;
             this.panelMain.Controls.Add(this.linkRegister);
 
+            // Back button
+            var btnBack = new Button
+            {
+                Text = "Back",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(90, 90, 180),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(120, 40),
+                Location = new Point((this.panelMain.Width - 260) / 2, 340)
+            };
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.Click += btnBack_Click;
+            this.panelMain.Controls.Add(btnBack);
+
+            // Close button
+            var btnClose = new Button
+            {
+                Text = "Close",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(180, 50, 50),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(120, 40),
+                Location = new Point((this.panelMain.Width - 260) / 2 + 140, 340)
+            };
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.Click += btnClose_Click;
+            this.panelMain.Controls.Add(btnClose);
+
             // Assign the correct Load event
             this.Load += LoginForm_Load;
         }
+
 
         // Event handler for Forgot Password link
         private void LinkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

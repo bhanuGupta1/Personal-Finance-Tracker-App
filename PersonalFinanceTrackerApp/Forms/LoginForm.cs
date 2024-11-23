@@ -51,6 +51,17 @@ namespace PersonalFinanceTrackerApp.Forms
                 txtPassword.Focus();
             }
         }
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            var startForm = new StartForm();
+            startForm.Show();
+            this.Hide();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
