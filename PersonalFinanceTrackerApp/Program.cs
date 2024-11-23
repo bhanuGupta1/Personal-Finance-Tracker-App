@@ -11,7 +11,7 @@ namespace PersonalFinanceTrackerApp
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new LoginForm()); // Start with the Login Form
+            Application.Run(new StartForm()); // Start with the Login Form
         }
     }
 }
