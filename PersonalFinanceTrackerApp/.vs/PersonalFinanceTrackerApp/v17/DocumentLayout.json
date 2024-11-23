@@ -379,32 +379,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Forms\\StartForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.cs",
-              "RelativeDocumentMoniker": "Forms\\StartForm.cs",
-              "ToolTip": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.cs",
-              "RelativeToolTip": "Forms\\StartForm.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAiwBwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-23T13:47:18.641Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "StartForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.cs",
-              "RelativeDocumentMoniker": "Forms\\StartForm.cs",
-              "ToolTip": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.cs [Design]",
-              "RelativeToolTip": "Forms\\StartForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-23T14:08:45.149Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "DataHandler.cs",
               "DocumentMoniker": "C:\\Users\\brett\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
@@ -414,18 +389,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-23T13:51:46.957Z",
               "EditorCaption": " [Read Only]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:03:41.069Z"
             },
             {
               "$type": "Document",
