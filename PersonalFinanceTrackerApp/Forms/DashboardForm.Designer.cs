@@ -35,63 +35,14 @@
 
             this.SuspendLayout();
 
-            // Form Settings
-            this.WindowState = FormWindowState.Maximized;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.StartPosition = FormStartPosition.CenterScreen;
+            // Form
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1200, 800);
+            this.Name = "DashboardForm";
             this.Text = "Dashboard";
+            this.Load += new System.EventHandler(this.DashboardForm_Load);
 
-            // Header Panel
-            this.panelHeader = new Panel
-            {
-                Size = new Size(1150, 100),
-                Location = new Point(25, 20),
-                BackColor = Color.FromArgb(85, 85, 95)
-            };
-            this.mainPanel.Controls.Add(this.panelHeader);
-
-            // Labels in Header for Budget Summary
-            this.lblTotalIncome = CreateLabel("Total Income: $0", new Point(30, 35), Color.LightGreen);
-            this.lblTotalExpenses = CreateLabel("Total Expenses: $0", new Point(400, 35), Color.IndianRed);
-            this.lblBudgetRemaining = CreateLabel("Budget Remaining: $0", new Point(800, 35), Color.Khaki);
-            this.panelHeader.Controls.Add(this.lblTotalIncome);
-            this.panelHeader.Controls.Add(this.lblTotalExpenses);
-            this.panelHeader.Controls.Add(this.lblBudgetRemaining);
-
-            // Toggle Theme Button
-            this.btnToggleTheme = CreateButton("Toggle Theme", new Point(980, 35), Color.Gray);
-            this.btnToggleTheme.Click += BtnToggleTheme_Click;
-            this.panelHeader.Controls.Add(this.btnToggleTheme);
-
-            // Summary Panel
-            this.panelSummary = new Panel
-            {
-                Size = new Size(1150, 100),
-                Location = new Point(25, 130),
-                BackColor = Color.FromArgb(85, 85, 95)
-            };
-            this.mainPanel.Controls.Add(this.panelSummary);
-
-            // Overview Chart
-            this.chartOverview = new Chart
-            {
-                Location = new Point(30, 250),
-                Size = new Size(560, 300),
-                BackColor = Color.FromArgb(80, 80, 90)
-            };
-            ChartArea chartArea = new ChartArea
-            {
-                BackColor = Color.Transparent,
-                AxisX = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } },
-                AxisY = { LabelStyle = { ForeColor = Color.LightBlue }, LineColor = Color.LightGray, MajorGrid = { LineColor = Color.Gray } }
-            };
-            this.chartOverview.ChartAreas.Add(chartArea);
-            this.chartOverview.Legends.Add(new Legend
-            {
-                BackColor = Color.Transparent,
-                ForeColor = Color.LightSkyBlue,
-                Font = new Font("Segoe UI", 10)
-            });
             this.mainPanel.Controls.Add(this.chartOverview);
 
             // Pie Chart for Income vs Expenses
