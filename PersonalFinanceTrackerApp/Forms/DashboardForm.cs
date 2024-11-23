@@ -66,6 +66,55 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 System.Diagnostics.Debug.WriteLine($"Background image loading failed: {ex.Message}");
             }
+
+            InitializeTopPanel();
+            InitializeMainLayout();
+            InitializeChartPanel();
+            InitializeTransactionsPanel();
+            InitializeCalendarPanel();
+            InitializeSummaryPanel();
+        }
+        private void InitializeTopPanel()
+        {
+            pnlTop = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 100,
+                BackColor = Color.FromArgb(40, 40, 40)
+            };
+
+            lblGreeting = new Label
+            {
+                Text = $"Good {GetTimeOfDay()}, Bhanu!",
+                Font = new Font("Segoe UI", 24, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(20, 20)
+            };
+
+            lblWelcomeBack = new Label
+            {
+                Text = "Welcome Back",
+                Font = new Font("Segoe UI", 14, FontStyle.Regular),
+                ForeColor = Color.FromArgb(200, 200, 200),
+                AutoSize = true,
+                Location = new Point(20, 60)
+            };
+
+            // Expenses Button
+            Button btnExpenses = new Button
+            {
+                Text = "Expenses",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(76, 217, 100),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(100, 40),
+                Location = new Point(500, 30) // Adjust the position if needed
+            };
+            btnExpenses.FlatAppearance.BorderSize = 0;
+            btnExpenses.Click += (s, e) =>
+            {
             ApplyTheme(); // Apply the initial theme on load
         }
 
