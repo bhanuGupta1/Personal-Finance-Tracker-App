@@ -330,7 +330,88 @@ namespace PersonalFinanceTrackerApp.Forms
                 {
                     Month = g.Key,
                     TotalIncome = g.OfType<Income>().Sum(i => i.Amount),
-            CenterLoadingGif(); // Adjust the position of the loading GIF on resize
+                    TotalExpenses = g.OfType<Expense>().Sum(e => e.Amount)
+                })
+                .ToList();
+
+            foreach (var data in monthlyData)
+            {
+                DataPoint incomePoint = new DataPoint();
+                incomePoint.SetValueXY(data.Month, (double)data.TotalIncome);
+                incomePoint.ToolTip = $"Income: ${data.TotalIncome:N0}";
+                incomePoint.AxisLabel = data.Month.ToString("MMM");
+                incomeSeries.Points.Add(incomePoint);
+
+                DataPoint expensePoint = new DataPoint();
+                expensePoint.SetValueXY(data.Month, (double)data.TotalExpenses);
+                expensePoint.ToolTip = $"Expenses: ${data.TotalExpenses:N0}";
+                expensePoint.AxisLabel = data.Month.ToString("MMM");
+                expenseSeries.Points.Add(expensePoint);
+            }
+
+            incomeExpenseChart.Series.Add(incomeSeries);
+            incomeExpenseChart.Series.Add(expenseSeries);
+        }
+        private void InitializeTransactionsPanel()
+        {
+            pnlTransactions = CreateRoundedPanel();
+
+            Label lblTransactions = new Label
+            {
+                Text = "Transactions",
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(15, 15)
+            };
+
+            Button btnViewAll = new Button
+            {
+                Text = "View All",
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9f),
+                ForeColor = accentGreen,
+                BackColor = Color.Transparent,
+                Size = new Size(70, 30),
+                Location = new Point(pnlTransactions.Width - 90, 15),
+                Cursor = Cursors.Hand
+            };
+            btnViewAll.FlatAppearance.BorderSize = 0;
+            btnViewAll.Click += (s, e) => ShowAllTransactions();
+
+            transactionsList = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(15, 50, 15, 15),
+                AutoScroll = true,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                BackColor = Color.Transparent
+            };
+
+            pnlTransactions.Controls.Add(lblTransactions);
+            pnlTransactions.Controls.Add(btnViewAll);
+            pnlTransactions.Controls.Add(transactionsList);
+            mainContainer.Controls.Add(pnlTransactions, 0, 1);
+
+            AddPanelHoverEffect(pnlTransactions);
+        }
+        private void UpdateTransactionsListData(List<Expense> expenses, List<Income> incomes)
+        {
+            if (transactionsList == null) return;
+
+            transactionsList.Controls.Clear();
+
+            var allTransactions = new List<Control>();
+
+            foreach (var expense in expenses.OrderByDescending(e => e.Date).Take(5))
+            {
+                var panel = CreateTransactionItem(
+                    expense.Category,
+                    expense.Date,
+                    expense.Amount,
+                    false
+                );
         }
 
         private void LoadDashboardData()
