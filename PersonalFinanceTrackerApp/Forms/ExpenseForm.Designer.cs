@@ -9,14 +9,15 @@
         private System.Windows.Forms.TextBox txtAmount;
         private System.Windows.Forms.DateTimePicker dtpDate;
         private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Panel panelHeader;
-        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.ComboBox cmbExpenseSelector; // New ComboBox
+        private System.Windows.Forms.Label lblSelectExpense;
 
         private void InitializeComponent()
         {
             // Initialize components
-            this.panelHeader = new System.Windows.Forms.Panel();
-            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblSelectExpense = new System.Windows.Forms.Label();
+            this.cmbExpenseSelector = new System.Windows.Forms.ComboBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.lblAmount = new System.Windows.Forms.Label();
             this.lblDate = new System.Windows.Forms.Label();
@@ -24,53 +25,54 @@
             this.txtAmount = new System.Windows.Forms.TextBox();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
             this.btnSave = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
 
-            // Form Styling
-            this.BackColor = System.Drawing.Color.FromArgb(45, 45, 65);
-            this.ClientSize = new System.Drawing.Size(400, 300);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Text = "Add Expense";
+            // Label Select Expense
+            this.lblSelectExpense.Text = "Select Expense to Edit/Delete:";
+            this.lblSelectExpense.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSelectExpense.ForeColor = System.Drawing.Color.White;
+            this.lblSelectExpense.Location = new System.Drawing.Point(20, 20);
 
-            // Panel Header
-            this.panelHeader.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.panelHeader.Size = new System.Drawing.Size(400, 60);
-            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelHeader.Controls.Add(this.lblTitle);
+            // ComboBox Select Expense
+            this.cmbExpenseSelector.Location = new System.Drawing.Point(220, 20);
+            this.cmbExpenseSelector.Size = new System.Drawing.Size(150, 30);
+            this.cmbExpenseSelector.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbExpenseSelector.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbExpenseSelector.SelectedIndexChanged += new System.EventHandler(this.CmbExpenseSelector_SelectedIndexChanged);
 
-            // Label Title
-            this.lblTitle.Text = "Add New Expense";
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(20, 15);
-
-            // Label Category
+            // Category Label and TextBox
             this.lblCategory.Text = "Category:";
-            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular);
+            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.lblCategory.ForeColor = System.Drawing.Color.White;
-            this.lblCategory.Location = new System.Drawing.Point(20, 80);
-
-            // TextBox Category
-            this.txtCategory.Location = new System.Drawing.Point(150, 80);
+            this.lblCategory.Location = new System.Drawing.Point(20, 70);
+            this.txtCategory.Location = new System.Drawing.Point(150, 70);
             this.txtCategory.Size = new System.Drawing.Size(200, 30);
-            this.txtCategory.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.txtCategory.ForeColor = System.Drawing.Color.White;
-            this.txtCategory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtCategory.Font = new System.Drawing.Font("Segoe UI", 12F);
 
-            // Label Amount
+            // Amount Label and TextBox
             this.lblAmount.Text = "Amount:";
-            this.lblAmount.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular);
+            this.lblAmount.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.lblAmount.ForeColor = System.Drawing.Color.White;
-            this.lblAmount.Location = new System.Drawing.Point(20, 130);
-
-            // TextBox Amount
-            this.txtAmount.Location = new System.Drawing.Point(150, 130);
+            this.lblAmount.Location = new System.Drawing.Point(20, 120);
+            this.txtAmount.Location = new System.Drawing.Point(150, 120);
             this.txtAmount.Size = new System.Drawing.Size(200, 30);
-            this.txtAmount.BackColor = System.Drawing.Color.FromArgb(60, 60, 90);
-            this.txtAmount.ForeColor = System.Drawing.Color.White;
-            this.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAmount.Font = new System.Drawing.Font("Segoe UI", 12F);
+
+            // Date Label and DatePicker
+            this.lblDate.Text = "Date:";
+            this.lblDate.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblDate.ForeColor = System.Drawing.Color.White;
+            this.lblDate.Location = new System.Drawing.Point(20, 170);
+            this.dtpDate.Location = new System.Drawing.Point(150, 170);
+            this.dtpDate.Size = new System.Drawing.Size(200, 30);
+
+            // Save Button
+            this.btnSave.Text = "Save";
+            this.btnSave.Location = new System.Drawing.Point(100, 220);
+            this.btnSave.Click += new System.EventHandler(this.BtnSave_Click);
+
+            // Delete Button
+            this.btnDelete.Text = "Delete";
+            this.btnDelete.Location = new System.Drawing.Point(220, 220);
+            this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
 
             // Label Date
             this.lblDate.Text = "Date:";
