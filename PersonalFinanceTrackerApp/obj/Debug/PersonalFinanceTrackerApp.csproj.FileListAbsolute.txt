@@ -112,7 +112,6 @@ C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFin
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.ResolveComReference.cache
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.DashboardForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ExpenseForm.resources
-C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.LoginForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.IncomeForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.RegisterForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ReportsForm.resources
@@ -124,3 +123,5 @@ C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFin
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.pdb
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ForgotPasswordForm.resources
+C:\Users\brett\source\repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.StartForm.resources
+C:\Users\brett\source\repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.LoginForm.resources
