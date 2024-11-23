@@ -115,10 +115,16 @@
 
             // Delete Button
             this.btnDelete.Text = "Delete";
-            this.btnDelete.Location = new System.Drawing.Point(220, 220);
+            this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnDelete.BackColor = System.Drawing.Color.DarkRed;
+            this.btnDelete.ForeColor = System.Drawing.Color.White;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Location = new System.Drawing.Point(250, 270);
+            this.btnDelete.Size = new System.Drawing.Size(100, 40);
             this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
 
-            // Add components to the form
+            // Add Controls to Form
+            this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSelectExpense);
             this.Controls.Add(this.cmbExpenseSelector);
             this.Controls.Add(this.lblCategory);
@@ -129,10 +135,6 @@
             this.Controls.Add(this.dtpDate);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnDelete);
-
-            // Form properties
-            this.ClientSize = new System.Drawing.Size(400, 300);
-            this.Text = "Expense Management";
         }
     }
 }

@@ -129,5 +129,10 @@ namespace PersonalFinanceTrackerApp.Forms
                 btnDelete.Visible = true; // Show Delete button when an expense is selected
             }
         }
+
+        private void ExpenseForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
