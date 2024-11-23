@@ -412,6 +412,87 @@ namespace PersonalFinanceTrackerApp.Forms
                     expense.Amount,
                     false
                 );
+                allTransactions.Add(panel);
+            }
+
+            foreach (var income in incomes.OrderByDescending(i => i.Date).Take(5))
+            {
+                var panel = CreateTransactionItem(
+                    income.Source,
+                    income.Date,
+                    income.Amount,
+                    true
+                );
+                allTransactions.Add(panel);
+            }
+
+            foreach (var transaction in allTransactions.OrderByDescending(t =>
+                (t.Tag as DateTime?).GetValueOrDefault(DateTime.MinValue)))
+            {
+                transactionsList.Controls.Add(transaction);
+            }
+        }
+        private Panel CreateTransactionItem(string title, DateTime date, decimal amount, bool isIncome)
+        {
+            Panel panel = new Panel
+            {
+                Width = transactionsList.Width - 40,
+                Height = 70,
+                BackColor = darkPanel,
+                Margin = new Padding(0, 0, 0, 10),
+                Tag = date,
+                Padding = new Padding(15)
+            };
+
+            Label lblTitle = new Label
+            {
+                Text = title,
+                Font = new Font("Segoe UI Semibold", 12),
+                ForeColor = Color.White,
+                Location = new Point(50, 15),
+                AutoSize = true
+            };
+
+            Label lblDate = new Label
+            {
+                Text = GetFormattedDate(date),
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.Gray,
+                Location = new Point(50, 40),
+                AutoSize = true
+            };
+
+            Label lblAmount = new Label
+            {
+                Text = $"{(isIncome ? "+" : "-")}${Math.Abs(amount):N2}",
+                Font = new Font("Segoe UI Semibold", 12),
+                ForeColor = isIncome ? accentGreen : accentRed,
+                TextAlign = ContentAlignment.MiddleRight,
+                AutoSize = true
+            };
+            lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 25);
+
+            Color originalColor = panel.BackColor;
+            panel.MouseEnter += (s, e) =>
+            {
+                panel.BackColor = ControlPaint.Light(originalColor, 0.1f);
+                panel.Cursor = Cursors.Hand;
+            };
+            panel.MouseLeave += (s, e) => panel.BackColor = originalColor;
+
+            panel.Click += (s, e) => ShowTransactionDetails(title, date, amount, isIncome);
+
+            panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
+            return panel;
+        }
+        private void ShowTransactionDetails(string title, DateTime date, decimal amount, bool isIncome)
+        {
+            MessageBox.Show(
+                $"Transaction Details:\n\n{title}\n{date:g}\n{(isIncome ? "Income" : "Expense")}: ${Math.Abs(amount):N2}",
+                "Transaction Details",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
 
         private void LoadDashboardData()
