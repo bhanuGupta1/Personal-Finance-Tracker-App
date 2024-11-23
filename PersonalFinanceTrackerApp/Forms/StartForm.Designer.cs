@@ -153,6 +153,16 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 btnClose.Location = new Point(this.ClientSize.Width - btnClose.Width - 10, 10);
             }
+
+            // Set Fullscreen Button Position
+            var btnFullscreen = this.gradientPanel.Controls.OfType<Button>().FirstOrDefault(b => b.Text == "🔳");
+            if (btnFullscreen != null)
+            {
+                btnFullscreen.Location = new Point(this.ClientSize.Width - btnFullscreen.Width - 60, 10);
+            }
+
+            // Re-center GIF
+            this.placeholderGIF.Location = new Point((this.ClientSize.Width - this.placeholderGIF.Width) / 2, 120);
         }
     }
 }
