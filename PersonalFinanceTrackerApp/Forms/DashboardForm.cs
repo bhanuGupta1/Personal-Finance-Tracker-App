@@ -565,6 +565,76 @@ namespace PersonalFinanceTrackerApp.Forms
                 Area3DStyle =
                 {
                     Enable3D = true,
+                    Inclination = 0,
+                    IsClustered = true
+                }
+            };
+            chart.ChartAreas.Add(chartArea);
+
+            var legend = new Legend
+            {
+                BackColor = Color.Transparent,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10),
+                Docking = Docking.Bottom,
+                Alignment = StringAlignment.Center
+            };
+            chart.Legends.Add(legend);
+
+            return chart;
+        }
+        private void UpdateDoughnutChartData(List<Expense> expenses, List<Income> incomes)
+        {
+            if (doughnutChart == null) return;
+
+            doughnutChart.Series.Clear();
+            var series = new Series("Summary")
+            {
+                ChartType = SeriesChartType.Doughnut,
+                CustomProperties = "DoughnutRadius=80,PieStartAngle=270"
+            };
+
+            decimal totalIncome = incomes.Sum(i => i.Amount);
+            decimal totalExpenses = expenses.Sum(e => e.Amount);
+
+            DataPoint incomePoint = new DataPoint();
+            incomePoint.SetValueY((double)totalIncome);
+            incomePoint.Color = accentGreen;
+            incomePoint.LegendText = $"Income (${totalIncome:N0})";
+            incomePoint["Exploded"] = "false";
+            series.Points.Add(incomePoint);
+
+            DataPoint expensePoint = new DataPoint();
+            expensePoint.SetValueY((double)totalExpenses);
+            expensePoint.Color = accentRed;
+            expensePoint.LegendText = $"Expenses (${totalExpenses:N0})";
+            expensePoint["Exploded"] = "false";
+            series.Points.Add(expensePoint);
+
+            // Add center annotation
+            var annotation = new TextAnnotation
+            {
+                Text = $"${totalIncome - totalExpenses:N0}",
+                Font = new Font("Segoe UI", 14, FontStyle.Bold),
+                ForeColor = totalIncome >= totalExpenses ? accentGreen : accentRed,
+                AnchorX = 50,
+                AnchorY = 50,
+                AllowMoving = false,
+                AllowSelecting = false,
+                Alignment = ContentAlignment.MiddleCenter
+            };
+
+            doughnutChart.Annotations.Clear();
+            doughnutChart.Annotations.Add(annotation);
+
+            foreach (DataPoint point in series.Points)
+            {
+                point.ToolTip = $"{point.LegendText}\nClick to view details";
+                point.CustomProperties = "PieDrawingStyle=SoftEdge";
+            }
+
+            doughnutChart.Series.Add(series);
+        }
         private void LoadDashboardData()
         {
             try
@@ -572,15 +642,17 @@ namespace PersonalFinanceTrackerApp.Forms
                 var expenses = DataHandler.LoadData<Expense>("expenses.json");
                 var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-                decimal totalIncome = incomes.Sum(i => i.Amount);
-                decimal totalExpenses = expenses.Sum(e => e.Amount);
-                decimal budgetRemaining = monthlyBudget - totalExpenses;
+                UpdateLineChartData(expenses, incomes);
+                UpdateDoughnutChartData(expenses, incomes);
+                UpdateTransactionsListData(expenses, incomes);
 
-                lblTotalIncome.Text = $"Total Income: {totalIncome:C}";
-                lblTotalExpenses.Text = $"Total Expenses: {totalExpenses:C}";
-                lblBudgetRemaining.Text = budgetRemaining >= 0
-                    ? $"Budget Remaining: {budgetRemaining:C}"
-                    : "Budget Exceeded!";
+                if (calendar != null)
+                {
+                    var transactionDates = new HashSet<DateTime>();
+                    foreach (var expense in expenses)
+                        transactionDates.Add(expense.Date.Date);
+                    foreach (var income in incomes)
+                        transactionDates.Add(income.Date.Date);
 
                 dgvExpenses.DataSource = expenses;
                 dgvIncome.DataSource = incomes;
