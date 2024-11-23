@@ -101,45 +101,25 @@ namespace PersonalFinanceTrackerApp.Forms
                 Text = "Login",
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 ForeColor = Color.White,
-                BackColor = Color.FromArgb(100, 100, 180),
+                BackColor = Color.FromArgb(90, 90, 180),
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(260, 35),
-                Location = new Point(40, 180)
+                Size = new Size(300, 40),
+                Location = new Point((this.panelMain.Width - 300) / 2, 220)
             };
             this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.Click += new EventHandler(this.btnLogin_Click);
-            this.btnLogin.Paint += new PaintEventHandler(this.BtnLogin_Paint);
-            this.btnLogin.MouseEnter += (s, e) => this.btnLogin.BackColor = ControlPaint.Light(Color.FromArgb(100, 100, 180));
-            this.btnLogin.MouseLeave += (s, e) => this.btnLogin.BackColor = Color.FromArgb(100, 100, 180);
+            this.btnLogin.Click += btnLogin_Click;
+            this.panelMain.Controls.Add(this.btnLogin);
 
-            // Forgot Password LinkLabel
-            this.linkForgotPassword = new LinkLabel
-            {
-                Text = "Forgot Password?",
-                AutoSize = true,
-                LinkColor = Color.LightBlue,
-                Font = new Font("Segoe UI", 9F),
-                Location = new Point(200, 150)
-            };
-
-            // Register LinkLabel
+            // Register link
             this.linkRegister = new LinkLabel
             {
-                Text = "New user? Register here",
-                AutoSize = true,
-                LinkColor = Color.LightBlue,
+                Text = "Don't have an account? Register here",
                 Font = new Font("Segoe UI", 9F),
-                Location = new Point(100, 225)
+                LinkColor = Color.LightBlue,
+                AutoSize = true,
+                Location = new Point((this.panelMain.Width - 300) / 2 + 50, 280)
             };
-            this.linkRegister.LinkClicked += new LinkLabelLinkClickedEventHandler(this.linkRegister_LinkClicked);
-
-            // Add controls to panel
-            this.panelMain.Controls.Add(this.lblTitle);
-            this.panelMain.Controls.Add(this.txtEmail);
-            this.panelMain.Controls.Add(this.txtPassword);
-            this.panelMain.Controls.Add(this.chkRememberMe);
-            this.panelMain.Controls.Add(this.btnLogin);
-            this.panelMain.Controls.Add(this.linkForgotPassword);
+            this.linkRegister.LinkClicked += linkRegister_LinkClicked;
             this.panelMain.Controls.Add(this.linkRegister);
 
             // LoginForm properties
