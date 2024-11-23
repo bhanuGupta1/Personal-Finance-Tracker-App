@@ -462,7 +462,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "Expense.cs",
               "DocumentMoniker": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Models\\Expense.cs",
               "RelativeDocumentMoniker": "Models\\Expense.cs",
@@ -471,17 +471,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-30T14:32:50.934Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "IncomeForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\IncomeForm.cs",
-              "RelativeDocumentMoniker": "Forms\\IncomeForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\IncomeForm.cs [Design]",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\Desktop\\PersonalFinanceTrackerApp\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\IncomeForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T14:09:41.414Z"
             }
           ]
         }
