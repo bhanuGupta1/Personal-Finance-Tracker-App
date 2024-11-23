@@ -155,16 +155,55 @@ namespace PersonalFinanceTrackerApp.Forms
                 reportsForm.ShowDialog(); // Show the form as a modal dialog
             };
 
+            // Back Button
+            Button btnBack = new Button
+            {
+                Text = "Back",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(255, 165, 0),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(100, 40),
+                Location = new Point(this.ClientSize.Width - 220, 30) // Adjust position to top-right
+            };
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.Click += (s, e) =>
+            {
+                var startForm = new StartForm(); // Navigate to StartForm
+                startForm.Show();
+                this.Hide();
+            };
+
+            // Close Button
+            Button btnClose = new Button
+            {
+                Text = "Close",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(255, 69, 58),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(100, 40),
+                Location = new Point(this.ClientSize.Width - 110, 30) // Adjust position to top-right
+            };
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.Click += (s, e) =>
+            {
+                Application.Exit(); // Close the application
+            };
+
             // Add controls to the panel
             pnlTop.Controls.Add(lblGreeting);
             pnlTop.Controls.Add(lblWelcomeBack);
             pnlTop.Controls.Add(btnExpenses);
             pnlTop.Controls.Add(btnIncome);
             pnlTop.Controls.Add(btnReports);
+            pnlTop.Controls.Add(btnBack);
+            pnlTop.Controls.Add(btnClose);
 
             // Add the panel to the form
             this.Controls.Add(pnlTop);
         }
+
 
         private void InitializeMainLayout()
         {
