@@ -190,28 +190,34 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.Transparent,
                 BorderColor = Color.Transparent,
                 AxisX =
-                {
-                    LineColor = Color.FromArgb(100, 100, 100),
-                    MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
-                    LabelStyle =
-                    {
-                        Font = new Font("Segoe UI", 9),
-                        ForeColor = Color.FromArgb(200, 200, 200)
-                    },
-                    IntervalAutoMode = IntervalAutoMode.VariableCount
-                },
+        {
+            LineColor = Color.FromArgb(100, 100, 100),
+            MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
+            LabelStyle =
+            {
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(200, 200, 200)
+            },
+            IntervalAutoMode = IntervalAutoMode.VariableCount
+        },
                 AxisY =
-                {
-                    LineColor = Color.FromArgb(100, 100, 100),
-                    MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
-                    LabelStyle =
-                    {
-                        Font = new Font("Segoe UI", 9),
-                        ForeColor = Color.FromArgb(200, 200, 200),
-                        Format = "${0:N0}"
-                    }
-                }
+        {
+            LineColor = Color.FromArgb(100, 100, 100),
+            MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
+            LabelStyle =
+            {
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(200, 200, 200),
+                Format = "${0:N0}" // Existing code for formatting numbers
+            }
+        }
             };
+
+            // Paste these new improvements here
+            chartArea.AxisY.LabelStyle.Format = "${0:N0}K"; // Format large numbers as K
+            chartArea.AxisY.Interval = 1000000; // Set a better interval for Y-axis
+            chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(40, 40, 40); // Lighter grid lines for X-axis
+            chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(40, 40, 40); // Lighter grid lines for Y-axis
 
             chartArea.BackGradientStyle = GradientStyle.TopBottom;
             chartArea.BackSecondaryColor = Color.FromArgb(20, Color.Black);
@@ -230,6 +236,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             return chart;
         }
+
         private void UpdateLineChartData(List<Expense> expenses, List<Income> incomes)
         {
             if (incomeExpenseChart == null) return;
@@ -304,19 +311,19 @@ namespace PersonalFinanceTrackerApp.Forms
                 Location = new Point(15, 15)
             };
 
+            // Add "View All" button
             Button btnViewAll = new Button
             {
                 Text = "View All",
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9f),
                 ForeColor = accentGreen,
                 BackColor = Color.Transparent,
-                Size = new Size(70, 30),
-                Location = new Point(pnlTransactions.Width - 90, 15),
-                Cursor = Cursors.Hand
+                Location = new Point(pnlTransactions.Width - 100, 20),
+                Size = new Size(80, 30)
             };
             btnViewAll.FlatAppearance.BorderSize = 0;
             btnViewAll.Click += (s, e) => ShowAllTransactions();
+            pnlTransactions.Controls.Add(btnViewAll); // Add the button to the panel
 
             transactionsList = new FlowLayoutPanel
             {
@@ -329,12 +336,12 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             pnlTransactions.Controls.Add(lblTransactions);
-            pnlTransactions.Controls.Add(btnViewAll);
             pnlTransactions.Controls.Add(transactionsList);
             mainContainer.Controls.Add(pnlTransactions, 0, 1);
 
             AddPanelHoverEffect(pnlTransactions);
         }
+
         private void UpdateTransactionsListData(List<Expense> expenses, List<Income> incomes)
         {
             if (transactionsList == null) return;
@@ -424,6 +431,72 @@ namespace PersonalFinanceTrackerApp.Forms
             panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
             return panel;
         }
+        private Panel CreateTransactionItem(string title, DateTime date, decimal amount, bool isIncome)
+        {
+            Panel panel = new Panel
+            {
+                Width = transactionsList.Width - 40,
+                Height = 70,
+                BackColor = darkPanel,
+                Margin = new Padding(0, 0, 0, 10),
+                Tag = date,
+                Padding = new Padding(15)
+            };
+
+            // Add transaction category icon
+            PictureBox icon = new PictureBox
+            {
+                Size = new Size(24, 24),
+                Location = new Point(15, 23),
+                Image = GetCategoryIcon(title), // Placeholder for an icon based on the title/category
+                SizeMode = PictureBoxSizeMode.Zoom
+            };
+            panel.Controls.Add(icon);
+
+            Label lblTitle = new Label
+            {
+                Text = title,
+                Font = new Font("Segoe UI Semibold", 12),
+                ForeColor = Color.White,
+                Location = new Point(50, 15),
+                AutoSize = true
+            };
+
+            Label lblDate = new Label
+            {
+                Text = GetFormattedDate(date),
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.Gray,
+                Location = new Point(50, 40),
+                AutoSize = true
+            };
+
+            Label lblAmount = new Label
+            {
+                Text = $"{(isIncome ? "+" : "-")}${Math.Abs(amount):N2}",
+                Font = new Font("Segoe UI Semibold", 12),
+                ForeColor = isIncome ? accentGreen : accentRed,
+                TextAlign = ContentAlignment.MiddleRight,
+                AutoSize = true
+            };
+            lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 25);
+
+            // Improved hover effect
+            Color originalColor = panel.BackColor;
+            panel.MouseEnter += (s, e) =>
+            {
+                panel.BackColor = Color.FromArgb(45, 45, 45); // Slightly brighter on hover
+                panel.Cursor = Cursors.Hand;
+            };
+            panel.MouseLeave += (s, e) => panel.BackColor = originalColor;
+
+            panel.Click += (s, e) => ShowTransactionDetails(title, date, amount, isIncome);
+
+            panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
+
+            return panel;
+        }
+
         private void ShowTransactionDetails(string title, DateTime date, decimal amount, bool isIncome)
         {
             MessageBox.Show(
@@ -530,7 +603,7 @@ namespace PersonalFinanceTrackerApp.Forms
             var series = new Series("Summary")
             {
                 ChartType = SeriesChartType.Doughnut,
-                CustomProperties = "DoughnutRadius=80,PieStartAngle=270"
+                CustomProperties = "DoughnutRadius=85,PieStartAngle=270" // Updated property
             };
 
             decimal totalIncome = incomes.Sum(i => i.Amount);
@@ -550,30 +623,29 @@ namespace PersonalFinanceTrackerApp.Forms
             expensePoint["Exploded"] = "false";
             series.Points.Add(expensePoint);
 
-            // Add center annotation
-            var annotation = new TextAnnotation
+            // Add percentage to legend
+            foreach (var point in series.Points)
             {
-                Text = $"${totalIncome - totalExpenses:N0}",
-                Font = new Font("Segoe UI", 14, FontStyle.Bold),
-                ForeColor = totalIncome >= totalExpenses ? accentGreen : accentRed,
-                AnchorX = 50,
-                AnchorY = 50,
-                AllowMoving = false,
-                AllowSelecting = false,
-                Alignment = ContentAlignment.MiddleCenter
-            };
-
-            doughnutChart.Annotations.Clear();
-            doughnutChart.Annotations.Add(annotation);
-
-            foreach (DataPoint point in series.Points)
-            {
-                point.ToolTip = $"{point.LegendText}\nClick to view details";
-                point.CustomProperties = "PieDrawingStyle=SoftEdge";
+                decimal total = totalIncome + totalExpenses;
+                decimal percentage = ((decimal)point.YValues[0] / total) * 100;
+                point.LegendText = $"{point.LegendText} ({percentage:N1}%)"; // Add percentage
             }
+
+            // Add total in center
+            var centerAnnotation = new TextAnnotation
+            {
+                Text = $"Total\n${totalIncome - totalExpenses:N0}",
+                Font = new Font("Segoe UI Semibold", 12),
+                ForeColor = Color.White,
+                AnchorX = 50,
+                AnchorY = 50
+            };
+            doughnutChart.Annotations.Clear(); // Ensure no duplicate annotations
+            doughnutChart.Annotations.Add(centerAnnotation); // Add center text annotation
 
             doughnutChart.Series.Add(series);
         }
+
         private void LoadDashboardData()
         {
             try
@@ -643,7 +715,28 @@ namespace PersonalFinanceTrackerApp.Forms
             if (date.Year == DateTime.Today.Year)
                 return date.ToString("MMM dd");
             return date.ToString("MMM dd, yyyy");
+
         }
+        private Image GetCategoryIcon(string category)
+        {
+            // Replace with your logic for loading icons based on categories
+            string iconPath = category.ToLower() switch
+            {
+                "food" => "Resources/Icons/food.png",
+                "transport" => "Resources/Icons/transport.png",
+                "shopping" => "Resources/Icons/shopping.png",
+                "income" => "Resources/Icons/income.png",
+                _ => "Resources/Icons/default.png"
+            };
+
+            if (System.IO.File.Exists(iconPath))
+            {
+                return Image.FromFile(iconPath);
+            }
+
+            return null; // Fallback to no icon if file doesn't exist
+        }
+
         private string GetTimeOfDay()
         {
             var hour = DateTime.Now.Hour;
