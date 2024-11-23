@@ -338,8 +338,10 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private void InitializeTransactionsPanel()
         {
+            // Create a rounded panel to host the transactions section
             pnlTransactions = CreateRoundedPanel();
 
+            // Section title
             Label lblTransactions = new Label
             {
                 Text = "Transactions",
@@ -349,20 +351,22 @@ namespace PersonalFinanceTrackerApp.Forms
                 Location = new Point(15, 15)
             };
 
-            // Add "View All" button
+            // "View All" button
             Button btnViewAll = new Button
             {
                 Text = "View All",
                 FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9f),
                 ForeColor = accentGreen,
                 BackColor = Color.Transparent,
-                Location = new Point(pnlTransactions.Width - 100, 20),
-                Size = new Size(80, 30)
+                Size = new Size(80, 30),
+                Location = new Point(pnlTransactions.Width - 100, 15),
+                Cursor = Cursors.Hand
             };
             btnViewAll.FlatAppearance.BorderSize = 0;
             btnViewAll.Click += (s, e) => ShowAllTransactions();
-            pnlTransactions.Controls.Add(btnViewAll); // Add the button to the panel
 
+            // Transactions list container
             transactionsList = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -373,12 +377,38 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.Transparent
             };
 
+            // Add smooth scrolling behavior
+            transactionsList.MouseWheel += (s, e) =>
+            {
+                transactionsList.VerticalScroll.Value = Math.Max(0,
+                    Math.Min(transactionsList.VerticalScroll.Value - e.Delta, transactionsList.VerticalScroll.Maximum));
+            };
+
+            // Add hover animation to the "View All" button
+            Color originalColor = btnViewAll.ForeColor;
+            btnViewAll.MouseEnter += (s, e) =>
+            {
+                btnViewAll.ForeColor = Color.White;
+                btnViewAll.BackColor = accentGreen;
+            };
+            btnViewAll.MouseLeave += (s, e) =>
+            {
+                btnViewAll.ForeColor = originalColor;
+                btnViewAll.BackColor = Color.Transparent;
+            };
+
+            // Add all components to the transactions panel
             pnlTransactions.Controls.Add(lblTransactions);
+            pnlTransactions.Controls.Add(btnViewAll);
             pnlTransactions.Controls.Add(transactionsList);
+
+            // Add the transactions panel to the main container
             mainContainer.Controls.Add(pnlTransactions, 0, 1);
 
+            // Add hover effects to the entire panel
             AddPanelHoverEffect(pnlTransactions);
         }
+
 
         private void UpdateTransactionsListData(List<Expense> expenses, List<Income> incomes)
         {
