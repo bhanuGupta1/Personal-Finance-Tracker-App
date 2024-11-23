@@ -48,50 +48,7 @@
 
         #endregion
 
-        private DataGridView CreateDataGridView(Point location, Size size, Color backgroundColor)
-        {
-            return new DataGridView
-            {
-                Location = location,
-                Size = size,
-                BackgroundColor = backgroundColor,
-                ForeColor = Color.White,
-                BorderStyle = BorderStyle.None,
-                GridColor = Color.Gray,
-                EnableHeadersVisualStyles = false,
-                ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
-                {
-                    Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                    BackColor = backgroundColor,
-                    ForeColor = Color.White
-                },
-                DefaultCellStyle = new DataGridViewCellStyle
-                {
-                    Font = new Font("Segoe UI", 9F),
-                    BackColor = backgroundColor,
-                    ForeColor = Color.White,
-                    SelectionBackColor = Color.FromArgb(120, 100, 100, 180)
-                },
-                RowHeadersVisible = false
-            };
-        }
-
-        private Button CreateButton(string text, Point location, Color baseColor)
-        {
-            Button button = new Button
-            {
-                Text = text,
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                ForeColor = Color.White,
-                BackColor = baseColor,
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(150, 40),
-                Location = location
-            };
-            button.FlatAppearance.BorderSize = 0;
-            button.MouseEnter += (s, e) => button.BackColor = ControlPaint.Light(baseColor, 0.2f);
-            button.MouseLeave += (s, e) => button.BackColor = baseColor;
-            return button;
-        }
+        // Only declare ToolTip here, all other controls are in the main form
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }
