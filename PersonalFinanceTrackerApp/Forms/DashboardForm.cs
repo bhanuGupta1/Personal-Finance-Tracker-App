@@ -741,69 +741,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 Color.FromArgb(60, Color.Black),
                 90F))
             {
-                reportsForm.ShowDialog();
-            }
-        }
-
-
-        private void BtnToggleTheme_Click(object sender, EventArgs e)
-        {
-            isDarkMode = !isDarkMode;
-            ApplyTheme();
-        }
-
-        private void ApplyTheme()
-        {
-            Color backgroundColor = isDarkMode ? Color.FromArgb(70, 70, 85) : Color.FromArgb(245, 245, 245);
-            Color panelColor = isDarkMode ? Color.FromArgb(85, 85, 95) : Color.FromArgb(230, 230, 230);
-            Color textColor = isDarkMode ? Color.LightGray : Color.DarkSlateGray;
-
-            mainPanel.BackColor = backgroundColor;
-            panelHeader.BackColor = panelColor;
-            panelSummary.BackColor = panelColor;
-            panelFooter.BackColor = panelColor;
-
-            lblTotalIncome.ForeColor = textColor;
-            lblTotalExpenses.ForeColor = textColor;
-            lblBudgetRemaining.ForeColor = textColor;
-            btnToggleTheme.BackColor = isDarkMode ? Color.DarkGray : Color.LightGray;
-            btnToggleTheme.ForeColor = textColor;
-
-            dgvExpenses.BackgroundColor = panelColor;
-            dgvIncome.BackgroundColor = panelColor;
-            if (chartOverview != null)
-                chartOverview.BackColor = panelColor;
-            if (pieChart != null)
-                pieChart.BackColor = panelColor;
-        }
-
-        private void StartLoadingGif()
-        {
-            if (loadingGif != null)
-            {
-                loadingGif.Visible = true;
-                CenterLoadingGif();
-            }
-        }
-
-        private void StopLoadingGif()
-        {
-            if (loadingGif != null)
-            {
-                loadingGif.Visible = false;
-                loadingGif.SendToBack();
-            }
-        }
-
-        private void CenterLoadingGif()
-        {
-            if (loadingGif != null)
-            {
-                loadingGif.Location = new Point(
-                    (this.ClientSize.Width - loadingGif.Width) / 2,
-                    (this.ClientSize.Height - loadingGif.Height) / 2
-                );
-                loadingGif.BringToFront(); // Keep it on top
+                e.Graphics.FillRectangle(brush, this.ClientRectangle);
             }
         }
     }
