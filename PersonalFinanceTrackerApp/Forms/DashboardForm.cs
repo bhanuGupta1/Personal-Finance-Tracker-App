@@ -1,36 +1,70 @@
 ﻿using System;
 using System.Drawing;
-using System.Linq;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using PersonalFinanceTrackerApp.Data;
 using PersonalFinanceTrackerApp.Models;
+using System.Linq;
+using System.Collections.Generic;
+using PersonalFinanceTrackerApp.Controls;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     public partial class DashboardForm : Form
     {
-        private decimal monthlyBudget = 1000m;
-        private bool isDarkMode = true; // Default theme
+        private Panel pnlTop;
+        private Panel pnlChart;
+        private Panel pnlTransactions;
+        private Panel pnlCalendar;
+        private Panel pnlSummary;
+        private Label lblGreeting;
+        private Label lblWelcomeBack;
+        private Chart incomeExpenseChart;
+        private Chart doughnutChart;
+        private FlowLayoutPanel transactionsList;
+        private TableLayoutPanel mainContainer;
+
+        // Commenting unused fields
+        // private Label lblBalance;
+        // private Label lblGrowthRate;
+        private CustomCalendar calendar;
+
+        private readonly Color accentGreen = Color.FromArgb(76, 217, 100);
+        private readonly Color accentRed = Color.FromArgb(255, 59, 48);
+        private readonly Color darkBackground = Color.FromArgb(28, 28, 28);
+        private readonly Color darkPanel = Color.FromArgb(38, 38, 38);
 
         public DashboardForm()
         {
             InitializeComponent();
-            Load += DashboardForm_Load;
-            Resize += DashboardForm_Resize; // Ensure dynamic resizing for the loading GIF
+            this.DoubleBuffered = true;
+            InitializeModernUI();
         }
 
         private void DashboardForm_Load(object sender, EventArgs e)
         {
-            StartLoadingGif(); // Start the loading animation
+            LoadDashboardData();
+        }
+        private void InitializeModernUI()
+        {
+            this.Size = new Size(1200, 800);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.BackColor = darkBackground;
+            this.ForeColor = Color.White;
+
             try
             {
-                LoadDashboardData();
-                UpdateChart();
+                string backgroundPath = System.IO.Path.Combine(Application.StartupPath, "Resources", "dashboard_background.jpg");
+                if (System.IO.File.Exists(backgroundPath))
+                {
+                    this.BackgroundImage = Image.FromFile(backgroundPath);
+                    this.BackgroundImageLayout = ImageLayout.Stretch;
+                }
             }
-            finally
+            catch (Exception ex)
             {
-                StopLoadingGif(); // Stop the loading animation
+                System.Diagnostics.Debug.WriteLine($"Background image loading failed: {ex.Message}");
             }
             ApplyTheme(); // Apply the initial theme on load
         }
