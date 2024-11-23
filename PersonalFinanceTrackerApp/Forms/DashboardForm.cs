@@ -8,6 +8,7 @@ using PersonalFinanceTrackerApp.Models;
 using System.Linq;
 using System.Collections.Generic;
 using PersonalFinanceTrackerApp.Controls;
+using System.Diagnostics;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
@@ -685,29 +686,69 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             try
             {
-                var expenses = DataHandler.LoadData<Expense>("expenses.json");
-                var incomes = DataHandler.LoadData<Income>("incomes.json");
+                // Safely load data, falling back to empty lists if null
+                var expenses = DataHandler.LoadData<Expense>("expenses.json") ?? new List<Expense>();
+                var incomes = DataHandler.LoadData<Income>("incomes.json") ?? new List<Income>();
 
-                UpdateLineChartData(expenses, incomes);
-                UpdateDoughnutChartData(expenses, incomes);
-                UpdateTransactionsListData(expenses, incomes);
-
-                if (calendar != null)
+                if (expenses.Any() || incomes.Any())
                 {
-                    var transactionDates = new HashSet<DateTime>();
-                    foreach (var expense in expenses)
-                        transactionDates.Add(expense.Date.Date);
-                    foreach (var income in incomes)
-                        transactionDates.Add(income.Date.Date);
+                    // Update UI components with data
+                    UpdateLineChartData(expenses, incomes);
+                    UpdateDoughnutChartData(expenses, incomes);
+                    UpdateTransactionsListData(expenses, incomes);
 
-                    calendar.HighlightDates(transactionDates);
+                    // Highlight dates on the calendar
+                    if (calendar != null)
+                    {
+                        var transactionDates = new HashSet<DateTime>();
+                        foreach (var expense in expenses)
+                            transactionDates.Add(expense.Date.Date);
+                        foreach (var income in incomes)
+                            transactionDates.Add(income.Date.Date);
+
+                        calendar.HighlightDates(transactionDates);
+                    }
+                }
+                else
+                {
+                    // Display a friendly empty state if no data is found
+                    ShowEmptyState();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Log the error for debugging and inform the user
+                Debug.WriteLine($"Data loading error: {ex}");
+                MessageBox.Show("There was an error loading your data. Please try again.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        // Helper method to show an empty state when there is no data
+        private void ShowEmptyState()
+        {
+            // Clear existing UI elements
+            if (incomeExpenseChart != null)
+                incomeExpenseChart.Series.Clear();
+            if (doughnutChart != null)
+                doughnutChart.Series.Clear();
+            if (transactionsList != null)
+                transactionsList.Controls.Clear();
+
+            // Add a message prompting the user to add transactions
+            Label lblEmpty = new Label
+            {
+                Text = "No transactions yet.\nClick 'Add Income' or 'Add Expense' to get started!",
+                Font = new Font("Segoe UI", 12),
+                ForeColor = Color.Gray,
+                TextAlign = ContentAlignment.MiddleCenter,
+                AutoSize = false,
+                Size = new Size(transactionsList.Width - 30, 60),
+                Location = new Point(15, 50)
+            };
+            transactionsList.Controls.Add(lblEmpty);
+        }
+
         private void AddPanelHoverEffect(Panel panel)
         {
             Color originalColor = panel.BackColor;

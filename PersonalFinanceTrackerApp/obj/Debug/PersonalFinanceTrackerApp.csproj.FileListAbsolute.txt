@@ -38,6 +38,11 @@ C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\Pe
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.MediaPlayer.dll
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.WMPLib.dll
 C:\Users\brett\Desktop\PersonalFinanceTrackerApp\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.ResolveComReference.cache
+C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Resources\login_background.jpg
+C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Resources\dashboard_background.jpg
+C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\expenses.json
+C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\incomes.json
+C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\users.json
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.exe.config
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.pdb
@@ -60,8 +65,3 @@ C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTra
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\obj\Debug\Personal.8FB55B74.Up2Date
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
-C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Resources\login_background.jpg
-C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\expenses.json
-C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\incomes.json
-C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Data\users.json
-C:\Users\Rishi\Downloads\Documents\Studio 2\11_20 pft version\PersonalFinanceTrackerApp\bin\Debug\Resources\dashboard_background.jpg
