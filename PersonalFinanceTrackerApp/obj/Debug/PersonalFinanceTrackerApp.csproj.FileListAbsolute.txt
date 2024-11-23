@@ -110,7 +110,6 @@ C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFin
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.MediaPlayer.dll
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Interop.WMPLib.dll
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.csproj.ResolveComReference.cache
-C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.ForgotPasswordForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.DashboardForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ExpenseForm.resources
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.LoginForm.resources
@@ -124,3 +123,4 @@ C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFin
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
 C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\bin\Debug\PersonalFinanceTrackerApp.pdb
+C:\Users\brett\Source\Repos\bhanuGupta1\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ForgotPasswordForm.resources
