@@ -1,0 +1,12 @@
+[
+  {
+    "Email": "Bhanu",
+    "PasswordHash": "9dcbda748f32d315eac6e1d997c2e85a786597b626dc003ec5f14ab977d02a05",
+    "Role": "User"
+  },
+  {
+    "Email": "testmail1@gmail.com",
+    "PasswordHash": "b6bc7b58510319a151d168ba3d5aecb3ac0a9708d06dd930f37fbc89b6cdc697",
+    "Role": "User"
+  }
+]
