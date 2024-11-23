@@ -1,68 +1,39 @@
-﻿using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
-
-namespace PersonalFinanceTrackerApp.Forms
+﻿namespace PersonalFinanceTrackerApp.Forms
 {
     partial class DashboardForm
     {
-        private Panel mainPanel;
-        private Panel panelHeader;
-        private Panel panelSummary;
-        private Panel panelFooter;
-        private Label lblTotalIncome;
-        private Label lblTotalExpenses;
-        private Label lblBudgetRemaining;
-        private DataGridView dgvExpenses;
-        private DataGridView dgvIncome;
-        private Chart chartOverview;
-        private Chart pieChart;
-        private Button btnAddExpense;
-        private Button btnAddIncome;
-        private Button btnViewReports;
-        private Button btnToggleTheme;
-        private PictureBox backgroundGif;
-        private PictureBox loadingGif;
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
-            // Initialize Background GIF
-            this.backgroundGif = new PictureBox
-            {
-                ImageLocation = "Background.gif", // Path relative to bin\Debug
-                SizeMode = PictureBoxSizeMode.StretchImage,
-                Dock = DockStyle.Fill
-            };
-            if (!System.IO.File.Exists(backgroundGif.ImageLocation))
-            {
-                MessageBox.Show("Background GIF not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            this.Controls.Add(this.backgroundGif);
-            this.backgroundGif.SendToBack();
+            this.components = new System.ComponentModel.Container();
 
-            // Initialize Loading GIF
-            this.loadingGif = new PictureBox
-            {
-                ImageLocation = "Loading.gif", // Path relative to bin\Debug
-                SizeMode = PictureBoxSizeMode.AutoSize,
-                BackColor = Color.Transparent,
-                Visible = false // Initially hidden
-            };
-            if (!System.IO.File.Exists(loadingGif.ImageLocation))
-            {
-                MessageBox.Show("Loading GIF not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            this.Controls.Add(this.loadingGif);
+            // Initialize ToolTip
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
 
-            // Main Panel Setup
-            this.mainPanel = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(70, 70, 85)
-            };
-            this.Controls.Add(this.mainPanel);
-            this.mainPanel.BringToFront();
+            this.SuspendLayout();
 
             // Form Settings
             this.WindowState = FormWindowState.Maximized;
