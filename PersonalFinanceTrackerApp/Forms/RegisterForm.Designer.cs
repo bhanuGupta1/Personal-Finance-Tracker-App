@@ -26,7 +26,7 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             this.components = new System.ComponentModel.Container();
 
-            // Set form properties for full-screen
+            // Set form properties
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -38,7 +38,7 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "login_background.jpg"))
+                Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "Background.gif"))
             };
             this.Controls.Add(this.backgroundPictureBox);
 
@@ -107,6 +107,9 @@ namespace PersonalFinanceTrackerApp.Forms
             this.btnRegister.FlatAppearance.BorderSize = 0;
             this.btnRegister.Click += btnRegister_Click;
             this.panelMain.Controls.Add(this.btnRegister);
+
+            // Assign the correct Load event
+            this.Load += RegisterForm_Load;
         }
     }
 }
