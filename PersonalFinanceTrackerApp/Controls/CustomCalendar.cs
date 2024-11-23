@@ -137,24 +137,29 @@ namespace PersonalFinanceTrackerApp.Controls
                         continue;
 
                     DateTime currentDate = new DateTime(CurrentMonth.Year, CurrentMonth.Month, day);
-                    bool isHighlighted = highlightedDates.Exists(d => d.Date == currentDate.Date);
-                    bool isToday = currentDate.Date == DateTime.Now.Date;
 
-                    if (isHighlighted || isToday)
+                    // Calendar Improvements - Highlight Today
+                    if (currentDate.Date == DateTime.Today)
                     {
-                        using (var path = new GraphicsPath())
+                        using (var brush = new SolidBrush(HighlightColor)) // Use your accentGreen
                         {
-                            path.AddEllipse(x - 5, y - 5, 30, 30);
-                            using (var brush = new SolidBrush(isToday ?
-                                Color.FromArgb(76, 217, 100) : Color.FromArgb(60, 60, 90)))
-                            {
-                                g.FillPath(brush, path);
-                            }
+                            g.FillEllipse(brush, x - 2, y - 2, 24, 24); // Highlight today's date
                         }
                     }
 
-                    using (var brush = new SolidBrush(isHighlighted || isToday ?
-                        Color.White : Color.FromArgb(200, 200, 200)))
+                    // Calendar Improvements - Highlight Custom Dates
+                    if (highlightedDates.Contains(currentDate.Date))
+                    {
+                        using (var brush = new SolidBrush(Color.FromArgb(60, HighlightColor)))
+                        {
+                            g.FillEllipse(brush, x - 2, y - 2, 24, 24); // Highlight custom dates
+                        }
+                    }
+
+                    // Draw the date number
+                    using (var brush = new SolidBrush(highlightedDates.Contains(currentDate.Date) || currentDate.Date == DateTime.Today
+                        ? Color.White
+                        : Color.FromArgb(200, 200, 200)))
                     {
                         g.DrawString(day.ToString(), DateFont, brush, x, y);
                     }
@@ -163,6 +168,7 @@ namespace PersonalFinanceTrackerApp.Controls
                 }
             }
         }
+
 
         protected override void OnResize(EventArgs e)
         {
