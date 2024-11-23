@@ -57,6 +57,48 @@ namespace PersonalFinanceTrackerApp.Forms
             txtEmail.Text = "Email";
             txtEmail.ForeColor = Color.Gray;
 
+            txtNewPassword.Text = "New Password";
+            txtNewPassword.ForeColor = Color.Gray;
+            txtNewPassword.PasswordChar = '\0';
+
+            txtEmail.GotFocus += RemovePlaceholderText;
+            txtEmail.LostFocus += AddPlaceholderText;
+
+            txtNewPassword.GotFocus += RemovePlaceholderText;
+            txtNewPassword.LostFocus += AddPlaceholderText;
+        }
+
+        private void RemovePlaceholderText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (textBox.Text == "Email" || textBox.Text == "New Password")
+            {
+                textBox.Text = "";
+                textBox.ForeColor = Color.White;
+
+                if (textBox == txtNewPassword)
+                {
+                    txtNewPassword.PasswordChar = '•';
+                }
+            }
+        }
+
+        private void AddPlaceholderText(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                if (textBox == txtEmail)
+                {
+                    textBox.Text = "Email";
+                }
+                else if (textBox == txtNewPassword)
+                {
+                    textBox.Text = "New Password";
+                    txtNewPassword.PasswordChar = '\0';
+                }
+                textBox.ForeColor = Color.Gray;
+            }
         }
     }
 }
