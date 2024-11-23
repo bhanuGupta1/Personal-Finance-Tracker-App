@@ -685,43 +685,61 @@ namespace PersonalFinanceTrackerApp.Forms
                     return;
                 }
 
-                // Update Pie Chart
-                if (pieChart != null)
-                {
-                    pieChart.Series.Clear();
-                    var pieSeries = new Series
-                    {
-                        ChartType = SeriesChartType.Pie,
-                        Name = "IncomeExpenseRatio"
-                    };
-                    pieSeries.Points.AddXY("Income", incomes.Sum(i => i.Amount));
-                    pieSeries.Points.AddXY("Expenses", expenses.Sum(e => e.Amount));
-                    pieChart.Series.Add(pieSeries);
-                }
-            }
-            catch (Exception ex)
+                float progress = (float)currentStep / steps;
+                control.BackColor = Color.FromArgb(
+                    (int)(startColor.R + (endColor.R - startColor.R) * progress),
+                    (int)(startColor.G + (endColor.G - startColor.G) * progress),
+                    (int)(startColor.B + (endColor.B - startColor.B) * progress)
+                );
+            };
+
+            timer.Start();
+        }
+        private string GetFormattedDate(DateTime date)
+        {
+            if (date.Date == DateTime.Today)
+                return "Today";
+            if (date.Date == DateTime.Today.AddDays(-1))
+                return "Yesterday";
+            if (date.Year == DateTime.Today.Year)
+                return date.ToString("MMM dd");
+            return date.ToString("MMM dd, yyyy");
+        }
+        private string GetTimeOfDay()
+        {
+            var hour = DateTime.Now.Hour;
+            if (hour < 12) return "Morning";
+            if (hour < 17) return "Afternoon";
+            return "Evening";
+        }
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            AnimateFormLoad();
+        }
+
+        private void AnimateFormLoad()
+        {
+            this.Opacity = 0;
+            Timer fadeTimer = new Timer { Interval = 10 };
+            fadeTimer.Tick += (s, e) =>
             {
-                MessageBox.Show($"Error updating charts: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+                if (this.Opacity < 1)
+                    this.Opacity += 0.05;
+                else
+                    fadeTimer.Stop();
+            };
+            fadeTimer.Start();
         }
-
-        private void btnAddExpense_Click(object sender, EventArgs e)
+        protected override void OnPaint(PaintEventArgs e)
         {
-            new ExpenseForm().ShowDialog();
-            LoadDashboardData();
-            UpdateChart();
-        }
+            base.OnPaint(e);
 
-        private void btnAddIncome_Click(object sender, EventArgs e)
-        {
-            new IncomeForm().ShowDialog();
-            LoadDashboardData();
-            UpdateChart();
-        }
-
-        private void btnViewReports_Click(object sender, EventArgs e)
-        {
-            using (var reportsForm = new ReportsForm())
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                this.ClientRectangle,
+                Color.FromArgb(30, Color.Black),
+                Color.FromArgb(60, Color.Black),
+                90F))
             {
                 reportsForm.ShowDialog();
             }
