@@ -495,6 +495,76 @@ namespace PersonalFinanceTrackerApp.Forms
             );
         }
 
+        private void ShowAllTransactions()
+        {
+            var reportsForm = new ReportsForm();
+            reportsForm.ShowDialog();
+        }
+        private void InitializeCalendarPanel()
+        {
+            pnlCalendar = CreateRoundedPanel();
+
+            Label lblCalendar = new Label
+            {
+                Text = "Calendar",
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(15, 15)
+            };
+
+            calendar = new CustomCalendar
+            {
+                Location = new Point(15, 50),
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0, 40, 0, 0)
+            };
+
+            pnlCalendar.Controls.Add(lblCalendar);
+            pnlCalendar.Controls.Add(calendar);
+            mainContainer.Controls.Add(pnlCalendar, 1, 0);
+
+            AddPanelHoverEffect(pnlCalendar);
+        }
+        private void InitializeSummaryPanel()
+        {
+            pnlSummary = CreateRoundedPanel();
+
+            Label lblSummary = new Label
+            {
+                Text = "Summary",
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(15, 15)
+            };
+
+            doughnutChart = CreateEnhancedDoughnutChart();
+            doughnutChart.Location = new Point(15, 50);
+            doughnutChart.Size = new Size(pnlSummary.Width - 30, pnlSummary.Height - 70);
+            doughnutChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+
+            pnlSummary.Controls.Add(lblSummary);
+            pnlSummary.Controls.Add(doughnutChart);
+            mainContainer.Controls.Add(pnlSummary, 1, 1);
+
+            AddPanelHoverEffect(pnlSummary);
+        }
+        private Chart CreateEnhancedDoughnutChart()
+        {
+            var chart = new Chart
+            {
+                BackColor = Color.Transparent,
+                AntiAliasing = AntiAliasingStyles.All,
+                TextAntiAliasingQuality = TextAntiAliasingQuality.High
+            };
+
+            var chartArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
+                Area3DStyle =
+                {
+                    Enable3D = true,
         private void LoadDashboardData()
         {
             try
