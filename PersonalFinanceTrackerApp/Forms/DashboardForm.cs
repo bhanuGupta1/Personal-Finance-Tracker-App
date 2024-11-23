@@ -73,6 +73,7 @@ namespace PersonalFinanceTrackerApp.Forms
             InitializeTransactionsPanel();
             InitializeCalendarPanel();
             InitializeSummaryPanel();
+            AnimatePanels();
         }
         private void InitializeTopPanel()
         {
@@ -168,6 +169,25 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             return panel;
+        }
+        private void AnimatePanels()
+        {
+            var panels = new[] { pnlChart, pnlTransactions, pnlCalendar, pnlSummary };
+            int delay = 0;
+
+            foreach (var panel in panels)
+            {
+                panel.Visible = false; // Initially hide the panel
+                Timer timer = new Timer { Interval = 100 + delay };
+                timer.Tick += (s, e) =>
+                {
+                    panel.Visible = true; // Show the panel with a delay
+                    StartColorTransition(panel, Color.Transparent, panel.BackColor); // Smooth transition
+                    timer.Stop();
+                };
+                timer.Start();
+                delay += 100; // Increment delay for staggered animation
+            }
         }
 
         private void InitializeChartPanel()
