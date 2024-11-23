@@ -1,11 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using PersonalFinanceTrackerApp.Data;
 using PersonalFinanceTrackerApp.Models;
+using System.IO;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
@@ -14,50 +14,62 @@ namespace PersonalFinanceTrackerApp.Forms
         public ReportsForm()
         {
             InitializeComponent();
+            Load += ReportsForm_Load;
         }
 
         private void ReportsForm_Load(object sender, EventArgs e)
         {
-            LoadReports();
+            LoadReportData();
+            UpdateCharts();
         }
 
-        private void LoadReports()
+        private void LoadReportData()
         {
-            try
-            {
-                // Load data
-                var expenses = DataHandler.LoadData<Expense>("expenses.json");
-                var incomes = DataHandler.LoadData<Income>("incomes.json");
+            // Load income and expense data from files
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-                // Populate DataGridViews
-                dgvExpenses.DataSource = expenses;
-                dgvIncomes.DataSource = incomes;
+            // Calculate totals
+            decimal totalIncome = incomes.Sum(i => i.Amount);
+            decimal totalExpenses = expenses.Sum(e => e.Amount);
+            decimal netBalance = totalIncome - totalExpenses;
 
-                // Populate Summary Labels
-                lblTotalIncome.Text = $"Total Income: {incomes.Sum(i => i.Amount):C}";
-                lblTotalExpenses.Text = $"Total Expenses: {expenses.Sum(e => e.Amount):C}";
-                lblNetSavings.Text = $"Net Savings: {incomes.Sum(i => i.Amount) - expenses.Sum(e => e.Amount):C}";
+            // Update labels with summary values
+            lblTotalIncome.Text = $"Total Income: {totalIncome:C}";
+            lblTotalExpenses.Text = $"Total Expenses: {totalExpenses:C}";
+            lblNetBalance.Text = $"Net Balance: {netBalance:C}";
 
-                // Populate Charts
-                PopulateCharts(incomes, expenses);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error loading reports: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            // Bind data to data grids
+            dgvExpenses.DataSource = expenses;
+            dgvIncome.DataSource = incomes;
         }
 
-        private void PopulateCharts(List<Income> incomes, List<Expense> expenses)
+        private void UpdateCharts()
         {
-            chartIncomeExpense.Series.Clear();
+            // Load income and expense data from files
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-            // Line Chart: Income and Expense Trends
-            var incomeSeries = new Series("Income")
+            // Clear previous series
+            pieChart.Series.Clear();
+            lineChart.Series.Clear();
+
+            // Pie Chart for Income vs Expenses
+            Series pieSeries = new Series("IncomeExpenseRatio")
+            {
+                ChartType = SeriesChartType.Pie
+            };
+            pieSeries.Points.AddXY("Income", incomes.Sum(i => i.Amount));
+            pieSeries.Points.AddXY("Expenses", expenses.Sum(e => e.Amount));
+            pieChart.Series.Add(pieSeries);
+
+            // Line Chart for trend over time
+            Series incomeSeries = new Series("Income")
             {
                 ChartType = SeriesChartType.Line,
                 XValueType = ChartValueType.Date
             };
-            var expenseSeries = new Series("Expenses")
+            Series expenseSeries = new Series("Expenses")
             {
                 ChartType = SeriesChartType.Line,
                 XValueType = ChartValueType.Date
@@ -67,18 +79,20 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 incomeSeries.Points.AddXY(income.Date, income.Amount);
             }
-
             foreach (var expense in expenses)
             {
                 expenseSeries.Points.AddXY(expense.Date, expense.Amount);
             }
+            lineChart.Series.Add(incomeSeries);
+            lineChart.Series.Add(expenseSeries);
+        }
 
-            chartIncomeExpense.Series.Add(incomeSeries);
-            chartIncomeExpense.Series.Add(expenseSeries);
+        private void btnExportToCSV_Click(object sender, EventArgs e)
+        {
+            var expenses = DataHandler.LoadData<Expense>("expenses.json");
+            var incomes = DataHandler.LoadData<Income>("incomes.json");
 
-            // Pie Chart: Income vs Expense Distribution
-            chartDistribution.Series.Clear();
-            var pieSeries = new Series
+            using (SaveFileDialog sfd = new SaveFileDialog() { Filter = "CSV file|*.csv", FileName = "FinanceReport.csv" })
             {
                 ChartType = SeriesChartType.Pie,
                 Name = "Distribution"
