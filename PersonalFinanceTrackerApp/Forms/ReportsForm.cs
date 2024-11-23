@@ -94,12 +94,27 @@ namespace PersonalFinanceTrackerApp.Forms
 
             using (SaveFileDialog sfd = new SaveFileDialog() { Filter = "CSV file|*.csv", FileName = "FinanceReport.csv" })
             {
-                ChartType = SeriesChartType.Pie,
-                Name = "Distribution"
-            };
-            pieSeries.Points.AddXY("Income", incomes.Sum(i => i.Amount));
-            pieSeries.Points.AddXY("Expenses", expenses.Sum(e => e.Amount));
-            chartDistribution.Series.Add(pieSeries);
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    using (StreamWriter sw = new StreamWriter(sfd.FileName))
+                    {
+                        sw.WriteLine("Income Report");
+                        sw.WriteLine("Date,Amount,Source");
+                        foreach (var income in incomes)
+                        {
+                            sw.WriteLine($"{income.Date},{income.Amount},{income.Source}");
+                        }
+
+                        sw.WriteLine("\nExpense Report");
+                        sw.WriteLine("Date,Amount,Category");
+                        foreach (var expense in expenses)
+                        {
+                            sw.WriteLine($"{expense.Date},{expense.Amount},{expense.Category}");
+                        }
+                    }
+                    MessageBox.Show("Report exported successfully.", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
         }
     }
 }
