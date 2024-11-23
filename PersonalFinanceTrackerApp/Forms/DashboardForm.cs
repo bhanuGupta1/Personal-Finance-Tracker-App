@@ -299,7 +299,6 @@ namespace PersonalFinanceTrackerApp.Forms
                 ChartType = SeriesChartType.SplineArea,
                 Color = Color.FromArgb(150, accentGreen),
                 BorderWidth = 3,
-                BorderColor = accentGreen,
                 MarkerStyle = MarkerStyle.Circle,
                 MarkerSize = 8,
                 MarkerColor = accentGreen
@@ -310,7 +309,6 @@ namespace PersonalFinanceTrackerApp.Forms
                 ChartType = SeriesChartType.SplineArea,
                 Color = Color.FromArgb(150, accentRed),
                 BorderWidth = 3,
-                BorderColor = accentRed,
                 MarkerStyle = MarkerStyle.Circle,
                 MarkerSize = 8,
                 MarkerColor = accentRed
@@ -333,22 +331,39 @@ namespace PersonalFinanceTrackerApp.Forms
 
             foreach (var data in monthlyData)
             {
-                DataPoint incomePoint = new DataPoint();
-                incomePoint.SetValueXY(data.Month, (double)data.TotalIncome);
-                incomePoint.ToolTip = $"Income: ${data.TotalIncome:N0}";
-                incomePoint.AxisLabel = data.Month.ToString("MMM");
+                // Add data point for income
+                var incomePoint = new DataPoint
+                {
+                    XValue = data.Month.ToOADate(),
+                    YValues = new[] { (double)data.TotalIncome },
+                    ToolTip = $"Income: ${data.TotalIncome:N0}",
+                    AxisLabel = data.Month.ToString("MMM")
+                };
                 incomeSeries.Points.Add(incomePoint);
 
-                DataPoint expensePoint = new DataPoint();
-                expensePoint.SetValueXY(data.Month, (double)data.TotalExpenses);
-                expensePoint.ToolTip = $"Expenses: ${data.TotalExpenses:N0}";
-                expensePoint.AxisLabel = data.Month.ToString("MMM");
+                // Add data point for expenses
+                var expensePoint = new DataPoint
+                {
+                    XValue = data.Month.ToOADate(),
+                    YValues = new[] { (double)data.TotalExpenses },
+                    ToolTip = $"Expenses: ${data.TotalExpenses:N0}",
+                    AxisLabel = data.Month.ToString("MMM")
+                };
                 expenseSeries.Points.Add(expensePoint);
             }
 
+            // Add series to the chart
             incomeExpenseChart.Series.Add(incomeSeries);
             incomeExpenseChart.Series.Add(expenseSeries);
+
+            // Enable animations for better visualization
+            foreach (var series in incomeExpenseChart.Series)
+            {
+                series["EnableAnimation"] = "True";
+                series["AnimationDuration"] = "1.5";
+            }
         }
+
         private void InitializeTransactionsPanel()
         {
             // Create a rounded panel to host the transactions section
@@ -647,34 +662,39 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             if (doughnutChart == null) return;
 
-            // Clear existing series
             doughnutChart.Series.Clear();
-
-            // Initialize the doughnut chart series
             var series = new Series("Summary")
             {
                 ChartType = SeriesChartType.Doughnut,
                 CustomProperties = "DoughnutRadius=85,PieStartAngle=270"
             };
 
-            // Calculate total income, expenses, and balance
+            // Calculate totals
             decimal totalIncome = incomes.Sum(i => i.Amount);
             decimal totalExpenses = expenses.Sum(e => e.Amount);
             decimal total = totalIncome + totalExpenses;
 
             if (total > 0)
             {
-                // Add Income data point
-                var incomePoint = series.Points.AddXY("Income", (double)totalIncome);
-                incomePoint.Color = accentGreen;
-                incomePoint.LegendText = $"Income (${totalIncome:N0}) ({(totalIncome / total * 100):N1}%)";
+                // Add income data point
+                var incomePoint = new DataPoint
+                {
+                    YValues = new[] { (double)totalIncome },
+                    Color = accentGreen,
+                    LegendText = $"Income (${totalIncome:N0}) ({(totalIncome / total * 100):N1}%)"
+                };
+                series.Points.Add(incomePoint);
 
-                // Add Expenses data point
-                var expensePoint = series.Points.AddXY("Expenses", (double)totalExpenses);
-                expensePoint.Color = accentRed;
-                expensePoint.LegendText = $"Expenses (${totalExpenses:N0}) ({(totalExpenses / total * 100):N1}%)";
+                // Add expense data point
+                var expensePoint = new DataPoint
+                {
+                    YValues = new[] { (double)totalExpenses },
+                    Color = accentRed,
+                    LegendText = $"Expenses (${totalExpenses:N0}) ({(totalExpenses / total * 100):N1}%)"
+                };
+                series.Points.Add(expensePoint);
 
-                // Add center annotation showing balance
+                // Add center annotation for balance
                 var totalBalance = totalIncome - totalExpenses;
                 var annotation = new TextAnnotation
                 {
@@ -686,21 +706,23 @@ namespace PersonalFinanceTrackerApp.Forms
                     Alignment = ContentAlignment.MiddleCenter
                 };
 
-                // Clear existing annotations and add the new one
                 doughnutChart.Annotations.Clear();
                 doughnutChart.Annotations.Add(annotation);
             }
             else
             {
                 // Handle empty state with placeholder
-                var emptyPoint = series.Points.AddXY("No Data", 1);
-                emptyPoint.Color = Color.FromArgb(40, 40, 40);
-                emptyPoint.LegendText = "No transactions yet";
+                var emptyPoint = new DataPoint
+                {
+                    YValues = new[] { 1.0 }, // Explicitly cast 1 to double
+                    Color = Color.FromArgb(40, 40, 40),
+                    LegendText = "No transactions yet"
+                };
+                series.Points.Add(emptyPoint);
             }
-
-            // Add the series to the chart
             doughnutChart.Series.Add(series);
         }
+
 
 
         private void LoadDashboardData()
