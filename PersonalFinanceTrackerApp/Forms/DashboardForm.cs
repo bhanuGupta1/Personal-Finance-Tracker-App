@@ -414,38 +414,46 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             if (transactionsList == null) return;
 
+            // Temporarily suspend layout updates to improve performance
+            transactionsList.SuspendLayout();
             transactionsList.Controls.Clear();
 
-            var allTransactions = new List<Control>();
+            // Combine expenses and incomes into one unified list for sorting
+            var allTransactions = expenses
+                .Select(e => new
+                {
+                    Title = e.Category,
+                    Date = e.Date,
+                    Amount = e.Amount,
+                    IsIncome = false // Mark as expense
+                })
+                .Concat(incomes.Select(i => new
+                {
+                    Title = i.Source,
+                    Date = i.Date,
+                    Amount = i.Amount,
+                    IsIncome = true // Mark as income
+                }))
+                .OrderByDescending(t => t.Date) // Sort by date (most recent first)
+                .Take(10) // Limit to the 10 most recent transactions
+                .ToList();
 
-            foreach (var expense in expenses.OrderByDescending(e => e.Date).Take(5))
+            // Create transaction panels and add them to the list
+            foreach (var transaction in allTransactions)
             {
                 var panel = CreateTransactionItem(
-                    expense.Category,
-                    expense.Date,
-                    expense.Amount,
-                    false
+                    transaction.Title,
+                    transaction.Date,
+                    transaction.Amount,
+                    transaction.IsIncome
                 );
-                allTransactions.Add(panel);
+                transactionsList.Controls.Add(panel);
             }
 
-            foreach (var income in incomes.OrderByDescending(i => i.Date).Take(5))
-            {
-                var panel = CreateTransactionItem(
-                    income.Source,
-                    income.Date,
-                    income.Amount,
-                    true
-                );
-                allTransactions.Add(panel);
-            }
-
-            foreach (var transaction in allTransactions.OrderByDescending(t =>
-                (t.Tag as DateTime?).GetValueOrDefault(DateTime.MinValue)))
-            {
-                transactionsList.Controls.Add(transaction);
-            }
+            // Resume layout updates
+            transactionsList.ResumeLayout();
         }
+
         private Panel CreateTransactionItem(string title, DateTime date, decimal amount, bool isIncome)
         {
             Panel panel = new Panel
