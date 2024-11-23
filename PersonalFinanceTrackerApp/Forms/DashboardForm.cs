@@ -168,6 +168,87 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeMainLayout()
         {
+            mainContainer = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20),
+                ColumnCount = 2,
+                RowCount = 2,
+                BackColor = Color.Transparent
+            };
+
+            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65));
+            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
+            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+
+            this.Controls.Add(mainContainer);
+            mainContainer.BringToFront();
+
+            // Add fade-in animation
+            mainContainer.Visible = false;
+            Timer fadeTimer = new Timer { Interval = 30 };
+            int opacity = 0;
+            fadeTimer.Tick += (s, e) =>
+            {
+                opacity += 10;
+                if (opacity >= 100)
+                {
+                    fadeTimer.Stop();
+                    mainContainer.Visible = true;
+                    return;
+                }
+                mainContainer.BackColor = Color.FromArgb(opacity, Color.Black);
+            };
+            fadeTimer.Start();
+        }
+        private Panel CreateRoundedPanel()
+        {
+            return new RoundedPanel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(10),
+                BackColor = Color.FromArgb(28, 28, 28),
+                Padding = new Padding(15),
+                Radius = 15
+            };
+        }
+        private void InitializeChartPanel()
+        {
+            pnlChart = CreateRoundedPanel();
+
+            Label lblChartTitle = new Label
+            {
+                Text = "Income vs Expenses",
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Color.White,
+                AutoSize = true,
+                Location = new Point(15, 15)
+            };
+
+            incomeExpenseChart = CreateEnhancedLineChart();
+            incomeExpenseChart.Location = new Point(15, 50);
+            incomeExpenseChart.Size = new Size(pnlChart.Width - 30, pnlChart.Height - 70);
+            incomeExpenseChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+
+            pnlChart.Controls.Add(lblChartTitle);
+            pnlChart.Controls.Add(incomeExpenseChart);
+            mainContainer.Controls.Add(pnlChart, 0, 0);
+
+            AddPanelHoverEffect(pnlChart);
+        }
+        private Chart CreateEnhancedLineChart()
+        {
+            var chart = new Chart
+            {
+                BackColor = Color.Transparent,
+                AntiAliasing = AntiAliasingStyles.All,
+                TextAntiAliasingQuality = TextAntiAliasingQuality.High
+            };
+
+            var chartArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
             CenterLoadingGif(); // Adjust the position of the loading GIF on resize
         }
 
