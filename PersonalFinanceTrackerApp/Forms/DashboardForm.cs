@@ -143,7 +143,7 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private Panel CreateRoundedPanel()
         {
-            return new RoundedPanel
+            var panel = new RoundedPanel
             {
                 Dock = DockStyle.Fill,
                 Margin = new Padding(10),
@@ -151,7 +151,25 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new Padding(15),
                 Radius = 15
             };
+
+            // Add shadow effect
+            panel.Paint += (s, e) =>
+            {
+                using (var path = new GraphicsPath())
+                {
+                    path.AddRectangle(panel.ClientRectangle);
+                    using (var brush = new PathGradientBrush(path))
+                    {
+                        brush.CenterColor = Color.FromArgb(40, 0, 0, 0); // Shadow color
+                        brush.SurroundColors = new[] { Color.Transparent }; // Fade to transparent
+                        e.Graphics.FillPath(brush, path);
+                    }
+                }
+            };
+
+            return panel;
         }
+
         private void InitializeChartPanel()
         {
             pnlChart = CreateRoundedPanel();
