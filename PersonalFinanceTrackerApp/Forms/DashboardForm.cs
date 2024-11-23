@@ -115,10 +115,58 @@ namespace PersonalFinanceTrackerApp.Forms
             btnExpenses.FlatAppearance.BorderSize = 0;
             btnExpenses.Click += (s, e) =>
             {
-            ApplyTheme(); // Apply the initial theme on load
+                ExpenseForm expensesForm = new ExpenseForm(); // Instantiate the ExpensesForm
+                expensesForm.ShowDialog(); // Show the form as a modal dialog
+            };
+
+            // Income Button
+            Button btnIncome = new Button
+            {
+                Text = "Income",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(76, 217, 100),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(100, 40),
+                Location = new Point(610, 30) // Adjust the position if needed
+            };
+            btnIncome.FlatAppearance.BorderSize = 0;
+            btnIncome.Click += (s, e) =>
+            {
+                IncomeForm incomeForm = new IncomeForm(); // Instantiate the IncomeForm
+                incomeForm.ShowDialog(); // Show the form as a modal dialog
+            };
+
+            // Reports Button
+            Button btnReports = new Button
+            {
+                Text = "Reports",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(76, 217, 100),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(100, 40),
+                Location = new Point(720, 30) // Adjust the position if needed
+            };
+            btnReports.FlatAppearance.BorderSize = 0;
+            btnReports.Click += (s, e) =>
+            {
+                ReportsForm reportsForm = new ReportsForm(); // Instantiate the ReportsForm
+                reportsForm.ShowDialog(); // Show the form as a modal dialog
+            };
+
+            // Add controls to the panel
+            pnlTop.Controls.Add(lblGreeting);
+            pnlTop.Controls.Add(lblWelcomeBack);
+            pnlTop.Controls.Add(btnExpenses);
+            pnlTop.Controls.Add(btnIncome);
+            pnlTop.Controls.Add(btnReports);
+
+            // Add the panel to the form
+            this.Controls.Add(pnlTop);
         }
 
-        private void DashboardForm_Resize(object sender, EventArgs e)
+        private void InitializeMainLayout()
         {
             CenterLoadingGif(); // Adjust the position of the loading GIF on resize
         }
