@@ -249,6 +249,87 @@ namespace PersonalFinanceTrackerApp.Forms
             var chartArea = new ChartArea
             {
                 BackColor = Color.Transparent,
+                BorderColor = Color.Transparent,
+                AxisX =
+                {
+                    LineColor = Color.FromArgb(100, 100, 100),
+                    MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
+                    LabelStyle =
+                    {
+                        Font = new Font("Segoe UI", 9),
+                        ForeColor = Color.FromArgb(200, 200, 200)
+                    },
+                    IntervalAutoMode = IntervalAutoMode.VariableCount
+                },
+                AxisY =
+                {
+                    LineColor = Color.FromArgb(100, 100, 100),
+                    MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
+                    LabelStyle =
+                    {
+                        Font = new Font("Segoe UI", 9),
+                        ForeColor = Color.FromArgb(200, 200, 200),
+                        Format = "${0:N0}"
+                    }
+                }
+            };
+
+            chartArea.BackGradientStyle = GradientStyle.TopBottom;
+            chartArea.BackSecondaryColor = Color.FromArgb(20, Color.Black);
+
+            chart.ChartAreas.Add(chartArea);
+
+            var legend = new Legend
+            {
+                BackColor = Color.Transparent,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10),
+                Docking = Docking.Top,
+                Alignment = StringAlignment.Center
+            };
+            chart.Legends.Add(legend);
+
+            return chart;
+        }
+        private void UpdateLineChartData(List<Expense> expenses, List<Income> incomes)
+        {
+            if (incomeExpenseChart == null) return;
+
+            incomeExpenseChart.Series.Clear();
+
+            var incomeSeries = new Series("Income")
+            {
+                ChartType = SeriesChartType.SplineArea,
+                Color = Color.FromArgb(150, accentGreen),
+                BorderWidth = 3,
+                BorderColor = accentGreen,
+                MarkerStyle = MarkerStyle.Circle,
+                MarkerSize = 8,
+                MarkerColor = accentGreen
+            };
+
+            var expenseSeries = new Series("Expenses")
+            {
+                ChartType = SeriesChartType.SplineArea,
+                Color = Color.FromArgb(150, accentRed),
+                BorderWidth = 3,
+                BorderColor = accentRed,
+                MarkerStyle = MarkerStyle.Circle,
+                MarkerSize = 8,
+                MarkerColor = accentRed
+            };
+
+            var monthlyData = expenses.Concat<object>(incomes)
+                .GroupBy(item =>
+                {
+                    DateTime date = item is Expense e ? e.Date : ((Income)item).Date;
+                    return new DateTime(date.Year, date.Month, 1);
+                })
+                .OrderBy(g => g.Key)
+                .Select(g => new
+                {
+                    Month = g.Key,
+                    TotalIncome = g.OfType<Income>().Sum(i => i.Amount),
             CenterLoadingGif(); // Adjust the position of the loading GIF on resize
         }
 
