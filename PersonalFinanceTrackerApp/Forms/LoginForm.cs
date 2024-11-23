@@ -9,9 +9,11 @@ namespace PersonalFinanceTrackerApp.Forms
 {
     public partial class LoginForm : Form
     {
+
         public LoginForm()
         {
             InitializeComponent();
+            InitializeForgotPasswordLink();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -104,6 +106,33 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             var registerForm = new RegisterForm();
             registerForm.Show();
+            this.Hide();
+        }
+
+        private void InitializeForgotPasswordLink()
+        {
+            // Initialize the LinkLabel
+            linkForgotPassword = new LinkLabel
+            {
+                Text = "Forgot Password?",
+                AutoSize = true,
+                Location = new Point(200, 230), // Adjust based on your layout
+                LinkColor = Color.LightBlue,
+                ActiveLinkColor = Color.White,
+                Font = new Font("Segoe UI", 10, FontStyle.Regular),
+                Cursor = Cursors.Hand
+            };
+
+            linkForgotPassword.Click += LinkForgotPassword_Click;
+
+            // Add to the form
+            this.Controls.Add(linkForgotPassword);
+        }
+
+        private void LinkForgotPassword_Click(object sender, EventArgs e)
+        {
+            var forgotPasswordForm = new ForgotPasswordForm();
+            forgotPasswordForm.Show();
             this.Hide();
         }
     }

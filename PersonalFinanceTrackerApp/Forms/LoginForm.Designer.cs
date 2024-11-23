@@ -13,6 +13,7 @@ namespace PersonalFinanceTrackerApp.Forms
         private Panel panelMain;
         private PictureBox backgroundPictureBox;
         private LinkLabel linkRegister;
+        private LinkLabel linkForgotPassword; // Forgot Password LinkLabel
 
         protected override void Dispose(bool disposing)
         {
@@ -43,15 +44,14 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.Controls.Add(this.backgroundPictureBox);
 
-
             // Main panel
             this.panelMain = new Panel
             {
                 BackColor = Color.FromArgb(200, 30, 30, 45),
-                Size = new Size(400, 400),
+                Size = new Size(400, 450),
                 Location = new Point(
                     (this.ClientSize.Width - 400) / 2,
-                    (this.ClientSize.Height - 400) / 2
+                    (this.ClientSize.Height - 450) / 2
                 )
             };
             this.backgroundPictureBox.Controls.Add(this.panelMain);
@@ -110,6 +110,18 @@ namespace PersonalFinanceTrackerApp.Forms
             this.btnLogin.Click += btnLogin_Click;
             this.panelMain.Controls.Add(this.btnLogin);
 
+            // Forgot Password link
+            this.linkForgotPassword = new LinkLabel
+            {
+                Text = "Forgot Password?",
+                Font = new Font("Segoe UI", 9F),
+                LinkColor = Color.LightBlue,
+                AutoSize = true,
+                Location = new Point((this.panelMain.Width - 300) / 2 + 90, 270)
+            };
+            this.linkForgotPassword.LinkClicked += LinkForgotPassword_LinkClicked; // Event handler
+            this.panelMain.Controls.Add(this.linkForgotPassword);
+
             // Register link
             this.linkRegister = new LinkLabel
             {
@@ -117,13 +129,21 @@ namespace PersonalFinanceTrackerApp.Forms
                 Font = new Font("Segoe UI", 9F),
                 LinkColor = Color.LightBlue,
                 AutoSize = true,
-                Location = new Point((this.panelMain.Width - 300) / 2 + 50, 280)
+                Location = new Point((this.panelMain.Width - 300) / 2 + 50, 300)
             };
             this.linkRegister.LinkClicked += linkRegister_LinkClicked;
             this.panelMain.Controls.Add(this.linkRegister);
 
             // Assign the correct Load event
             this.Load += LoginForm_Load;
+        }
+
+        // Event handler for Forgot Password link
+        private void LinkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            var forgotPasswordForm = new ForgotPasswordForm();
+            forgotPasswordForm.Show();
+            this.Hide();
         }
     }
 }
