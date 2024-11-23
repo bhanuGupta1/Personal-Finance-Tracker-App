@@ -73,6 +73,17 @@ namespace PersonalFinanceTrackerApp.Forms
             txtPassword.GotFocus += RemoveText;
             txtPassword.LostFocus += AddText;
         }
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            var startForm = new StartForm();
+            startForm.Show();
+            this.Hide();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
 
         private void RemoveText(object sender, EventArgs e)
         {

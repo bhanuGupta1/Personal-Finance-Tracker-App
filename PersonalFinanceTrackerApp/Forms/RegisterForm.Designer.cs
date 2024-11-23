@@ -46,10 +46,10 @@ namespace PersonalFinanceTrackerApp.Forms
             this.panelMain = new Panel
             {
                 BackColor = Color.FromArgb(200, 30, 30, 45),
-                Size = new Size(400, 400),
+                Size = new Size(400, 450),
                 Location = new Point(
                     (this.ClientSize.Width - 400) / 2,
-                    (this.ClientSize.Height - 400) / 2
+                    (this.ClientSize.Height - 450) / 2
                 )
             };
             this.backgroundPictureBox.Controls.Add(this.panelMain);
@@ -108,8 +108,39 @@ namespace PersonalFinanceTrackerApp.Forms
             this.btnRegister.Click += btnRegister_Click;
             this.panelMain.Controls.Add(this.btnRegister);
 
+            // Back button
+            var btnBack = new Button
+            {
+                Text = "Back",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(90, 90, 180),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(120, 40),
+                Location = new Point((this.panelMain.Width - 260) / 2, 340)
+            };
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.Click += btnBack_Click;
+            this.panelMain.Controls.Add(btnBack);
+
+            // Close button
+            var btnClose = new Button
+            {
+                Text = "Close",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(180, 50, 50),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(120, 40),
+                Location = new Point((this.panelMain.Width - 260) / 2 + 140, 340)
+            };
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.Click += btnClose_Click;
+            this.panelMain.Controls.Add(btnClose);
+
             // Assign the correct Load event
             this.Load += RegisterForm_Load;
         }
     }
 }
+
