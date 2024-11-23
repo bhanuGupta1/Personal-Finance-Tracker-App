@@ -654,51 +654,35 @@ namespace PersonalFinanceTrackerApp.Forms
                     foreach (var income in incomes)
                         transactionDates.Add(income.Date.Date);
 
-                dgvExpenses.DataSource = expenses;
-                dgvIncome.DataSource = incomes;
+                    calendar.HighlightDates(transactionDates);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        private void UpdateChart()
+        private void AddPanelHoverEffect(Panel panel)
         {
-            try
+            Color originalColor = panel.BackColor;
+            panel.MouseEnter += (s, e) => StartColorTransition(panel, originalColor, ControlPaint.Light(originalColor, 0.1f));
+            panel.MouseLeave += (s, e) => StartColorTransition(panel, panel.BackColor, originalColor);
+        }
+
+        private void StartColorTransition(Control control, Color startColor, Color endColor)
+        {
+            const int steps = 10;
+            Timer timer = new Timer { Interval = 20 };
+            int currentStep = 0;
+
+            timer.Tick += (s, e) =>
             {
-                // Load data for incomes and expenses
-                var expenses = DataHandler.LoadData<Expense>("expenses.json");
-                var incomes = DataHandler.LoadData<Income>("incomes.json");
-
-                // Clear previous data in the chart
-                if (chartOverview != null)
+                currentStep++;
+                if (currentStep >= steps)
                 {
-                    chartOverview.Series.Clear();
-
-                    var incomeSeries = new Series("Income")
-                    {
-                        ChartType = SeriesChartType.Line,
-                        XValueType = ChartValueType.Date
-                    };
-                    var expensesSeries = new Series("Expenses")
-                    {
-                        ChartType = SeriesChartType.Line,
-                        XValueType = ChartValueType.Date
-                    };
-
-                    chartOverview.Series.Add(incomeSeries);
-                    chartOverview.Series.Add(expensesSeries);
-
-                    foreach (var income in incomes)
-                    {
-                        incomeSeries.Points.AddXY(income.Date, income.Amount);
-                    }
-
-                    foreach (var expense in expenses)
-                    {
-                        expensesSeries.Points.AddXY(expense.Date, expense.Amount);
-                    }
+                    control.BackColor = endColor;
+                    timer.Stop();
+                    return;
                 }
 
                 // Update Pie Chart
