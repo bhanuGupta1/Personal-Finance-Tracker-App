@@ -86,3 +86,90 @@ namespace PersonalFinanceTrackerApp.Controls
             lblMonthYear.Location = new Point((Width - lblMonthYear.Width) / 2, 15);
         }
 
+        public void HighlightDates(IEnumerable<DateTime> dates)
+        {
+            highlightedDates.Clear();
+            highlightedDates.AddRange(dates);
+            this.Invalidate();
+        }
+
+        private void NavigateMonth(int months)
+        {
+            CurrentMonth = CurrentMonth.AddMonths(months);
+            UpdateMonthYearLabel();
+            this.Invalidate();
+        }
+
+        private void CustomCalendar_Paint(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+
+            // Draw day names
+            int dayWidth = (Width - 40) / 7;
+            int startY = 60;
+
+            for (int i = 0; i < DayNames.Length; i++)
+            {
+                using (var brush = new SolidBrush(Color.FromArgb(150, 150, 150)))
+                {
+                    g.DrawString(DayNames[i], DayFont, brush,
+                        20 + (i * dayWidth) + (dayWidth / 2) - 5, startY);
+                }
+            }
+
+            // Calculate first day of month
+            DateTime firstDay = new DateTime(CurrentMonth.Year, CurrentMonth.Month, 1);
+            int offset = ((int)firstDay.DayOfWeek + 6) % 7; // Monday = 0
+
+            // Draw dates
+            int day = 1;
+            int maxDays = DateTime.DaysInMonth(CurrentMonth.Year, CurrentMonth.Month);
+
+            for (int row = 0; row < 6; row++)
+            {
+                for (int col = 0; col < 7; col++)
+                {
+                    int x = 20 + (col * dayWidth);
+                    int y = startY + 30 + (row * 30);
+
+                    if (row == 0 && col < offset || day > maxDays)
+                        continue;
+
+                    DateTime currentDate = new DateTime(CurrentMonth.Year, CurrentMonth.Month, day);
+                    bool isHighlighted = highlightedDates.Exists(d => d.Date == currentDate.Date);
+                    bool isToday = currentDate.Date == DateTime.Now.Date;
+
+                    if (isHighlighted || isToday)
+                    {
+                        using (var path = new GraphicsPath())
+                        {
+                            path.AddEllipse(x - 5, y - 5, 30, 30);
+                            using (var brush = new SolidBrush(isToday ?
+                                Color.FromArgb(76, 217, 100) : Color.FromArgb(60, 60, 90)))
+                            {
+                                g.FillPath(brush, path);
+                            }
+                        }
+                    }
+
+                    using (var brush = new SolidBrush(isHighlighted || isToday ?
+                        Color.White : Color.FromArgb(200, 200, 200)))
+                    {
+                        g.DrawString(day.ToString(), DateFont, brush, x, y);
+                    }
+
+                    day++;
+                }
+            }
+        }
+
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            if (btnNext != null)
+                btnNext.Location = new Point(Width - 45, 15);
+            UpdateMonthYearLabel();
+        }
+    }
+}
