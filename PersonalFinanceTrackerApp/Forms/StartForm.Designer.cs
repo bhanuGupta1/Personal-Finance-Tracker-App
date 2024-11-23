@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
@@ -12,6 +14,7 @@ namespace PersonalFinanceTrackerApp.Forms
         private Button btnRegister;
         private Label lblWelcome;
         private Panel gradientPanel;
+        private PictureBox placeholderGIF; // Placeholder for the cool GIF
 
         protected override void Dispose(bool disposing)
         {
@@ -24,13 +27,12 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeComponent()
         {
-            // Initialize the form
             this.components = new System.ComponentModel.Container();
             this.Text = "Personal Finance Tracker";
-            this.ClientSize = new System.Drawing.Size(800, 500);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.StartPosition = FormStartPosition.CenterScreen;
+            this.FormBorderStyle = FormBorderStyle.None;
             this.BackColor = Color.FromArgb(30, 30, 50);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.ClientSize = new Size(800, 500);
 
             // Gradient Panel
             this.gradientPanel = new Panel
@@ -38,7 +40,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 Dock = DockStyle.Fill,
                 BackColor = Color.Transparent
             };
-            this.gradientPanel.Paint += new PaintEventHandler(this.GradientPanel_Paint);
+            this.gradientPanel.Paint += GradientPanel_Paint;
             this.Controls.Add(this.gradientPanel);
 
             // Welcome Label
@@ -53,6 +55,26 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.gradientPanel.Controls.Add(this.lblWelcome);
 
+            // Placeholder GIF
+            this.placeholderGIF = new PictureBox
+            {
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                Size = new Size(400, 200),
+                Location = new Point((this.ClientSize.Width - 400) / 2, 120) // Center the GIF
+            };
+            this.gradientPanel.Controls.Add(this.placeholderGIF);
+
+            // Load GIF from bin\Debug
+            string gifPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "giphy.gif");
+            if (File.Exists(gifPath))
+            {
+                this.placeholderGIF.Image = Image.FromFile(gifPath);
+            }
+            else
+            {
+                MessageBox.Show($"GIF not found at {gifPath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
             // Login Button
             this.btnLogin = new Button
             {
@@ -61,11 +83,10 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.FromArgb(90, 90, 180),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(200, 50),
-                Location = new Point((this.ClientSize.Width - 200) / 2, 200)
+                Size = new Size(200, 50)
             };
             this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.Click += new EventHandler(this.BtnLogin_Click);
+            this.btnLogin.Click += BtnLogin_Click;
             this.gradientPanel.Controls.Add(this.btnLogin);
 
             // Register Button
@@ -76,11 +97,10 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.FromArgb(60, 150, 60),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(200, 50),
-                Location = new Point((this.ClientSize.Width - 200) / 2, 280)
+                Size = new Size(200, 50)
             };
             this.btnRegister.FlatAppearance.BorderSize = 0;
-            this.btnRegister.Click += new EventHandler(this.BtnRegister_Click);
+            this.btnRegister.Click += BtnRegister_Click;
             this.gradientPanel.Controls.Add(this.btnRegister);
 
             // Close Button
@@ -92,23 +112,46 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(40, 40),
-                Location = new Point(this.ClientSize.Width - 50, 10),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
             };
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.Click += (s, e) => Application.Exit();
             this.gradientPanel.Controls.Add(btnClose);
+
+            // Fullscreen Button
+            var btnFullscreen = new Button
+            {
+                Text = "🔳",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                BackColor = Color.FromArgb(50, 50, 180),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(40, 40),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right
+            };
+            btnFullscreen.FlatAppearance.BorderSize = 0;
+            btnFullscreen.Click += (s, e) => ToggleFullscreen();
+            this.gradientPanel.Controls.Add(btnFullscreen);
+
+            // Position Controls Dynamically on Form Load
+            this.Load += StartForm_Load;
         }
 
-        private void GradientPanel_Paint(object sender, PaintEventArgs e)
+        private void StartForm_Load(object sender, EventArgs e)
         {
-            using (LinearGradientBrush brush = new LinearGradientBrush(
-                this.gradientPanel.ClientRectangle,
-                Color.FromArgb(30, 30, 50),
-                Color.FromArgb(60, 60, 90),
-                LinearGradientMode.Vertical))
+            int centerX = this.ClientSize.Width / 2;
+
+            // Set Login Button Position
+            this.btnLogin.Location = new Point(centerX - (this.btnLogin.Width / 2), 350);
+
+            // Set Register Button Position
+            this.btnRegister.Location = new Point(centerX - (this.btnRegister.Width / 2), 420);
+
+            // Set Close Button Position
+            var btnClose = this.gradientPanel.Controls.OfType<Button>().FirstOrDefault(b => b.Text == "X");
+            if (btnClose != null)
             {
-                e.Graphics.FillRectangle(brush, this.gradientPanel.ClientRectangle);
+                btnClose.Location = new Point(this.ClientSize.Width - btnClose.Width - 10, 10);
             }
         }
     }
