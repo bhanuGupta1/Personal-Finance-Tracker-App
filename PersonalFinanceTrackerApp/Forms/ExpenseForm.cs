@@ -80,9 +80,54 @@ namespace PersonalFinanceTrackerApp.Forms
                 _expenses.Add(newExpense);
             }
 
-            DataHandler.SaveData(expenses, "expenses.json");
-            MessageBox.Show("Expense saved successfully.");
-            this.Close();
+            DataHandler.SaveData(_expenses, "expenses.json");
+            MessageBox.Show("Expense saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            PopulateExpenseSelector(); // Refresh the selector after save
+            ClearForm();
+        }
+
+        private void BtnDelete_Click(object sender, EventArgs e)
+        {
+            if (cmbExpenseSelector.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select an expense to delete.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var selectedExpense = _expenses[cmbExpenseSelector.SelectedIndex];
+            var confirm = MessageBox.Show($"Are you sure you want to delete the expense: {selectedExpense.Category} - {selectedExpense.Amount:C}?",
+                                          "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+            {
+                _expenses.Remove(selectedExpense);
+                DataHandler.SaveData(_expenses, "expenses.json");
+                MessageBox.Show("Expense deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                PopulateExpenseSelector(); // Refresh the selector after deletion
+            }
+        }
+
+        private void ClearForm()
+        {
+            txtCategory.Clear();
+            txtAmount.Clear();
+            dtpDate.Value = DateTime.Now;
+            _expenseToEdit = null;
+            btnDelete.Visible = false;
+        }
+
+        private void CmbExpenseSelector_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Populate fields when an expense is selected
+            if (cmbExpenseSelector.SelectedIndex != -1)
+            {
+                var selectedExpense = _expenses[cmbExpenseSelector.SelectedIndex];
+                txtCategory.Text = selectedExpense.Category;
+                txtAmount.Text = selectedExpense.Amount.ToString("F2");
+                dtpDate.Value = selectedExpense.Date;
+                _expenseToEdit = selectedExpense;
+                btnDelete.Visible = true; // Show Delete button when an expense is selected
+            }
         }
     }
 }
