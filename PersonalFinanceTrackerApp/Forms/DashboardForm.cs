@@ -231,35 +231,38 @@ namespace PersonalFinanceTrackerApp.Forms
                 AxisX =
         {
             LineColor = Color.FromArgb(100, 100, 100),
-            MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
-            LabelStyle =
-            {
-                Font = new Font("Segoe UI", 9),
-                ForeColor = Color.FromArgb(200, 200, 200)
-            },
-            IntervalAutoMode = IntervalAutoMode.VariableCount
-        },
-                AxisY =
-        {
-            LineColor = Color.FromArgb(100, 100, 100),
-            MajorGrid = { LineColor = Color.FromArgb(45, 45, 45) },
+            MajorGrid = { LineColor = Color.FromArgb(40, 40, 40) }, // Updated lighter grid color
             LabelStyle =
             {
                 Font = new Font("Segoe UI", 9),
                 ForeColor = Color.FromArgb(200, 200, 200),
-                Format = "${0:N0}" // Existing code for formatting numbers
-            }
+                Format = "MMM"
+            },
+            IntervalAutoMode = IntervalAutoMode.VariableCount,
+            Interval = 1
+        },
+                AxisY =
+        {
+            LineColor = Color.FromArgb(100, 100, 100),
+            MajorGrid = { LineColor = Color.FromArgb(40, 40, 40) }, // Updated lighter grid color
+            LabelStyle =
+            {
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(200, 200, 200),
+                Format = "${0:#,0}K" // Format large numbers in 'K' for better readability
+            },
+            Interval = 1000, // Adjusted interval for better scaling
+            IntervalAutoMode = IntervalAutoMode.VariableCount,
+            IntervalType = DateTimeIntervalType.Number
         }
             };
 
-            // Paste these new improvements here
-            chartArea.AxisY.LabelStyle.Format = "${0:N0}K"; // Format large numbers as K
-            chartArea.AxisY.Interval = 1000000; // Set a better interval for Y-axis
-            chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(40, 40, 40); // Lighter grid lines for X-axis
-            chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(40, 40, 40); // Lighter grid lines for Y-axis
-
             chartArea.BackGradientStyle = GradientStyle.TopBottom;
             chartArea.BackSecondaryColor = Color.FromArgb(20, Color.Black);
+
+            // Enable smooth transitions and animations
+            chartArea.ShadowColor = Color.FromArgb(60, 60, 60); // Subtle shadow effect
+            chartArea.ShadowOffset = 2;
 
             chart.ChartAreas.Add(chartArea);
 
@@ -273,8 +276,17 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             chart.Legends.Add(legend);
 
+            // Customize data point appearance for better visualization
+            foreach (var series in chart.Series)
+            {
+                series["EnableAnimation"] = "True"; // Add smooth animations
+                series.BorderWidth = 2;
+                series["PixelPointWidth"] = "20";
+            }
+
             return chart;
         }
+
 
         private void UpdateLineChartData(List<Expense> expenses, List<Income> incomes)
         {
