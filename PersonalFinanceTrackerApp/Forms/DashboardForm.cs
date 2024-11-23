@@ -647,52 +647,61 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             if (doughnutChart == null) return;
 
+            // Clear existing series
             doughnutChart.Series.Clear();
+
+            // Initialize the doughnut chart series
             var series = new Series("Summary")
             {
                 ChartType = SeriesChartType.Doughnut,
-                CustomProperties = "DoughnutRadius=85,PieStartAngle=270" // Updated property
+                CustomProperties = "DoughnutRadius=85,PieStartAngle=270"
             };
 
+            // Calculate total income, expenses, and balance
             decimal totalIncome = incomes.Sum(i => i.Amount);
             decimal totalExpenses = expenses.Sum(e => e.Amount);
+            decimal total = totalIncome + totalExpenses;
 
-            DataPoint incomePoint = new DataPoint();
-            incomePoint.SetValueY((double)totalIncome);
-            incomePoint.Color = accentGreen;
-            incomePoint.LegendText = $"Income (${totalIncome:N0})";
-            incomePoint["Exploded"] = "false";
-            series.Points.Add(incomePoint);
-
-            DataPoint expensePoint = new DataPoint();
-            expensePoint.SetValueY((double)totalExpenses);
-            expensePoint.Color = accentRed;
-            expensePoint.LegendText = $"Expenses (${totalExpenses:N0})";
-            expensePoint["Exploded"] = "false";
-            series.Points.Add(expensePoint);
-
-            // Add percentage to legend
-            foreach (var point in series.Points)
+            if (total > 0)
             {
-                decimal total = totalIncome + totalExpenses;
-                decimal percentage = ((decimal)point.YValues[0] / total) * 100;
-                point.LegendText = $"{point.LegendText} ({percentage:N1}%)"; // Add percentage
+                // Add Income data point
+                var incomePoint = series.Points.AddXY("Income", (double)totalIncome);
+                incomePoint.Color = accentGreen;
+                incomePoint.LegendText = $"Income (${totalIncome:N0}) ({(totalIncome / total * 100):N1}%)";
+
+                // Add Expenses data point
+                var expensePoint = series.Points.AddXY("Expenses", (double)totalExpenses);
+                expensePoint.Color = accentRed;
+                expensePoint.LegendText = $"Expenses (${totalExpenses:N0}) ({(totalExpenses / total * 100):N1}%)";
+
+                // Add center annotation showing balance
+                var totalBalance = totalIncome - totalExpenses;
+                var annotation = new TextAnnotation
+                {
+                    Text = $"Balance\n${totalBalance:N0}",
+                    Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                    ForeColor = totalBalance >= 0 ? accentGreen : accentRed,
+                    AnchorX = 50,
+                    AnchorY = 50,
+                    Alignment = ContentAlignment.MiddleCenter
+                };
+
+                // Clear existing annotations and add the new one
+                doughnutChart.Annotations.Clear();
+                doughnutChart.Annotations.Add(annotation);
+            }
+            else
+            {
+                // Handle empty state with placeholder
+                var emptyPoint = series.Points.AddXY("No Data", 1);
+                emptyPoint.Color = Color.FromArgb(40, 40, 40);
+                emptyPoint.LegendText = "No transactions yet";
             }
 
-            // Add total in center
-            var centerAnnotation = new TextAnnotation
-            {
-                Text = $"Total\n${totalIncome - totalExpenses:N0}",
-                Font = new Font("Segoe UI Semibold", 12),
-                ForeColor = Color.White,
-                AnchorX = 50,
-                AnchorY = 50
-            };
-            doughnutChart.Annotations.Clear(); // Ensure no duplicate annotations
-            doughnutChart.Annotations.Add(centerAnnotation); // Add center text annotation
-
+            // Add the series to the chart
             doughnutChart.Series.Add(series);
         }
+
 
         private void LoadDashboardData()
         {
