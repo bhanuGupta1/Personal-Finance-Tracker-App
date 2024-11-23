@@ -70,18 +70,56 @@ namespace PersonalFinanceTrackerApp.Forms
             // Export to CSV Button
             this.btnExportToCSV = new Button
             {
-                Text = "Total Income: $0",
-                Location = new Point(20, 240),
-                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                Text = "Export to CSV",
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.SteelBlue,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(150, 40),
+                Location = new Point(1000, 20)
+            };
+            this.btnExportToCSV.FlatAppearance.BorderSize = 0;
+            this.btnExportToCSV.Click += new EventHandler(this.btnExportToCSV_Click);
+            this.Controls.Add(this.btnExportToCSV);
+        }
+
+        private Label CreateLabel(string text, Point location, Color color)
+        {
+            return new Label
+            {
+                Text = text,
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                ForeColor = color,
+                Location = location,
                 AutoSize = true
             };
+        }
 
-            this.lblTotalExpenses = new Label
+        private DataGridView CreateDataGridView(Point location, Size size)
+        {
+            return new DataGridView
             {
-                Text = "Total Expenses: $0",
-                Location = new Point(20, 280),
-                Font = new Font("Segoe UI", 12, FontStyle.Bold),
-                AutoSize = true
+                Location = location,
+                Size = size,
+                BackgroundColor = Color.FromArgb(50, 50, 70),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                GridColor = Color.Gray,
+                EnableHeadersVisualStyles = false,
+                ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                    BackColor = Color.FromArgb(60, 60, 85),
+                    ForeColor = Color.White
+                },
+                DefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 9F),
+                    BackColor = Color.FromArgb(50, 50, 70),
+                    ForeColor = Color.White,
+                    SelectionBackColor = Color.FromArgb(100, 100, 180)
+                },
+                RowHeadersVisible = false
             };
 
             this.lblNetSavings = new Label
