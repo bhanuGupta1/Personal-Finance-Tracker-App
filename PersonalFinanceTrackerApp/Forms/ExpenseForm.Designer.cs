@@ -74,31 +74,9 @@
             this.btnDelete.Location = new System.Drawing.Point(220, 220);
             this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
 
-            // Label Date
-            this.lblDate.Text = "Date:";
-            this.lblDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular);
-            this.lblDate.ForeColor = System.Drawing.Color.White;
-            this.lblDate.Location = new System.Drawing.Point(20, 180);
-
-            // DateTimePicker Date
-            this.dtpDate.Location = new System.Drawing.Point(150, 180);
-            this.dtpDate.Size = new System.Drawing.Size(200, 30);
-            this.dtpDate.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.dtpDate.CalendarForeColor = System.Drawing.Color.White;
-            this.dtpDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(60, 60, 90);
-
-            // Button Save
-            this.btnSave.Text = "Save";
-            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Size = new System.Drawing.Size(120, 40);
-            this.btnSave.Location = new System.Drawing.Point(140, 230);
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-
-            // Add controls to the form
-            this.Controls.Add(this.panelHeader);
+            // Add components to the form
+            this.Controls.Add(this.lblSelectExpense);
+            this.Controls.Add(this.cmbExpenseSelector);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.txtCategory);
             this.Controls.Add(this.lblAmount);
@@ -106,6 +84,11 @@
             this.Controls.Add(this.lblDate);
             this.Controls.Add(this.dtpDate);
             this.Controls.Add(this.btnSave);
+            this.Controls.Add(this.btnDelete);
+
+            // Form properties
+            this.ClientSize = new System.Drawing.Size(400, 300);
+            this.Text = "Expense Management";
         }
     }
 }
