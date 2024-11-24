@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -790,6 +791,29 @@ namespace PersonalFinanceTrackerApp.Forms
             }
             doughnutChart.Series.Add(series);
         }
+        private void UpdateCalendarHighlights(List<Expense> expenses, List<Income> incomes)
+        {
+            if (calendar == null) return;
+
+            // Collect all transaction dates
+            var highlightDates = new HashSet<DateTime>();
+
+            // Add expense dates
+            foreach (var expense in expenses)
+            {
+                highlightDates.Add(expense.Date.Date);
+            }
+
+            // Add income dates
+            foreach (var income in incomes)
+            {
+                highlightDates.Add(income.Date.Date);
+            }
+
+            // Update calendar highlights
+            calendar.HighlightDates(highlightDates);
+        }
+
         private void LoadDashboardData()
         {
             try
@@ -810,7 +834,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 UpdateLineChartData(expenses, incomes);
                 UpdateDoughnutChartData(expenses, incomes);
                 UpdateTransactionsListData(expenses, incomes);
-                UpdateCalendarHighlights(expenses, incomes);
+                UpdateCalendarHighlights(expenses, incomes); // Newly added calendar highlight update
             }
             catch (Exception ex)
             {
@@ -819,6 +843,7 @@ namespace PersonalFinanceTrackerApp.Forms
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
 
         // Helper method to show an empty state when there is no data
         private void ShowEmptyState()
