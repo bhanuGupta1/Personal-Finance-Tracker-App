@@ -818,29 +818,50 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             try
             {
-                // Ensure JSON files exist
-                string[] requiredFiles = { "expenses.json", "incomes.json" };
-                foreach (var file in requiredFiles)
+                string currentDirectory = Application.StartupPath;
+                Debug.WriteLine($"Current Directory: {currentDirectory}");
+
+                // Use absolute paths
+                string expensesPath = Path.Combine(currentDirectory, "expenses.json");
+                string incomesPath = Path.Combine(currentDirectory, "incomes.json");
+
+                Debug.WriteLine($"Expenses Path: {expensesPath}");
+                Debug.WriteLine($"Incomes Path: {incomesPath}");
+
+                // Ensure directories exist
+                Directory.CreateDirectory(Path.GetDirectoryName(expensesPath));
+                Directory.CreateDirectory(Path.GetDirectoryName(incomesPath));
+
+                // Create files if they don't exist
+                if (!File.Exists(expensesPath))
                 {
-                    if (!File.Exists(file))
-                    {
-                        File.WriteAllText(file, "[]");  // Create empty array if file doesn't exist
-                    }
+                    File.WriteAllText(expensesPath, "[]");
+                    Debug.WriteLine("Created expenses.json");
                 }
 
-                var expenses = DataHandler.LoadData<Expense>("expenses.json") ?? new List<Expense>();
-                var incomes = DataHandler.LoadData<Income>("incomes.json") ?? new List<Income>();
+                if (!File.Exists(incomesPath))
+                {
+                    File.WriteAllText(incomesPath, "[]");
+                    Debug.WriteLine("Created incomes.json");
+                }
+
+                // Load data with explicit paths
+                var expenses = DataHandler.LoadData<Expense>(expensesPath) ?? new List<Expense>();
+                var incomes = DataHandler.LoadData<Income>(incomesPath) ?? new List<Income>();
+
+                Debug.WriteLine($"Loaded Expenses Count: {expenses.Count}");
+                Debug.WriteLine($"Loaded Incomes Count: {incomes.Count}");
 
                 UpdateLineChartData(expenses, incomes);
                 UpdateDoughnutChartData(expenses, incomes);
                 UpdateTransactionsListData(expenses, incomes);
-                UpdateCalendarHighlights(expenses, incomes); // Newly added calendar highlight update
+                UpdateCalendarHighlights(expenses, incomes);
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Error loading data: {ex}");
-                MessageBox.Show("There was an error loading your data. Please try again.",
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Debug.WriteLine($"Error in LoadDashboardData: {ex.Message}");
+                Debug.WriteLine($"Stack Trace: {ex.StackTrace}");
+                MessageBox.Show($"Error loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
