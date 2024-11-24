@@ -69,6 +69,7 @@ namespace PersonalFinanceTrackerApp.Forms
             }
 
             InitializeTopPanel();
+            AddActionButtons();
             InitializeMainLayout();
             InitializeChartPanel();
             InitializeTransactionsPanel();
@@ -167,26 +168,30 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeMainLayout()
         {
+            // Initialize the main container for dashboard panels
             mainContainer = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
-                Padding = new Padding(20),
-                ColumnCount = 2,
-                RowCount = 2,
-                BackColor = Color.Transparent
+                Dock = DockStyle.Fill, // Fill the form
+                Padding = new Padding(15), // Add spacing around the container
+                ColumnCount = 2, // Two columns
+                RowCount = 2, // Two rows
+                CellBorderStyle = TableLayoutPanelCellBorderStyle.Single, // Add cell borders for better visibility
+                BackColor = Color.FromArgb(28, 28, 28) // Dark background for contrast
             };
 
-            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65));
-            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
-            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            // Adjust column widths (65% left, 35% right)
+            mainContainer.ColumnStyles.Clear();
+            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65)); // Left column takes 65%
+            mainContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35)); // Right column takes 35%
 
-            this.Controls.Add(mainContainer);
-            mainContainer.BringToFront();
+            // Equal height rows
+            mainContainer.RowStyles.Clear();
+            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50)); // Top row takes 50%
+            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50)); // Bottom row takes 50%
 
             // Add fade-in animation
-            mainContainer.Visible = false;
-            Timer fadeTimer = new Timer { Interval = 30 };
+            mainContainer.Visible = false; // Initially hide the container
+            Timer fadeTimer = new Timer { Interval = 30 }; // Timer for fade-in animation
             int opacity = 0;
             fadeTimer.Tick += (s, e) =>
             {
@@ -197,10 +202,15 @@ namespace PersonalFinanceTrackerApp.Forms
                     mainContainer.Visible = true;
                     return;
                 }
-                mainContainer.BackColor = Color.FromArgb(opacity, Color.Black);
+                mainContainer.BackColor = Color.FromArgb(opacity, Color.Black); // Increment opacity
             };
             fadeTimer.Start();
+
+            // Add the main container to the form
+            this.Controls.Add(mainContainer);
+            mainContainer.BringToFront();
         }
+
         private Panel CreateRoundedPanel()
         {
             var panel = new RoundedPanel
