@@ -7,8 +7,24 @@
       "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\11_20 pft version\\personalfinancetrackerapp\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\11_20 pft version\\personalfinancetrackerapp\\data\\datahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:data\\datahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\11_20 pft version\\personalfinancetrackerapp\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\11_20 pft version\\personalfinancetrackerapp\\forms\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\rishi\\downloads\\documents\\studio 2\\11_20 pft version\\personalfinancetrackerapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,20 +46,71 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-24T01:16:33.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Forms\\LoginForm.cs",
+              "RelativeDocumentMoniker": "Forms\\LoginForm.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Forms\\LoginForm.cs [Design]",
+              "RelativeToolTip": "Forms\\LoginForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-24T01:12:34.805Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-24T01:10:40.593Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DataHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Data\\DataHandler.cs",
+              "RelativeDocumentMoniker": "Data\\DataHandler.cs",
+              "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Data\\DataHandler.cs",
+              "RelativeToolTip": "Data\\DataHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-24T00:57:27.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
               "Title": "DashboardForm.cs",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
               "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
               "ToolTip": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
               "RelativeToolTip": "Forms\\DashboardForm.cs",
-              "ViewState": "AgIAAIsAAAAAAAAAAAAQwE0DAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAL4CAAAAAAAAAAAQwNcCAACBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-23T22:39:52.811Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "DashboardForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Rishi\\Downloads\\Documents\\Studio 2\\11_20 pft version\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
               "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",

@@ -40,5 +40,11 @@
     "Category": "Food",
     "Amount": 50000.0,
     "Date": "2024-11-24T13:46:15.3718593+13:00"
+  },
+  {
+    "Id": "81bc0c7f-54f5-4a0d-8dce-a4eecd1b713e",
+    "Category": "Mortgage",
+    "Amount": 25000000.0,
+    "Date": "2024-11-11T15:24:39"
   }
 ]
