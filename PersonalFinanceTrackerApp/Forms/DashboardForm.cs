@@ -115,19 +115,29 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private void AddActionButtons()
         {
+            // Removed existing button panel
+            var existingPanel = pnlTop.Controls.OfType<Panel>()
+                .FirstOrDefault(p => p.Tag?.ToString() == "ActionButtons");
+            if (existingPanel != null)
+            {
+                pnlTop.Controls.Remove(existingPanel);
+            }
+
+            // Container for buttons
             var buttonPanel = new Panel
             {
                 Height = 40,
                 Dock = DockStyle.Right,
-                BackColor = Color.Transparent
+                BackColor = Color.Transparent,
+                Tag = "ActionButtons" // Mark this panel for identification
             };
 
             var buttons = new[]
             {
-                CreateActionButton("Add Income", Color.FromArgb(76, 217, 100), () => new IncomeForm().ShowDialog()),
-                CreateActionButton("Add Expense", Color.FromArgb(255, 59, 48), () => new ExpenseForm().ShowDialog()),
-                CreateActionButton("View Reports", Color.FromArgb(90, 90, 180), () => new ReportsForm().ShowDialog())
-            };
+        CreateActionButton("Add Income", Color.FromArgb(76, 217, 100), () => new IncomeForm().ShowDialog()),
+        CreateActionButton("Add Expense", Color.FromArgb(255, 59, 48), () => new ExpenseForm().ShowDialog()),
+        CreateActionButton("View Reports", Color.FromArgb(90, 90, 180), () => new ReportsForm().ShowDialog())
+    };
 
             int spacing = 10;
             int totalWidth = buttons.Sum(b => b.Width + spacing);
@@ -144,6 +154,7 @@ namespace PersonalFinanceTrackerApp.Forms
             pnlTop.Controls.Add(buttonPanel);
             buttonPanel.Location = new Point(pnlTop.Width - buttonPanel.Width - 20, 30);
         }
+
         private Button CreateActionButton(string text, Color color, Action onClick)
         {
             var btn = new Button
