@@ -105,8 +105,66 @@ namespace PersonalFinanceTrackerApp.Forms
 
             pnlTop.Controls.Add(lblGreeting);
             pnlTop.Controls.Add(lblWelcomeBack);
+
+            // Add the action buttons to the top panel
+            AddActionButtons();
+
             this.Controls.Add(pnlTop);
         }
+        private void AddActionButtons()
+        {
+            var buttonPanel = new Panel
+            {
+                Height = 40,
+                Dock = DockStyle.Right,
+                BackColor = Color.Transparent
+            };
+
+            var buttons = new[]
+            {
+                CreateActionButton("Add Income", Color.FromArgb(76, 217, 100), () => new IncomeForm().ShowDialog()),
+                CreateActionButton("Add Expense", Color.FromArgb(255, 59, 48), () => new ExpenseForm().ShowDialog()),
+                CreateActionButton("View Reports", Color.FromArgb(90, 90, 180), () => new ReportsForm().ShowDialog())
+            };
+
+            int spacing = 10;
+            int totalWidth = buttons.Sum(b => b.Width + spacing);
+            buttonPanel.Width = totalWidth;
+
+            int currentX = 0;
+            foreach (var btn in buttons)
+            {
+                btn.Location = new Point(currentX, 0);
+                buttonPanel.Controls.Add(btn);
+                currentX += btn.Width + spacing;
+            }
+
+            pnlTop.Controls.Add(buttonPanel);
+            buttonPanel.Location = new Point(pnlTop.Width - buttonPanel.Width - 20, 30);
+        }
+        private Button CreateActionButton(string text, Color color, Action onClick)
+        {
+            var btn = new Button
+            {
+                Text = text,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = color,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                Size = new Size(120, 35),
+                Cursor = Cursors.Hand
+            };
+
+            btn.FlatAppearance.BorderSize = 0;
+            btn.Click += (s, e) => onClick();
+
+            // Hover effects
+            btn.MouseEnter += (s, e) => btn.BackColor = ControlPaint.Light(color);
+            btn.MouseLeave += (s, e) => btn.BackColor = color;
+
+            return btn;
+        }
+
         private void InitializeMainLayout()
         {
             mainContainer = new TableLayoutPanel
@@ -722,46 +780,31 @@ namespace PersonalFinanceTrackerApp.Forms
             }
             doughnutChart.Series.Add(series);
         }
-
-
-
         private void LoadDashboardData()
         {
             try
             {
-                // Safely load data, falling back to empty lists if null
+                // Ensure JSON files exist
+                string[] requiredFiles = { "expenses.json", "incomes.json" };
+                foreach (var file in requiredFiles)
+                {
+                    if (!File.Exists(file))
+                    {
+                        File.WriteAllText(file, "[]");  // Create empty array if file doesn't exist
+                    }
+                }
+
                 var expenses = DataHandler.LoadData<Expense>("expenses.json") ?? new List<Expense>();
                 var incomes = DataHandler.LoadData<Income>("incomes.json") ?? new List<Income>();
 
-                if (expenses.Any() || incomes.Any())
-                {
-                    // Update UI components with data
-                    UpdateLineChartData(expenses, incomes);
-                    UpdateDoughnutChartData(expenses, incomes);
-                    UpdateTransactionsListData(expenses, incomes);
-
-                    // Highlight dates on the calendar
-                    if (calendar != null)
-                    {
-                        var transactionDates = new HashSet<DateTime>();
-                        foreach (var expense in expenses)
-                            transactionDates.Add(expense.Date.Date);
-                        foreach (var income in incomes)
-                            transactionDates.Add(income.Date.Date);
-
-                        calendar.HighlightDates(transactionDates);
-                    }
-                }
-                else
-                {
-                    // Display a friendly empty state if no data is found
-                    ShowEmptyState();
-                }
+                UpdateLineChartData(expenses, incomes);
+                UpdateDoughnutChartData(expenses, incomes);
+                UpdateTransactionsListData(expenses, incomes);
+                UpdateCalendarHighlights(expenses, incomes);
             }
             catch (Exception ex)
             {
-                // Log the error for debugging and inform the user
-                Debug.WriteLine($"Data loading error: {ex}");
+                Debug.WriteLine($"Error loading data: {ex}");
                 MessageBox.Show("There was an error loading your data. Please try again.",
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
