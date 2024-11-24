@@ -80,11 +80,13 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private void InitializeTopPanel()
         {
+            if (pnlTop != null) return; // Prevent multiple initialization
+
             pnlTop = new Panel
             {
                 Dock = DockStyle.Top,
                 Height = 100,
-                BackColor = Color.FromArgb(40, 40, 40)
+                BackColor = Color.FromArgb(28, 28, 28)
             };
 
             lblGreeting = new Label
@@ -107,12 +109,9 @@ namespace PersonalFinanceTrackerApp.Forms
 
             pnlTop.Controls.Add(lblGreeting);
             pnlTop.Controls.Add(lblWelcomeBack);
-
-            // Add the action buttons to the top panel
-            AddActionButtons();
-
             this.Controls.Add(pnlTop);
         }
+
         private void AddActionButtons()
         {
             // Removed existing button panel
