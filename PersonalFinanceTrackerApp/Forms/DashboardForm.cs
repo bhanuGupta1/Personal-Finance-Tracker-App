@@ -61,126 +61,174 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void DashboardForm_Load(object sender, EventArgs e)
         {
-            LoadDashboardData();
-        }
-        private void InitializeModernUI()
-        {
-            // Set form properties
-            this.WindowState = FormWindowState.Maximized; // Fullscreen mode
-            this.FormBorderStyle = FormBorderStyle.None; // Borderless design
-            this.BackColor = darkBackground; // Dark theme background
-            this.ForeColor = Color.White;
-
             try
             {
-                // Load and apply the background image
-                string backgroundPath = Path.Combine(Application.StartupPath, "Resources", "dashboard_background.jpg");
-                if (File.Exists(backgroundPath))
-                {
-                    using (var img = Image.FromFile(backgroundPath))
-                    {
-                        this.BackgroundImage = new Bitmap(img);
-                    }
-                    this.BackgroundImageLayout = ImageLayout.Stretch;
-                }
+                InitializeModernUI();
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Background image loading failed: {ex.Message}");
+                Debug.WriteLine($"Error in form load: {ex.Message}");
+                MessageBox.Show("Error loading dashboard. Please try again.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            // Create the main container
-            var mainContainer = new TableLayoutPanel
+        }
+        private void SetupAutoRefresh()
+        {
+            var refreshTimer = new Timer
             {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 2,
-                BackColor = Color.Transparent,
-                Padding = new Padding(20),
-                Margin = new Padding(0)
+                Interval = 30000 // 30 seconds
             };
 
-            // Define row styles for layout
-            mainContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Top panel
-            mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); // Content area
-
-            // Initialize the top panel
-            InitializeTopPanel();
-            InitializeActionButtons(); // Add action buttons to the top panel
-
-            // Add the top panel to the main container
-            mainContainer.Controls.Add(pnlTop, 0, 0);
-
-            // Create and configure the content panel for the main layout
-            var contentPanel = new Panel
+            refreshTimer.Tick += (s, e) =>
             {
-                Dock = DockStyle.Fill,
-                BackColor = Color.Transparent,
-                Padding = new Padding(20)
+                LoadDashboardData();
             };
-            mainContainer.Controls.Add(contentPanel, 0, 1);
 
-            // Add the main container to the form
-            this.Controls.Add(mainContainer);
-            mainContainer.BringToFront();
+            refreshTimer.Start();
+        }
+        private void InitializeModernUI()
+        {
+            try
+            {
+                Debug.WriteLine("Starting UI initialization");
 
-            // Initialize remaining panels and components
-            InitializeMainLayout();
-            InitializeChartPanel();
-            InitializeTransactionsPanel();
-            InitializeCalendarPanel();
-            InitializeSummaryPanel();
+                // Basic form setup
+                this.WindowState = FormWindowState.Maximized;
+                this.FormBorderStyle = FormBorderStyle.None;
+                this.BackColor = darkBackground;
 
-            // Load dashboard data
-            LoadDashboardData();
+                // Create and initialize the main container first
+                mainContainer = new TableLayoutPanel
+                {
+                    Dock = DockStyle.Fill,
+                    ColumnCount = 1,
+                    RowCount = 2,
+                    BackColor = Color.Transparent,
+                    Padding = new Padding(0),
+                    Margin = new Padding(0)
+                };
 
-            // Add fade-in animations for panels
-            AnimatePanels();
+                // Add the main container to the form immediately
+                this.Controls.Add(mainContainer);
 
-            // Force UI to refresh and redraw
-            this.Refresh();
+                // Configure rows
+                mainContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Top panel
+                mainContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); // Content area
 
-            Debug.WriteLine("UI Initialization completed");
+                // Create content container
+                var contentContainer = new TableLayoutPanel
+                {
+                    Dock = DockStyle.Fill,
+                    Padding = new Padding(20),
+                    ColumnCount = 2,
+                    RowCount = 2,
+                    BackColor = Color.Transparent
+                };
+
+                // Configure content layout
+                contentContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65));
+                contentContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
+                contentContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+                contentContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+
+                // Background setup
+                try
+                {
+                    string backgroundPath = Path.Combine(Application.StartupPath, "Resources", "dashboard_background.jpg");
+                    if (File.Exists(backgroundPath))
+                    {
+                        using (var img = Image.FromFile(backgroundPath))
+                        {
+                            this.BackgroundImage = new Bitmap(img);
+                        }
+                        this.BackgroundImageLayout = ImageLayout.Stretch;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"Background image loading failed: {ex.Message}");
+                }
+
+                // Initialize all panels
+                InitializeTopPanel();
+                InitializeActionButtons();
+
+                // Add top panel to main container
+                mainContainer.Controls.Add(pnlTop, 0, 0);
+
+                // Initialize other panels
+                InitializeChartPanel();
+                InitializeTransactionsPanel();
+                InitializeCalendarPanel();
+                InitializeSummaryPanel();
+
+                // Add panels to content container
+                contentContainer.Controls.Add(pnlChart, 0, 0);
+                contentContainer.Controls.Add(pnlCalendar, 1, 0);
+                contentContainer.Controls.Add(pnlTransactions, 0, 1);
+                contentContainer.Controls.Add(pnlSummary, 1, 1);
+
+                // Add content container to main container
+                mainContainer.Controls.Add(contentContainer, 0, 1);
+
+                // Bring to front and load data
+                mainContainer.BringToFront();
+                LoadDashboardData();
+
+                // Animate panels
+                AnimatePanels();
+
+                Debug.WriteLine("UI Initialization completed");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error in InitializeModernUI: {ex.Message}");
+                Debug.WriteLine($"Stack trace: {ex.StackTrace}");
+                MessageBox.Show($"Error initializing UI: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void InitializeTopPanel()
         {
             pnlTop = new Panel
             {
-                Dock = DockStyle.Top,
                 Height = 100,
-                BackColor = Color.FromArgb(0, 0, 0, 0)  // Transparent background
+                Dock = DockStyle.Top,
+                BackColor = Color.FromArgb(20, 0, 0, 0),
+                Padding = new Padding(20)
             };
 
-            var welcomePanel = new Panel
+            var welcomeContainer = new Panel
             {
-                Width = 400,
-                Height = 80,
-                BackColor = Color.FromArgb(180, 28, 28, 28)
+                AutoSize = true,
+                BackColor = Color.Transparent,
+                Padding = new Padding(0)
             };
-            welcomePanel.Location = new Point((pnlTop.Width - welcomePanel.Width) / 2, 10);
 
             lblGreeting = new Label
             {
                 Text = $"Good {GetTimeOfDay()}, Bhanu!",
-                Font = new Font("Segoe UI", 24, FontStyle.Bold),
+                Font = new Font("Segoe UI", 28, FontStyle.Bold),
                 ForeColor = Color.White,
-                AutoSize = true
+                AutoSize = true,
+                Location = new Point(0, 0)
             };
-            lblGreeting.Location = new Point((welcomePanel.Width - lblGreeting.Width) / 2, 10);
 
             lblWelcomeBack = new Label
             {
                 Text = "Welcome Back",
-                Font = new Font("Segoe UI", 14),
+                Font = new Font("Segoe UI", 16),
                 ForeColor = Color.FromArgb(200, 200, 200),
-                AutoSize = true
+                AutoSize = true,
+                Location = new Point(0, lblGreeting.Height)
             };
-            lblWelcomeBack.Location = new Point((welcomePanel.Width - lblWelcomeBack.Width) / 2, 45);
 
-            welcomePanel.Controls.AddRange(new Control[] { lblGreeting, lblWelcomeBack });
-            pnlTop.Controls.Add(welcomePanel);
+            welcomeContainer.Controls.AddRange(new Control[] { lblGreeting, lblWelcomeBack });
+            welcomeContainer.Location = new Point(40, 10);
+            pnlTop.Controls.Add(welcomeContainer);
         }
+
 
         private void AddActionButtons()
         {
@@ -240,7 +288,7 @@ namespace PersonalFinanceTrackerApp.Forms
             btn.FlatAppearance.BorderSize = 0;
             btn.Click += (s, e) => onClick();
 
-            // Hover effects
+            // Add hover effect
             btn.MouseEnter += (s, e) => btn.BackColor = ControlPaint.Light(color);
             btn.MouseLeave += (s, e) => btn.BackColor = color;
 
@@ -278,97 +326,60 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void InitializeActionButtons()
         {
-            // Container panel for buttons
             var buttonPanel = new Panel
             {
                 Height = 40,
-                Width = 400,
+                AutoSize = true,
                 BackColor = Color.Transparent,
-                Location = new Point(pnlTop.Width - 420, 30)
+                Anchor = AnchorStyles.Right | AnchorStyles.Top
             };
 
-            // Add Income Button
-            btnAddIncome = new Button
+            var buttons = new (string Text, Color Color, Action OnClick)[]
             {
-                Text = "Add Income",
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(76, 217, 100),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Size = new Size(120, 35),
-                Location = new Point(0, 0),
-                Cursor = Cursors.Hand
-            };
-            btnAddIncome.FlatAppearance.BorderSize = 0;
-            btnAddIncome.Click += (s, e) =>
-            {
-                var incomeForm = new IncomeForm();
-                incomeForm.FormClosed += (s2, e2) => LoadDashboardData();
-                incomeForm.ShowDialog();
+        ("Add Income", accentGreen, () =>
+        {
+            var form = new IncomeForm();
+            form.FormClosed += (s, e) => LoadDashboardData();
+            form.ShowDialog();
+        }),
+        ("Add Expense", accentRed, () =>
+        {
+            var form = new ExpenseForm();
+            form.FormClosed += (s, e) => LoadDashboardData();
+            form.ShowDialog();
+        }),
+        ("View Reports", Color.FromArgb(90, 90, 180), () => new ReportsForm().ShowDialog())
             };
 
-            // Add Expense Button
-            btnAddExpense = new Button
+            int currentX = 0;
+            foreach (var (text, color, onClick) in buttons)
             {
-                Text = "Add Expense",
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(255, 59, 48),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Size = new Size(120, 35),
-                Location = new Point(130, 0),
-                Cursor = Cursors.Hand
-            };
-            btnAddExpense.FlatAppearance.BorderSize = 0;
-            btnAddExpense.Click += (s, e) =>
-            {
-                var expenseForm = new ExpenseForm();
-                expenseForm.FormClosed += (s2, e2) => LoadDashboardData();
-                expenseForm.ShowDialog();
-            };
-
-            // View Reports Button
-            btnViewReports = new Button
-            {
-                Text = "View Reports",
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(90, 90, 180),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Size = new Size(120, 35),
-                Location = new Point(260, 0),
-                Cursor = Cursors.Hand
-            };
-            btnViewReports.FlatAppearance.BorderSize = 0;
-            btnViewReports.Click += (s, e) =>
-            {
-                var reportsForm = new ReportsForm();
-                reportsForm.ShowDialog();
-            };
-
-            // Add hover effects
-            foreach (Button btn in new[] { btnAddIncome, btnAddExpense, btnViewReports })
-            {
-                btn.MouseEnter += (s, e) =>
+                var btn = new Button
                 {
-                    Button button = (Button)s;
-                    button.BackColor = ControlPaint.Light(button.BackColor);
+                    Text = text,
+                    BackColor = color,
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                    Size = new Size(120, 35),
+                    Location = new Point(currentX, 0),
+                    Cursor = Cursors.Hand
                 };
-                btn.MouseLeave += (s, e) =>
-                {
-                    if (s == btnAddIncome)
-                        btnAddIncome.BackColor = Color.FromArgb(76, 217, 100);
-                    else if (s == btnAddExpense)
-                        btnAddExpense.BackColor = Color.FromArgb(255, 59, 48);
-                    else if (s == btnViewReports)
-                        btnViewReports.BackColor = Color.FromArgb(90, 90, 180);
-                };
+                btn.FlatAppearance.BorderSize = 0;
+                btn.Click += (s, e) => onClick();
+
+                // Hover effect
+                btn.MouseEnter += (s, e) => btn.BackColor = ControlPaint.Light(color);
+                btn.MouseLeave += (s, e) => btn.BackColor = color;
+
+                buttonPanel.Controls.Add(btn);
+                currentX += btn.Width + 10;
             }
 
-            // Add buttons to panel
-            buttonPanel.Controls.AddRange(new Control[] { btnAddIncome, btnAddExpense, btnViewReports });
+            buttonPanel.Location = new Point(pnlTop.Width - buttonPanel.Width - 20, 30);
             pnlTop.Controls.Add(buttonPanel);
         }
+
         private Panel CreateRoundedPanel()
         {
             var panel = new RoundedPanel
@@ -420,6 +431,7 @@ namespace PersonalFinanceTrackerApp.Forms
         private void InitializeChartPanel()
         {
             pnlChart = CreateRoundedPanel();
+            pnlChart.Padding = new Padding(20);
 
             Label lblChartTitle = new Label
             {
@@ -427,19 +439,49 @@ namespace PersonalFinanceTrackerApp.Forms
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 ForeColor = Color.White,
                 AutoSize = true,
-                Location = new Point(15, 15)
+                Location = new Point(0, 0)
             };
 
-            incomeExpenseChart = CreateEnhancedLineChart();
-            incomeExpenseChart.Location = new Point(15, 50);
-            incomeExpenseChart.Size = new Size(pnlChart.Width - 30, pnlChart.Height - 70);
-            incomeExpenseChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            incomeExpenseChart = new Chart
+            {
+                BackColor = Color.Transparent,
+                Location = new Point(0, 40),
+                Size = new Size(pnlChart.Width - 40, pnlChart.Height - 60),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom
+            };
+
+            var chartArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
+                BorderColor = Color.Transparent,
+                BorderWidth = 0
+            };
+
+            // Style axes
+            chartArea.AxisX.LineColor = Color.FromArgb(50, 50, 50);
+            chartArea.AxisY.LineColor = Color.FromArgb(50, 50, 50);
+            chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(35, 35, 35);
+            chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(35, 35, 35);
+            chartArea.AxisX.LabelStyle.ForeColor = Color.Gray;
+            chartArea.AxisY.LabelStyle.ForeColor = Color.Gray;
+            chartArea.AxisX.LabelStyle.Format = "MMM yyyy";
+            chartArea.AxisY.LabelStyle.Format = "${0:#,##0}";
+
+            incomeExpenseChart.ChartAreas.Add(chartArea);
+
+            var legend = new Legend
+            {
+                BackColor = Color.Transparent,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10),
+                Docking = Docking.Top,
+                Alignment = StringAlignment.Center
+            };
+            incomeExpenseChart.Legends.Add(legend);
 
             pnlChart.Controls.Add(lblChartTitle);
             pnlChart.Controls.Add(incomeExpenseChart);
             mainContainer.Controls.Add(pnlChart, 0, 0);
-
-            AddPanelHoverEffect(pnlChart);
         }
         private Chart CreateEnhancedLineChart()
         {
@@ -502,29 +544,22 @@ namespace PersonalFinanceTrackerApp.Forms
             incomeExpenseChart.Series.Clear();
             var chartArea = incomeExpenseChart.ChartAreas[0];
 
-            // Better styling
+            // Chart styling
             chartArea.BackColor = Color.FromArgb(28, 28, 28);
             chartArea.AxisX.MajorGrid.LineColor = Color.FromArgb(45, 45, 45);
             chartArea.AxisY.MajorGrid.LineColor = Color.FromArgb(45, 45, 45);
+            chartArea.AxisY.LabelStyle.Font = new Font("Segoe UI", 9);
+            chartArea.AxisY.LabelStyle.ForeColor = Color.FromArgb(150, 150, 150);
+            chartArea.AxisY.LabelStyle.Format = "${0:N0}";
 
-            // Format Y-axis to use K/M suffixes for better readability
-            chartArea.AxisY.LabelStyle = new LabelStyle
-            {
-                Font = new Font("Segoe UI", 9),
-                ForeColor = Color.FromArgb(150, 150, 150)
-            };
-
-            // Custom number formatting for large numbers
-            chartArea.AxisY.LabelStyle.Format = "${0:#,##0}";
-
-            // Set custom interval to avoid too many labels
+            // Set intervals dynamically
             double maxValue = Math.Max(
                 incomes.Sum(i => (double)i.Amount),
                 expenses.Sum(e => (double)e.Amount)
             );
+            chartArea.AxisY.Interval = maxValue / 5;
 
-            chartArea.AxisY.Interval = GetNiceInterval(maxValue);
-
+            // Create income series with value labels
             var incomeSeries = new Series("Income")
             {
                 ChartType = SeriesChartType.Line,
@@ -532,9 +567,13 @@ namespace PersonalFinanceTrackerApp.Forms
                 BorderWidth = 3,
                 MarkerStyle = MarkerStyle.Circle,
                 MarkerSize = 8,
+                IsValueShownAsLabel = true, // Show values on the chart
+                LabelFormat = "${0:N0}", // Format for data point values
+                Font = new Font("Segoe UI", 9),
                 XValueType = ChartValueType.DateTime
             };
 
+            // Create expense series with value labels
             var expenseSeries = new Series("Expenses")
             {
                 ChartType = SeriesChartType.Line,
@@ -542,6 +581,9 @@ namespace PersonalFinanceTrackerApp.Forms
                 BorderWidth = 3,
                 MarkerStyle = MarkerStyle.Circle,
                 MarkerSize = 8,
+                IsValueShownAsLabel = true, // Show values on the chart
+                LabelFormat = "${0:N0}", // Format for data point values
+                Font = new Font("Segoe UI", 9),
                 XValueType = ChartValueType.DateTime
             };
 
@@ -559,14 +601,16 @@ namespace PersonalFinanceTrackerApp.Forms
                     .Where(e => e.Date.Year == date.Year && e.Date.Month == date.Month)
                     .Sum(e => e.Amount);
 
+                // Add data points with labels
                 incomeSeries.Points.AddXY(date, (double)monthIncome);
                 expenseSeries.Points.AddXY(date, (double)monthExpenses);
             }
 
+            // Add the series to the chart
             incomeExpenseChart.Series.Add(incomeSeries);
             incomeExpenseChart.Series.Add(expenseSeries);
 
-            // Format X-axis
+            // X-axis formatting
             chartArea.AxisX.LabelStyle = new LabelStyle
             {
                 Font = new Font("Segoe UI", 9),
@@ -577,7 +621,10 @@ namespace PersonalFinanceTrackerApp.Forms
             chartArea.AxisX.IntervalType = DateTimeIntervalType.Months;
             chartArea.AxisX.MajorGrid.Interval = 1;
             chartArea.AxisX.MajorGrid.IntervalType = DateTimeIntervalType.Months;
+
+            Debug.WriteLine("Line chart data updated successfully.");
         }
+
 
         private double GetNiceInterval(double maxValue)
         {
@@ -643,70 +690,106 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new Padding(0, 10, 0, 0)
             };
 
+            // Custom scrollbar styling
+            var customScrollbar = new VScrollBar
+            {
+                Dock = DockStyle.Right,
+                Width = 8,
+                BackColor = Color.FromArgb(45, 45, 45)
+            };
+
+            // Style the scrollbar thumb
+            customScrollbar.Paint += (s, e) =>
+            {
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                using (var path = new GraphicsPath())
+                {
+                    var thumbRect = new Rectangle(
+                        0,
+                        customScrollbar.Value,
+                        customScrollbar.Width,
+                        (int)((float)customScrollbar.Height * ((float)customScrollbar.LargeChange / customScrollbar.Maximum))
+                    );
+
+                    path.AddRectangle(thumbRect);
+                    using (var brush = new SolidBrush(Color.FromArgb(70, 70, 70)))
+                    {
+                        e.Graphics.FillPath(brush, path);
+                    }
+                }
+            };
+
+            transactionsList.Controls.Add(customScrollbar);
+
             pnlTransactions.Controls.Add(headerPanel);
             pnlTransactions.Controls.Add(transactionsList);
             mainContainer.Controls.Add(pnlTransactions, 0, 1);
         }
 
-        private void UpdateTransactionsListData(List<Expense> expenses, List<Income> incomes)
+        private Panel CreateTransactionHeader(decimal totalIncome, decimal totalExpenses)
         {
-            Debug.WriteLine("Updating transactions list");
-            if (transactionsList == null) return;
-
-            transactionsList.SuspendLayout();
-            transactionsList.Controls.Clear();
-
-            // Add total balance header
-            var balancePanel = new RoundedPanel
+            var headerPanel = new RoundedPanel
             {
-                Width = transactionsList.Width - 25,
                 Height = 80,
+                Width = transactionsList.Width - 40,
                 BackColor = Color.FromArgb(38, 38, 38),
                 Margin = new Padding(0, 0, 0, 20),
                 Radius = 10
             };
 
-            decimal totalIncome = incomes.Sum(i => i.Amount);
-            decimal totalExpense = expenses.Sum(e => e.Amount);
-            decimal balance = totalIncome - totalExpense;
-            decimal growthRate = totalIncome > 0 ? ((totalIncome - totalExpense) / totalIncome) * 100 : 0;
-
-            var lblBalance = new Label
+            var titleLabel = new Label
             {
                 Text = "Total Balance",
-                ForeColor = Color.Gray,
                 Font = new Font("Segoe UI", 12),
-                Location = new Point(15, 15),
+                ForeColor = Color.FromArgb(150, 150, 150),
+                Location = new Point(20, 15),
                 AutoSize = true
             };
 
-            var lblAmount = new Label
+            decimal balance = totalIncome - totalExpenses;
+            decimal growthRate = totalIncome > 0 ? ((balance) / totalIncome) * 100 : 0;
+
+            var balanceLabel = new Label
             {
-                Text = $"${balance:N2}",
-                Font = new Font("Segoe UI", 20, FontStyle.Bold),
-                ForeColor = balance >= 0 ? Color.FromArgb(76, 217, 100) : Color.FromArgb(255, 59, 48),
-                Location = new Point(15, 35),
+                Text = FormatLargeNumber(balance),
+                Font = new Font("Segoe UI", 24, FontStyle.Bold),
+                ForeColor = balance >= 0 ? accentGreen : accentRed,
+                Location = new Point(20, 40),
                 AutoSize = true
             };
 
-            var lblGrowth = new Label
+            var growthLabel = new Label
             {
-                Text = $"{(growthRate >= 0 ? "+" : "-")}{Math.Abs(growthRate):N2}%",
+                Text = $"{(growthRate >= 0 ? "+" : "")}{growthRate:N2}%",
                 Font = new Font("Segoe UI", 12),
-                ForeColor = growthRate >= 0 ? Color.FromArgb(76, 217, 100) : Color.FromArgb(255, 59, 48),
-                Location = new Point(balancePanel.Width - 80, 30),
+                ForeColor = growthRate >= 0 ? accentGreen : accentRed,
                 AutoSize = true
             };
+            growthLabel.Location = new Point(headerPanel.Width - growthLabel.Width - 20, 30);
 
-            balancePanel.Controls.AddRange(new Control[] { lblBalance, lblAmount, lblGrowth });
-            transactionsList.Controls.Add(balancePanel);
+            headerPanel.Controls.AddRange(new Control[] { titleLabel, balanceLabel, growthLabel });
+            return headerPanel;
+        }
+        private void UpdateTransactionsListData(List<Expense> expenses, List<Income> incomes)
+        {
+            if (transactionsList == null) return;
 
-            // Get all transactions and sort by date
+            transactionsList.SuspendLayout();
+            transactionsList.Controls.Clear();
+
+            decimal totalIncome = incomes.Sum(i => i.Amount);
+            decimal totalExpenses = expenses.Sum(e => e.Amount);
+
+            // Add the header panel first
+            var headerPanel = CreateTransactionHeader(totalIncome, totalExpenses);
+            transactionsList.Controls.Add(headerPanel);
+
+            // Add transactions
             var allTransactions = expenses.Select(e => new
             {
                 Title = e.Category,
                 Date = e.Date,
-                Amount = -e.Amount, // Negative for expenses
+                Amount = -e.Amount,
                 IsIncome = false
             })
             .Concat(incomes.Select(i => new
@@ -719,74 +802,17 @@ namespace PersonalFinanceTrackerApp.Forms
             .OrderByDescending(t => t.Date)
             .Take(5);
 
-            // Add transaction items
             foreach (var transaction in allTransactions)
             {
-                var itemPanel = new RoundedPanel
-                {
-                    Width = transactionsList.Width - 25,
-                    Height = 65,
-                    BackColor = Color.FromArgb(38, 38, 38),
-                    Margin = new Padding(0, 0, 0, 10),
-                    Radius = 10
-                };
-
-                // Add hover effect
-                itemPanel.MouseEnter += (s, e) => {
-                    itemPanel.BackColor = Color.FromArgb(45, 45, 45);
-                    itemPanel.Cursor = Cursors.Hand;
-                };
-                itemPanel.MouseLeave += (s, e) => {
-                    itemPanel.BackColor = Color.FromArgb(38, 38, 38);
-                };
-
-                // Date label in gray
-                var lblDate = new Label
-                {
-                    Text = transaction.Date.ToString("MMM dd, yyyy"),
-                    ForeColor = Color.Gray,
-                    Font = new Font("Segoe UI", 9),
-                    Location = new Point(15, 12),
-                    AutoSize = true
-                };
-
-                // Title label
-                var lblTitle = new Label
-                {
-                    Text = transaction.Title,
-                    ForeColor = Color.White,
-                    Font = new Font("Segoe UI Semibold", 12),
-                    Location = new Point(15, 32),
-                    AutoSize = true
-                };
-
-                // Amount label (right-aligned)
-                var transactionAmount = new Label  // Changed variable name from lblAmount to transactionAmount
-                {
-                    Text = $"{(transaction.IsIncome ? "+" : "")}{transaction.Amount:C2}",
-                    Font = new Font("Segoe UI Semibold", 12),
-                    ForeColor = transaction.IsIncome ? Color.FromArgb(76, 217, 100) : Color.FromArgb(255, 59, 48),
-                    TextAlign = ContentAlignment.MiddleRight,
-                    AutoSize = true
-                };
-                transactionAmount.Location = new Point(itemPanel.Width - transactionAmount.Width - 15, 22);  // Updated reference
-
-                // Add click handler for transaction details
-                itemPanel.Click += (s, e) => ShowTransactionDetails(
+                transactionsList.Controls.Add(CreateTransactionItem(
                     transaction.Title,
                     transaction.Date,
                     transaction.Amount,
                     transaction.IsIncome
-                );
-
-                itemPanel.Controls.AddRange(new Control[] { lblDate, lblTitle, lblAmount });
-                transactionsList.Controls.Add(itemPanel);
-
-                Debug.WriteLine($"Added transaction: {transaction.Title} - {transaction.Amount}");
+                ));
             }
 
             transactionsList.ResumeLayout();
-            Debug.WriteLine($"Total transactions added: {transactionsList.Controls.Count}");
         }
 
         private Panel CreateTransactionItem(string title, DateTime date, decimal amount, bool isIncome)
@@ -794,46 +820,67 @@ namespace PersonalFinanceTrackerApp.Forms
             var panel = new RoundedPanel
             {
                 Width = transactionsList.Width - 40,
-                Height = 65,
-                BackColor = Color.FromArgb(38, 38, 38),
+                Height = 70,
+                BackColor = Color.FromArgb(32, 32, 32),
                 Margin = new Padding(0, 0, 0, 10)
             };
 
-            // Title
+            // Indicator dot
+            var indicator = new Panel
+            {
+                Size = new Size(8, 8),
+                Location = new Point(20, 31),
+                BackColor = isIncome ? accentGreen : accentRed
+            };
+            indicator.Paint += (s, e) =>
+            {
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                using (var path = new GraphicsPath())
+                {
+                    path.AddEllipse(0, 0, 8, 8);
+                    e.Graphics.FillPath(new SolidBrush(indicator.BackColor), path);
+                }
+            };
+
+            var lblDate = new Label
+            {
+                Text = date.ToString("MMM dd, yyyy"),
+                Font = new Font("Segoe UI", 10),
+                ForeColor = Color.Gray,
+                Location = new Point(40, 15),
+                AutoSize = true
+            };
+
             var lblTitle = new Label
             {
                 Text = title,
                 Font = new Font("Segoe UI Semibold", 12),
                 ForeColor = Color.White,
-                Location = new Point(20, 12),
+                Location = new Point(40, 35),
                 AutoSize = true
             };
 
-            // Date
-            var lblDate = new Label
-            {
-                Text = GetFormattedDate(date),
-                Font = new Font("Segoe UI", 9),
-                ForeColor = Color.Gray,
-                Location = new Point(20, 35),
-                AutoSize = true
-            };
-
-            // Amount
             var lblAmount = new Label
             {
                 Text = $"{(isIncome ? "+" : "-")}${Math.Abs(amount):N2}",
                 Font = new Font("Segoe UI Semibold", 12),
-                ForeColor = isIncome ? Color.FromArgb(76, 217, 100) : Color.FromArgb(255, 59, 48),
-                AutoSize = true,
-                TextAlign = ContentAlignment.MiddleRight
+                ForeColor = isIncome ? accentGreen : accentRed,
+                AutoSize = true
             };
+            lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 25);
 
-            // Position amount on the right
-            lblAmount.Location = new Point(panel.Width - lblAmount.Width - 20, 22);
+            panel.Controls.AddRange(new Control[] { indicator, lblDate, lblTitle, lblAmount });
 
-            // Add controls
-            panel.Controls.AddRange(new Control[] { lblTitle, lblDate, lblAmount });
+            // Hover effect
+            panel.MouseEnter += (s, e) =>
+            {
+                panel.BackColor = Color.FromArgb(38, 38, 38);
+                panel.Cursor = Cursors.Hand;
+            };
+            panel.MouseLeave += (s, e) =>
+            {
+                panel.BackColor = Color.FromArgb(32, 32, 32);
+            };
 
             return panel;
         }
@@ -856,52 +903,78 @@ namespace PersonalFinanceTrackerApp.Forms
         private void InitializeCalendarPanel()
         {
             pnlCalendar = CreateRoundedPanel();
+            pnlCalendar.Padding = new Padding(20);
 
-            Label lblCalendar = new Label
+            var headerPanel = new Panel
+            {
+                Height = 40,
+                Dock = DockStyle.Top,
+                BackColor = Color.Transparent
+            };
+
+            var lblTitle = new Label
             {
                 Text = "Calendar",
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 ForeColor = Color.White,
                 AutoSize = true,
-                Location = new Point(15, 15)
+                Location = new Point(0, 0)
             };
 
             calendar = new CustomCalendar
             {
-                Location = new Point(15, 50),
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 40, 0, 0)
+                Margin = new Padding(0, 10, 0, 0),
+                BackColor = Color.Transparent
             };
 
-            pnlCalendar.Controls.Add(lblCalendar);
+            headerPanel.Controls.Add(lblTitle);
+            pnlCalendar.Controls.Add(headerPanel);
             pnlCalendar.Controls.Add(calendar);
             mainContainer.Controls.Add(pnlCalendar, 1, 0);
-
-            AddPanelHoverEffect(pnlCalendar);
         }
         private void InitializeSummaryPanel()
         {
             pnlSummary = CreateRoundedPanel();
+            pnlSummary.Padding = new Padding(20);
 
-            Label lblSummary = new Label
+            var lblTitle = new Label
             {
                 Text = "Summary",
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 ForeColor = Color.White,
                 AutoSize = true,
-                Location = new Point(15, 15)
+                Location = new Point(0, 0)
             };
 
-            doughnutChart = CreateEnhancedDoughnutChart();
-            doughnutChart.Location = new Point(15, 50);
-            doughnutChart.Size = new Size(pnlSummary.Width - 30, pnlSummary.Height - 70);
-            doughnutChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            doughnutChart = new Chart
+            {
+                BackColor = Color.Transparent,
+                Location = new Point(0, 40),
+                Size = new Size(pnlSummary.Width - 40, pnlSummary.Height - 60),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom
+            };
 
-            pnlSummary.Controls.Add(lblSummary);
+            var chartArea = new ChartArea
+            {
+                BackColor = Color.Transparent,
+                BorderWidth = 0
+            };
+            doughnutChart.ChartAreas.Add(chartArea);
+
+            var legend = new Legend
+            {
+                BackColor = Color.Transparent,
+                ForeColor = Color.White,
+                Docking = Docking.Bottom,
+                Alignment = StringAlignment.Center,
+                Font = new Font("Segoe UI", 10)
+            };
+            doughnutChart.Legends.Add(legend);
+
+            pnlSummary.Controls.Add(lblTitle);
             pnlSummary.Controls.Add(doughnutChart);
             mainContainer.Controls.Add(pnlSummary, 1, 1);
-
-            AddPanelHoverEffect(pnlSummary);
         }
         private Chart CreateEnhancedDoughnutChart()
         {
@@ -938,11 +1011,7 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private void UpdateDoughnutChartData(List<Expense> expenses, List<Income> incomes)
         {
-            if (doughnutChart == null) return;
-
             doughnutChart.Series.Clear();
-            doughnutChart.BackColor = Color.FromArgb(28, 28, 28);
-
             var series = new Series("Summary")
             {
                 ChartType = SeriesChartType.Doughnut,
@@ -951,26 +1020,25 @@ namespace PersonalFinanceTrackerApp.Forms
 
             decimal totalIncome = incomes.Sum(i => i.Amount);
             decimal totalExpenses = expenses.Sum(e => e.Amount);
+            decimal balance = totalIncome - totalExpenses;
 
-            // Add data points
+            // Add data points with formatted values
             series.Points.AddXY("Income", (double)totalIncome);
             series.Points.AddXY("Expenses", (double)totalExpenses);
 
-            // Style the points
-            series.Points[0].Color = Color.FromArgb(76, 217, 100);
-            series.Points[1].Color = Color.FromArgb(255, 59, 48);
+            series.Points[0].Color = accentGreen;
+            series.Points[1].Color = accentRed;
 
-            // Format labels
-            series.Points[0].Label = $"${totalIncome:N0}";
-            series.Points[1].Label = $"${totalExpenses:N0}";
+            // Format legend text with K/M suffix
+            series.Points[0].LegendText = $"Income ({FormatLargeNumber(totalIncome)})";
+            series.Points[1].LegendText = $"Expenses ({FormatLargeNumber(totalExpenses)})";
 
-            // Add center annotation
-            decimal balance = totalIncome - totalExpenses;
+            // Center annotation with formatted balance
             var annotation = new TextAnnotation
             {
-                Text = $"${balance:N0}",
+                Text = FormatLargeNumber(balance),
                 Font = new Font("Segoe UI", 14, FontStyle.Bold),
-                ForeColor = balance >= 0 ? Color.FromArgb(76, 217, 100) : Color.FromArgb(255, 59, 48),
+                ForeColor = balance >= 0 ? accentGreen : accentRed,
                 AnchorX = 50,
                 AnchorY = 50,
                 Alignment = ContentAlignment.MiddleCenter
@@ -1007,56 +1075,34 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Debug.WriteLine("Starting to load dashboard data");
 
-                string currentDirectory = Application.StartupPath;
-                Debug.WriteLine($"Current Directory: {currentDirectory}");
-
-                // Use absolute paths
-                string expensesPath = Path.Combine(currentDirectory, "expenses.json");
-                string incomesPath = Path.Combine(currentDirectory, "incomes.json");
-
-                Debug.WriteLine($"Expenses Path: {expensesPath}");
-                Debug.WriteLine($"Incomes Path: {incomesPath}");
-
-                // Ensure directories exist
-                Directory.CreateDirectory(Path.GetDirectoryName(expensesPath));
-                Directory.CreateDirectory(Path.GetDirectoryName(incomesPath));
-
-                // Create files if they don't exist
-                if (!File.Exists(expensesPath))
+                // Ensure JSON files exist
+                string[] requiredFiles = { "expenses.json", "incomes.json" };
+                foreach (var file in requiredFiles)
                 {
-                    File.WriteAllText(expensesPath, "[]");
-                    Debug.WriteLine("Created expenses.json");
+                    string filePath = Path.Combine(Application.StartupPath, file);
+                    if (!File.Exists(filePath))
+                    {
+                        File.WriteAllText(filePath, "[]");
+                        Debug.WriteLine($"Created file: {file}");
+                    }
                 }
 
-                if (!File.Exists(incomesPath))
-                {
-                    File.WriteAllText(incomesPath, "[]");
-                    Debug.WriteLine("Created incomes.json");
-                }
-
-                // Load data with explicit paths
-                var expenses = DataHandler.LoadData<Expense>(expensesPath) ?? new List<Expense>();
-                var incomes = DataHandler.LoadData<Income>(incomesPath) ?? new List<Income>();
+                // Load data
+                var expenses = DataHandler.LoadData<Expense>("expenses.json") ?? new List<Expense>();
+                var incomes = DataHandler.LoadData<Income>("incomes.json") ?? new List<Income>();
 
                 Debug.WriteLine($"Loaded Expenses Count: {expenses.Count}");
                 Debug.WriteLine($"Loaded Incomes Count: {incomes.Count}");
 
-                // Update UI components with data
-                Debug.WriteLine("Updating line chart data");
+                // Update UI components
                 UpdateLineChartData(expenses, incomes);
-
-                Debug.WriteLine("Updating doughnut chart data");
                 UpdateDoughnutChartData(expenses, incomes);
-
-                Debug.WriteLine("Updating transactions list");
                 UpdateTransactionsListData(expenses, incomes);
-
-                Debug.WriteLine("Updating calendar highlights");
                 UpdateCalendarHighlights(expenses, incomes);
 
                 Debug.WriteLine("Dashboard data loaded successfully");
 
-                // Refresh the dashboard
+                // Force refresh
                 this.Invoke((MethodInvoker)delegate {
                     this.Refresh();
                     Debug.WriteLine("Dashboard refreshed");
@@ -1065,7 +1111,7 @@ namespace PersonalFinanceTrackerApp.Forms
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error loading dashboard data: {ex.Message}");
-                Debug.WriteLine($"Stack Trace: {ex.StackTrace}");
+                Debug.WriteLine($"Stack trace: {ex.StackTrace}");
                 MessageBox.Show($"Error loading data: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -1142,6 +1188,14 @@ namespace PersonalFinanceTrackerApp.Forms
             return date.ToString("MMM dd, yyyy");
 
         }
+        private string FormatLargeNumber(decimal number)
+        {
+            if (Math.Abs(number) >= 1_000_000)
+                return $"${number / 1_000_000:N1}M";
+            if (Math.Abs(number) >= 1_000)
+                return $"${number / 1_000:N0}K";
+            return $"${number:N0}";
+        }
         private Image GetCategoryIcon(string category)
         {
             // Replace with your logic for loading icons based on categories
@@ -1188,6 +1242,60 @@ namespace PersonalFinanceTrackerApp.Forms
                     fadeTimer.Stop();
             };
             fadeTimer.Start();
+        }
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+
+            try
+            {
+                if (mainContainer != null)
+                {
+                    mainContainer.SuspendLayout();
+
+                    if (pnlTop != null)
+                    {
+                        var buttonPanel = pnlTop.Controls.OfType<Panel>()
+                            .FirstOrDefault(p => p.Tag?.ToString() == "ActionButtons");
+                        if (buttonPanel != null)
+                        {
+                            buttonPanel.Location = new Point(pnlTop.Width - buttonPanel.Width - 20, 30);
+                        }
+                    }
+
+                    mainContainer.ResumeLayout();
+                    this.Refresh();
+                    Debug.WriteLine("Form resized and refreshed");
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error in OnResize: {ex.Message}");
+            }
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+
+            // Clean up resources
+            if (BackgroundImage != null)
+            {
+                BackgroundImage.Dispose();
+            }
+
+            // Dispose of fonts
+            foreach (Control control in Controls)
+            {
+                try
+                {
+                    if (control.Font != null && !control.Font.IsSystemFont)
+                    {
+                        control.Font.Dispose();
+                    }
+                }
+                catch { }
+            }
         }
         protected override void OnPaint(PaintEventArgs e)
         {

@@ -46,5 +46,41 @@
     "Category": "Mortgage",
     "Amount": 25000000.0,
     "Date": "2024-11-11T15:24:39"
+  },
+  {
+    "Id": "5ee87a26-1876-4ac8-8092-f676d2a6c013",
+    "Category": "Rental",
+    "Amount": 20011.0,
+    "Date": "2024-10-08T10:35:35"
+  },
+  {
+    "Id": "5e32a1f9-8a7e-460a-9b28-6d194454797f",
+    "Category": "Donation",
+    "Amount": 42523364.0,
+    "Date": "2024-05-29T10:45:16"
+  },
+  {
+    "Id": "8f154825-8554-4b68-a5a9-c49b13e0b5ab",
+    "Category": "Gibson Les Paul Standard",
+    "Amount": 20000.0,
+    "Date": "2024-12-16T11:09:51"
+  },
+  {
+    "Id": "c8647443-e2c2-4dfc-8c54-e64cf5b33475",
+    "Category": "Gibson 1959",
+    "Amount": 40000.0,
+    "Date": "2024-12-11T11:12:35"
+  },
+  {
+    "Id": "c6d7dcd6-fcf1-414c-bd65-eb2d62efe549",
+    "Category": "Stratocaster + Amp",
+    "Amount": 5000.0,
+    "Date": "2024-12-12T11:13:39"
+  },
+  {
+    "Id": "0a4f714b-8005-4af5-a66e-46274784d771",
+    "Category": "Funding to Middle East",
+    "Amount": 80000000.0,
+    "Date": "2025-01-15T12:01:41"
   }
 ]

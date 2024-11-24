@@ -63,7 +63,7 @@ namespace PersonalFinanceTrackerApp.Controls
             this.Controls.Add(btnPrev);
             this.Controls.Add(btnNext);
 
-            // Initialize and update the month year label
+            // Initialize and update the month-year label
             UpdateMonthYearLabel();
         }
 
@@ -102,73 +102,49 @@ namespace PersonalFinanceTrackerApp.Controls
 
         private void CustomCalendar_Paint(object sender, PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
-            // Draw day names
-            int dayWidth = (Width - 40) / 7;
+            int dayWidth = (Width - 40) / 7; // Divide calendar width into 7 equal parts
             int startY = 60;
+            string[] days = { "M", "T", "W", "T", "F", "S", "S" };
 
-            for (int i = 0; i < DayNames.Length; i++)
+            // Draw weekday headers with proper centering
+            for (int i = 0; i < days.Length; i++)
             {
                 using (var brush = new SolidBrush(Color.FromArgb(150, 150, 150)))
                 {
-                    g.DrawString(DayNames[i], DayFont, brush,
-                        20 + (i * dayWidth) + (dayWidth / 2) - 5, startY);
+                    var headerText = days[i];
+                    var textSize = e.Graphics.MeasureString(headerText, DayFont);
+                    float x = 20 + (i * dayWidth) + (dayWidth / 2) - (textSize.Width / 2);
+                    e.Graphics.DrawString(headerText, DayFont, brush, x, startY);
                 }
             }
 
-            // Calculate first day of month
+            // Draw dates with proper alignment
             DateTime firstDay = new DateTime(CurrentMonth.Year, CurrentMonth.Month, 1);
-            int offset = ((int)firstDay.DayOfWeek + 6) % 7; // Monday = 0
+            int offset = ((int)firstDay.DayOfWeek + 6) % 7;
 
-            // Draw dates
-            int day = 1;
-            int maxDays = DateTime.DaysInMonth(CurrentMonth.Year, CurrentMonth.Month);
-
-            for (int row = 0; row < 6; row++)
+            for (int i = 1; i <= DateTime.DaysInMonth(CurrentMonth.Year, CurrentMonth.Month); i++)
             {
-                for (int col = 0; col < 7; col++)
+                int row = (i + offset - 1) / 7;
+                int col = (i + offset - 1) % 7;
+
+                var dateText = i.ToString();
+                var textSize = e.Graphics.MeasureString(dateText, DateFont);
+                float x = 20 + (col * dayWidth) + (dayWidth / 2) - (textSize.Width / 2);
+                float y = startY + 30 + (row * 30);
+
+                // Draw date with proper centering
+                var currentDate = new DateTime(CurrentMonth.Year, CurrentMonth.Month, i);
+                using (var brush = new SolidBrush(
+                    currentDate.Date == DateTime.Today ? Color.White :
+                    highlightedDates.Contains(currentDate.Date) ? Color.FromArgb(200, 200, 200) :
+                    Color.FromArgb(150, 150, 150)))
                 {
-                    int x = 20 + (col * dayWidth);
-                    int y = startY + 30 + (row * 30);
-
-                    if (row == 0 && col < offset || day > maxDays)
-                        continue;
-
-                    DateTime currentDate = new DateTime(CurrentMonth.Year, CurrentMonth.Month, day);
-
-                    // Calendar Improvements - Highlight Today
-                    if (currentDate.Date == DateTime.Today)
-                    {
-                        using (var brush = new SolidBrush(HighlightColor)) // Use your accentGreen
-                        {
-                            g.FillEllipse(brush, x - 2, y - 2, 24, 24); // Highlight today's date
-                        }
-                    }
-
-                    // Calendar Improvements - Highlight Custom Dates
-                    if (highlightedDates.Contains(currentDate.Date))
-                    {
-                        using (var brush = new SolidBrush(Color.FromArgb(60, HighlightColor)))
-                        {
-                            g.FillEllipse(brush, x - 2, y - 2, 24, 24); // Highlight custom dates
-                        }
-                    }
-
-                    // Draw the date number
-                    using (var brush = new SolidBrush(highlightedDates.Contains(currentDate.Date) || currentDate.Date == DateTime.Today
-                        ? Color.White
-                        : Color.FromArgb(200, 200, 200)))
-                    {
-                        g.DrawString(day.ToString(), DateFont, brush, x, y);
-                    }
-
-                    day++;
+                    e.Graphics.DrawString(dateText, DateFont, brush, x, y);
                 }
             }
         }
-
 
         protected override void OnResize(EventArgs e)
         {
@@ -178,4 +154,5 @@ namespace PersonalFinanceTrackerApp.Controls
             UpdateMonthYearLabel();
         }
     }
+
 }
