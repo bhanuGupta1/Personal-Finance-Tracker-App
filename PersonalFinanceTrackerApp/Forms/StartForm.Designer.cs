@@ -11,6 +11,10 @@ namespace PersonalFinanceTrackerApp.Forms
         private PictureBox placeholderGIF;
         private Button btnLogin;
         private Button btnRegister;
+        private Button btnAboutUs;
+        private Button btnNeedHelp;
+        private Button btnSubscriptionDetails;
+        private Button btnExtraFeature;
         private Controls.CustomRoundButton btnClose;
         private Controls.CustomRoundButton btnFullscreen;
 
@@ -29,7 +33,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Form settings
             this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(1200, 800);
+            this.ClientSize = new Size(1200, 1000); // Adjusted height for additional buttons
             this.FormBorderStyle = FormBorderStyle.None;
             this.StartPosition = FormStartPosition.CenterScreen;
 
@@ -57,7 +61,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.Transparent,
                 SizeMode = PictureBoxSizeMode.Zoom,
                 Size = new Size(600, 300),
-                Location = new Point((1200 - 600) / 2, 100) // Centered horizontally
+                Location = new Point((1200 - 600) / 2, 100)
             };
 
             // Login button
@@ -69,7 +73,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 60),
-                Location = new Point(500, 800) // Initial off-screen position
+                Location = new Point(500, 500)
             };
             this.btnLogin.Click += BtnLogin_Click;
 
@@ -82,9 +86,61 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 60),
-                Location = new Point(750, 800) // Initial off-screen position
+                Location = new Point(750, 500)
             };
             this.btnRegister.Click += BtnRegister_Click;
+
+            // About Us button
+            this.btnAboutUs = new Button
+            {
+                Text = "About Us",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                BackColor = Color.FromArgb(50, 50, 120),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(200, 50),
+                Location = new Point(450, 600)
+            };
+            this.btnAboutUs.Click += BtnAboutUs_Click;
+
+            // Need Help button
+            this.btnNeedHelp = new Button
+            {
+                Text = "Need Help?",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                BackColor = Color.FromArgb(50, 100, 150),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(200, 50),
+                Location = new Point(670, 600)
+            };
+            this.btnNeedHelp.Click += BtnNeedHelp_Click;
+
+            // Subscription Details button
+            this.btnSubscriptionDetails = new Button
+            {
+                Text = "Subscription Details",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                BackColor = Color.FromArgb(100, 150, 50),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(250, 50),
+                Location = new Point(450, 670)
+            };
+            this.btnSubscriptionDetails.Click += BtnSubscriptionDetails_Click;
+
+            // Extra Feature button
+            this.btnExtraFeature = new Button
+            {
+                Text = "Extra Feature",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                BackColor = Color.FromArgb(150, 50, 50),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(200, 50),
+                Location = new Point(730, 670)
+            };
+            this.btnExtraFeature.Click += BtnExtraFeature_Click;
 
             // Close button
             this.btnClose = new Controls.CustomRoundButton
@@ -104,11 +160,15 @@ namespace PersonalFinanceTrackerApp.Forms
             };
             this.btnFullscreen.Click += BtnFullscreen_Click;
 
-            // Add controls to gradient panel in correct order
+            // Add controls to gradient panel
             this.gradientPanel.Controls.Add(this.lblWelcome);
-            this.gradientPanel.Controls.Add(this.placeholderGIF); // Add GIF first
-            this.gradientPanel.Controls.Add(this.btnLogin);      // Add buttons after
+            this.gradientPanel.Controls.Add(this.placeholderGIF);
+            this.gradientPanel.Controls.Add(this.btnLogin);
             this.gradientPanel.Controls.Add(this.btnRegister);
+            this.gradientPanel.Controls.Add(this.btnAboutUs);
+            this.gradientPanel.Controls.Add(this.btnNeedHelp);
+            this.gradientPanel.Controls.Add(this.btnSubscriptionDetails);
+            this.gradientPanel.Controls.Add(this.btnExtraFeature);
             this.gradientPanel.Controls.Add(this.btnClose);
             this.gradientPanel.Controls.Add(this.btnFullscreen);
 
