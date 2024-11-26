@@ -261,7 +261,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "StartForm.Designer.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.Designer.cs",
               "RelativeDocumentMoniker": "Forms\\StartForm.Designer.cs",
@@ -270,41 +270,6 @@
               "ViewState": "AgIAAJMAAAAAAAAAAAAAwJ4AAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-26T04:36:48.393Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ExtraFeatureForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs",
-              "RelativeDocumentMoniker": "Forms\\ExtraFeatureForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs",
-              "RelativeToolTip": "Forms\\ExtraFeatureForm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T07:06:00.098Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "ExtraFeatureForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs",
-              "RelativeDocumentMoniker": "Forms\\ExtraFeatureForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs [Design]",
-              "RelativeToolTip": "..\\..\\..\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T07:05:58.387Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "ExtraFeatureForm.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.Designer.cs",
-              "RelativeDocumentMoniker": "Forms\\ExtraFeatureForm.Designer.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.Designer.cs",
-              "RelativeToolTip": "Forms\\ExtraFeatureForm.Designer.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAAwDEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T07:09:21.891Z"
             }
           ]
         }
