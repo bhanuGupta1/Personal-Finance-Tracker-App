@@ -8,11 +8,13 @@ namespace PersonalFinanceTrackerApp.Forms
     public partial class StartForm : Form
     {
         private Timer buttonAnimationTimer;
-        private Random random;
-        private const int AnimationSpeed = 20; // Increased speed for faster animation
-
-        private int loginButtonStartX; // Starting X position for Login button
-        private int registerButtonStartX; // Starting X position for Register button
+        private const float AnimationSpeed = 0.02f; // Slower speed for gradual movement
+        private float loginButtonProgress = 0; // Progress for Login animation
+        private float registerButtonProgress = 0; // Progress for Register animation
+        private int targetLoginX;  // Target X position for Login button
+        private int targetRegisterX;  // Target X position for Register button
+        private int loginStartX;  // Starting X position for Login button
+        private int registerStartX;  // Starting X position for Register button
 
         public StartForm()
         {
@@ -21,11 +23,8 @@ namespace PersonalFinanceTrackerApp.Forms
             // Enable double buffering for smoother rendering
             DoubleBuffered = true;
 
-            // Initialize random generator
-            random = new Random();
-
             // Initialize animation timer
-            buttonAnimationTimer = new Timer { Interval = 16 };
+            buttonAnimationTimer = new Timer { Interval = 16 }; // ~60 FPS
             buttonAnimationTimer.Tick += ButtonAnimationTimer_Tick;
 
             // Form events
@@ -44,12 +43,14 @@ namespace PersonalFinanceTrackerApp.Forms
                 // Load assets and initialize UI
                 LoadAssets();
 
-                // Initialize button positions for animation
-                loginButtonStartX = -btnLogin.Width; // Start off-screen to the left
-                registerButtonStartX = this.ClientSize.Width + btnRegister.Width; // Start off-screen to the right
+                // Initialize button positions
+                loginStartX = -btnLogin.Width; // Start off-screen to the left
+                registerStartX = this.ClientSize.Width + btnRegister.Width; // Start off-screen to the right
+                targetLoginX = (this.ClientSize.Width / 2) - btnLogin.Width - 20;
+                targetRegisterX = (this.ClientSize.Width / 2) + 20;
 
-                btnLogin.Left = loginButtonStartX;
-                btnRegister.Left = registerButtonStartX;
+                btnLogin.Left = loginStartX;
+                btnRegister.Left = registerStartX;
 
                 // Start button animation
                 buttonAnimationTimer.Start();
@@ -110,19 +111,20 @@ namespace PersonalFinanceTrackerApp.Forms
             int buttonSpacing = 20;
 
             // Set target positions for buttons after animation
+            targetLoginX = centerX - btnLogin.Width - buttonSpacing;
+            targetRegisterX = centerX + buttonSpacing;
+
             if (btnLogin != null)
             {
                 btnLogin.Top = this.ClientSize.Height - 300; // Final Y position for Login
-                btnLogin.Left = centerX - btnLogin.Width - buttonSpacing; // Centered to the left
             }
 
             if (btnRegister != null)
             {
                 btnRegister.Top = this.ClientSize.Height - 300; // Final Y position for Register
-                btnRegister.Left = centerX + buttonSpacing; // Centered to the right
             }
 
-            // Adjust About Us and Need Help buttons
+            // Adjust other buttons
             if (btnAboutUs != null)
             {
                 btnAboutUs.Top = this.ClientSize.Height - 220;
@@ -135,7 +137,6 @@ namespace PersonalFinanceTrackerApp.Forms
                 btnNeedHelp.Left = centerX + buttonSpacing;
             }
 
-            // Adjust Subscription Details and Extra Feature buttons
             if (btnSubscriptionDetails != null)
             {
                 btnSubscriptionDetails.Top = this.ClientSize.Height - 140;
@@ -147,29 +148,35 @@ namespace PersonalFinanceTrackerApp.Forms
                 btnExtraFeature.Top = this.ClientSize.Height - 140;
                 btnExtraFeature.Left = centerX + buttonSpacing;
             }
+
+            // Close Button
+            if (btnClose != null)
+            {
+                btnClose.Top = this.ClientSize.Height - 80;
+                btnClose.Left = centerX - btnClose.Width / 2;
+            }
         }
 
         private void ButtonAnimationTimer_Tick(object sender, EventArgs e)
         {
-            // Slide Login button in from the left
-            if (btnLogin.Left < (this.ClientSize.Width / 2 - btnLogin.Width - 20))
-            {
-                btnLogin.Left += AnimationSpeed;
-            }
+            // Easing for smoother animation
+            loginButtonProgress = Math.Min(loginButtonProgress + AnimationSpeed, 1.0f);
+            registerButtonProgress = Math.Min(registerButtonProgress + AnimationSpeed, 1.0f);
 
-            // Slide Register button in from the right
-            if (btnRegister.Left > (this.ClientSize.Width / 2 + 20))
-            {
-                btnRegister.Left -= AnimationSpeed;
-            }
+            // Calculate eased positions
+            btnLogin.Left = (int)(loginStartX + (targetLoginX - loginStartX) * EaseOutQuad(loginButtonProgress));
+            btnRegister.Left = (int)(registerStartX + (targetRegisterX - registerStartX) * EaseOutQuad(registerButtonProgress));
 
-            // Stop animation once both buttons are in position
-            if (btnLogin.Left >= (this.ClientSize.Width / 2 - btnLogin.Width - 20) &&
-                btnRegister.Left <= (this.ClientSize.Width / 2 + 20))
+            // Stop animation once both buttons reach their target positions
+            if (loginButtonProgress >= 1.0f && registerButtonProgress >= 1.0f)
             {
                 buttonAnimationTimer.Stop();
-                AdjustButtonPositions(); // Final adjustment to ensure alignment
             }
+        }
+
+        private float EaseOutQuad(float t)
+        {
+            return t * (2 - t); // Smooth easing function
         }
 
         private void BtnClose_Click(object sender, EventArgs e)

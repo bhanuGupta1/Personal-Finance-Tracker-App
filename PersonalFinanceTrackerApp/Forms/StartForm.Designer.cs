@@ -33,7 +33,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Form settings
             this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(2000, 1500); // Adjusted height for additional buttons
+            this.ClientSize = new Size(1920, 1080); // Adjusted height for additional buttons
             this.FormBorderStyle = FormBorderStyle.None;
             this.StartPosition = FormStartPosition.CenterScreen;
 
