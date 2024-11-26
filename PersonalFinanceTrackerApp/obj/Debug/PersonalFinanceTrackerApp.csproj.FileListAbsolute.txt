@@ -153,3 +153,7 @@ C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFina
 C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\Personal.8FB55B74.Up2Date
 C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.exe
 C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.pdb
+C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.AboutUsForm.resources
+C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.ExtraFeatureForm.resources
+C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.NeedHelpForm.resources
+C:\Users\brett\Desktop\Orginal Project\Personal-Finance-Tracker-App\PersonalFinanceTrackerApp\obj\Debug\PersonalFinanceTrackerApp.Forms.SubscriptionDetailsForm.resources
