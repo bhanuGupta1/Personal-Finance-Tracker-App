@@ -48,7 +48,7 @@ namespace PersonalFinanceTrackerApp.Forms
         }
         private void InitializeModernUI()
         {
-            this.Size = new Size(1200, 800);
+            this.Size = new Size(1920, 1080);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = darkBackground;
             this.ForeColor = Color.White;
