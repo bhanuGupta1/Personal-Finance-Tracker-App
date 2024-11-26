@@ -48,21 +48,86 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             mainContainer = new Panel
             {
-                float angle = (float)(i * Math.PI / 3); // 60-degree increments
-                points[i] = new PointF(
-                    center.X + radius * (float)Math.Cos(angle),
-                    center.Y + radius * (float)Math.Sin(angle)
-                );
-            }
-            return points;
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20),
+                BackColor = Color.FromArgb(25, 25, 25)
+            };
+
+            contentPanel = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                RowCount = 4,
+                ColumnCount = 1,
+                BackColor = Color.Transparent,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink
+            };
+
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 150));
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 200));
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 300));
+
+            var titleLabel = new Label
+            {
+                Text = "ABOUT THE SLAYER'S FINANCES",
+                Font = new Font("Arial Black", 32, FontStyle.Bold),
+                ForeColor = doomRed,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Dock = DockStyle.Fill,
+                AutoSize = true
+            };
+
+            var missionPanel = CreatePanel();
+            missionLabel = new Label
+            {
+                Text = "CONQUER YOUR FINANCES\nLIKE A SLAYER CONQUERS DEMONS",
+                Font = new Font("Arial Black", 24, FontStyle.Bold),
+                ForeColor = Color.FromArgb(255, 200, 200),
+                TextAlign = ContentAlignment.MiddleCenter,
+                Dock = DockStyle.Fill,
+                AutoSize = true
+            };
+            missionPanel.Controls.Add(missionLabel);
+
+            var featuresPanel = CreatePanel();
+            featuresLabel = new Label
+            {
+                Text = "█ RUTHLESS EXPENSE TRACKING\n" +
+                      "█ DEMON-PROOF SECURITY\n" +
+                      "█ BRUTAL FINANCIAL ANALYSIS\n" +
+                      "█ UNSTOPPABLE WEALTH GROWTH",
+                Font = new Font("Consolas", 18, FontStyle.Bold),
+                ForeColor = Color.FromArgb(255, 180, 180),
+                TextAlign = ContentAlignment.MiddleLeft,
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20),
+                AutoSize = true
+            };
+            featuresPanel.Controls.Add(featuresLabel);
+
+            feedbackPanel = CreatePanel();
+            InitializeFeedbackSection();
+
+            contentPanel.Controls.Add(titleLabel, 0, 0);
+            contentPanel.Controls.Add(missionPanel, 0, 1);
+            contentPanel.Controls.Add(featuresPanel, 0, 2);
+            contentPanel.Controls.Add(feedbackPanel, 0, 3);
+
+            mainContainer.Controls.Add(contentPanel);
+            this.Controls.Add(mainContainer);
         }
 
-        // Feedback submission logic
-        private void btnSubmitFeedback_Click(object sender, EventArgs e)
+        private Panel CreatePanel()
         {
-            string name = txtName.Text.Trim();
-            string email = txtEmail.Text.Trim();
-            string feedback = txtFeedback.Text.Trim();
+            return new Panel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(10),
+                Padding = new Padding(10),
+                BackColor = Color.FromArgb(35, 35, 35)
+            };
+        }
 
             if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(feedback))
             {
