@@ -122,63 +122,66 @@ namespace PersonalFinanceTrackerApp.Forms
             }
         }
 
+        private void CenterGif()
+        {
+            if (placeholderGIF?.Image != null)
+            {
+                placeholderGIF.Location = new Point(
+                    (this.ClientSize.Width - placeholderGIF.Width) / 2,
+                    100
+                );
+            }
+        }
+
+        private void StartForm_SizeChanged(object sender, EventArgs e)
+        {
+            this.SuspendLayout();
+            AdjustButtonPositions();
+            CenterGif();
+            this.ResumeLayout(false);
+        }
+
         private void AdjustButtonPositions()
         {
+            if (!this.IsHandleCreated || this.IsDisposed) return;
+
             int centerX = this.ClientSize.Width / 2;
             int buttonSpacing = 20;
+            int baseY = this.ClientSize.Height - 300;
 
-            // Set target positions for buttons after animation
             targetLoginX = centerX - btnLogin.Width - buttonSpacing;
             targetRegisterX = centerX + buttonSpacing;
 
-            if (btnLogin != null)
-            {
-                btnLogin.Top = this.ClientSize.Height - 300; // Final Y position for Login
-            }
+            if (loginButtonProgress >= 1.0f)
+                btnLogin.Left = targetLoginX;
+            if (registerButtonProgress >= 1.0f)
+                btnRegister.Left = targetRegisterX;
 
-            if (btnRegister != null)
-            {
-                btnRegister.Top = this.ClientSize.Height - 300; // Final Y position for Register
-            }
+            btnLogin.Top = baseY;
+            btnRegister.Top = baseY;
+            btnAboutUs.Top = baseY + 80;
+            btnNeedHelp.Top = baseY + 80;
+            btnSubscriptionDetails.Top = baseY + 160;
+            btnExtraFeature.Top = baseY + 160;
+            btnClose.Top = baseY + 220;
 
-            // Adjust other buttons
-            if (btnAboutUs != null)
-            {
-                btnAboutUs.Top = this.ClientSize.Height - 220;
-                btnAboutUs.Left = centerX - btnAboutUs.Width - buttonSpacing;
-            }
+            btnAboutUs.Left = centerX - btnAboutUs.Width - buttonSpacing;
+            btnNeedHelp.Left = centerX + buttonSpacing;
+            btnSubscriptionDetails.Left = centerX - btnSubscriptionDetails.Width - buttonSpacing;
+            btnExtraFeature.Left = centerX + buttonSpacing;
+            btnClose.Left = centerX - btnClose.Width / 2;
 
-            if (btnNeedHelp != null)
+            // Adjust fullscreen button relative to close button
+            if (btnFullscreen != null)
             {
-                btnNeedHelp.Top = this.ClientSize.Height - 220;
-                btnNeedHelp.Left = centerX + buttonSpacing;
-            }
-
-            if (btnSubscriptionDetails != null)
-            {
-                btnSubscriptionDetails.Top = this.ClientSize.Height - 140;
-                btnSubscriptionDetails.Left = centerX - btnSubscriptionDetails.Width - buttonSpacing;
-            }
-
-            if (btnExtraFeature != null)
-            {
-                btnExtraFeature.Top = this.ClientSize.Height - 140;
-                btnExtraFeature.Left = centerX + buttonSpacing;
-            }
-
-            // Close Button
-            if (btnClose != null)
-            {
-                btnClose.Top = this.ClientSize.Height - 80;
-                btnClose.Left = centerX - btnClose.Width / 2;
+                btnFullscreen.Top = btnClose.Top;
+                btnFullscreen.Left = btnClose.Left - btnFullscreen.Width - 10;
             }
         }
 
         private void ButtonAnimationTimer_Tick(object sender, EventArgs e)
         {
-            // Easing for smoother animation
-            loginButtonProgress = Math.Min(loginButtonProgress + AnimationSpeed, 1.0f);
-            registerButtonProgress = Math.Min(registerButtonProgress + AnimationSpeed, 1.0f);
+            bool needsInvalidate = false;
 
             // Calculate eased positions
             btnLogin.Left = (int)(loginStartX + (targetLoginX - loginStartX) * EaseOutQuad(loginButtonProgress));
