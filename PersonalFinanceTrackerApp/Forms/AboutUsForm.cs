@@ -202,11 +202,80 @@ namespace PersonalFinanceTrackerApp.Forms
                 {
                     textBox.Text = placeholder;
                     textBox.ForeColor = Color.Gray;
-                MessageBox.Show("Please fill out all fields before submitting.", "Incomplete Form", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                container.BackColor = Color.FromArgb(60, 10, 10);
+            };
+
+            container.Controls.Add(textBox);
+            return textBox;
+        }
+
+        private Button CreateStyledButton(string text)
+        {
+            var button = new Button
+            {
+                Text = text,
+                Font = new Font("Arial Black", 12, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = doomRed,
+                Dock = DockStyle.Fill,
+                Height = 40,
+                FlatStyle = FlatStyle.Flat,
+                Margin = new Padding(10),
+                Cursor = Cursors.Hand
+            };
+
+            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.MouseOverBackColor = Color.FromArgb(200, 0, 0);
+            button.Click += (s, e) => HandleSubmit();
+
+            return button;
+        }
+
+        private void InitializeCloseButton()
+        {
+            btnClose = new Button
+            {
+                Text = "×",  // Using × symbol for better appearance
+                Font = new Font("Arial", 16, FontStyle.Bold),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(180, 0, 0),
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(40, 40),
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 0, 0);
+
+            // Add hover effect
+            btnClose.MouseEnter += (s, e) => btnClose.BackColor = Color.FromArgb(220, 0, 0);
+            btnClose.MouseLeave += (s, e) => btnClose.BackColor = Color.FromArgb(180, 0, 0);
+
+            btnClose.Click += (s, e) => this.Close();
+            this.Controls.Add(btnClose);
+            btnClose.BringToFront();
+        }
+
+        private void HandleSubmit()
+        {
+            // Get the actual text, ignoring placeholders
+            string name = txtName.Text == "IDENTIFY YOURSELF" ? "" : txtName.Text;
+            string email = txtEmail.Text == "COMMUNICATION CHANNEL" ? "" : txtEmail.Text;
+            string feedback = txtFeedback.Text == "YOUR MESSAGE" ? "" : txtFeedback.Text;
+
+            if (string.IsNullOrWhiteSpace(name) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(feedback))
+            {
+                MessageBox.Show("ALL FIELDS MUST BE FILLED, SLAYER!", "INCOMPLETE DATA",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            MessageBox.Show($"Thank you, {name}! Your feedback has been submitted.", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("FEEDBACK RECEIVED. RIP AND TEAR!", "SUCCESS",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             // Clear feedback fields
             txtName.Text = string.Empty;
