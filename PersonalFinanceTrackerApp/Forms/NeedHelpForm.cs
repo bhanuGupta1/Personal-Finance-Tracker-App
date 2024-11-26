@@ -170,5 +170,73 @@ namespace PersonalFinanceTrackerApp.Forms
 
             txt.Leave += (s, e) =>
             {
+                if (string.IsNullOrWhiteSpace(txt.Text))
+                {
+                    txt.Text = placeholder;
+                    txt.ForeColor = Color.Gray;
+                }
+            };
+
+            container.Controls.Add(txt);
+            return txt;
+        }
+
+        private Button CreateStyledButton(string text)
+        {
+            var btn = new Button
+            {
+                Text = text,
+                Font = new Font(doomFont.FontFamily, 12),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(0, 100, 100),
+                Dock = DockStyle.Fill,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                Margin = new Padding(5)
+            };
+
+            btn.FlatAppearance.BorderColor = neonBlue;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.Click += (s, e) => HandleSubmit();
+
+            return btn;
+        }
+
+        private void HandleSubmit()
+        {
+            if (ValidateForm())
+            {
+                MessageBox.Show("REQUEST TRANSMITTED", "SUCCESS",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ResetForm();
+            }
+        }
+
+        private bool ValidateForm()
+        {
+            if (txtName.Text == "ENTER IDENTIFIER" ||
+                txtEmail.Text == "ENTER COMM CHANNEL" ||
+                txtMessage.Text == "ENTER MESSAGE")
+            {
+                MessageBox.Show("ALL FIELDS REQUIRED", "VALIDATION ERROR",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
+        private void ResetForm()
+        {
+            txtName.Text = "ENTER IDENTIFIER";
+            txtEmail.Text = "ENTER COMM CHANNEL";
+            txtMessage.Text = "ENTER MESSAGE";
+            txtName.ForeColor = txtEmail.ForeColor = txtMessage.ForeColor = Color.Gray;
+        }
+
+        // P/Invoke for form dragging
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
     }
 }
