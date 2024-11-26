@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Drawing;
-using System.IO;
 using System.Windows.Forms;
+using System.IO;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     public partial class StartForm : Form
     {
         private Timer buttonAnimationTimer;
-        private int animationStep;
+        private Random random;
         private const int AnimationSpeed = 10;
 
         public StartForm()
@@ -17,6 +17,9 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Enable double buffering for smoother rendering
             DoubleBuffered = true;
+
+            // Initialize random generator
+            random = new Random();
 
             // Initialize animation timer
             buttonAnimationTimer = new Timer { Interval = 16 };
@@ -34,7 +37,6 @@ namespace PersonalFinanceTrackerApp.Forms
                 LoadAssets();
 
                 // Start button animation
-                animationStep = 0;
                 buttonAnimationTimer.Start();
             }
             catch (Exception ex)
@@ -47,8 +49,10 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             try
             {
-                // Set the fullscreen background
-                string bgPath = Path.Combine(Application.StartupPath, "Assets", "background.jpg");
+                string assetsPath = Path.Combine(Application.StartupPath, "Assets");
+
+                // Load background
+                string bgPath = Path.Combine(assetsPath, "background.jpg");
                 if (File.Exists(bgPath))
                 {
                     using (var stream = new FileStream(bgPath, FileMode.Open, FileAccess.Read))
@@ -58,17 +62,12 @@ namespace PersonalFinanceTrackerApp.Forms
                     }
                 }
 
-                // Set the centered and scaled GIF
-                string gifPath = Path.Combine(Application.StartupPath, "Assets", "giphy.gif");
+                // Load GIF
+                string gifPath = Path.Combine(assetsPath, "giphy.gif");
                 if (File.Exists(gifPath))
                 {
                     placeholderGIF.Image = Image.FromFile(gifPath);
                     placeholderGIF.SizeMode = PictureBoxSizeMode.Zoom;
-                    placeholderGIF.Size = new Size(600, 300); // Fixed size
-                    placeholderGIF.Location = new Point(
-                        (gradientPanel.Width - placeholderGIF.Width) / 2,
-                        100 // Adjust vertical position
-                    );
                 }
             }
             catch (Exception ex)
@@ -103,23 +102,71 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
-            // Navigate to LoginForm
             using (var loginForm = new LoginForm())
             {
-                this.Hide(); // Hide the StartForm
-                loginForm.ShowDialog(); // Show the LoginForm as a dialog
-                this.Show(); // Show the StartForm again if needed
+                this.Hide();
+                loginForm.ShowDialog();
+
+                // Show Dashboard instead of returning to StartForm
+                if (loginForm.DialogResult == DialogResult.OK)
+                {
+                    using (var dashboardForm = new DashboardForm())
+                    {
+                        dashboardForm.ShowDialog();
+                    }
+                }
+                Application.Exit(); // Close the application after Login
             }
         }
 
         private void BtnRegister_Click(object sender, EventArgs e)
         {
-            // Navigate to RegisterForm
             using (var registerForm = new RegisterForm())
             {
-                this.Hide(); // Hide the StartForm
-                registerForm.ShowDialog(); // Show the RegisterForm as a dialog
-                this.Show(); // Show the StartForm again if needed
+                this.Hide();
+                registerForm.ShowDialog();
+
+                // Show Dashboard instead of returning to StartForm
+                if (registerForm.DialogResult == DialogResult.OK)
+                {
+                    using (var dashboardForm = new DashboardForm())
+                    {
+                        dashboardForm.ShowDialog();
+                    }
+                }
+                Application.Exit(); // Close the application after Register
+            }
+        }
+
+        private void BtnAboutUs_Click(object sender, EventArgs e)
+        {
+            using (var aboutUsForm = new AboutUsForm())
+            {
+                aboutUsForm.ShowDialog();
+            }
+        }
+
+        private void BtnNeedHelp_Click(object sender, EventArgs e)
+        {
+            using (var needHelpForm = new NeedHelpForm())
+            {
+                needHelpForm.ShowDialog();
+            }
+        }
+
+        private void BtnSubscriptionDetails_Click(object sender, EventArgs e)
+        {
+            using (var subscriptionDetailsForm = new SubscriptionDetailsForm())
+            {
+                subscriptionDetailsForm.ShowDialog();
+            }
+        }
+
+        private void BtnExtraFeature_Click(object sender, EventArgs e)
+        {
+            using (var extraFeatureForm = new ExtraFeatureForm())
+            {
+                extraFeatureForm.ShowDialog();
             }
         }
     }
