@@ -212,5 +212,89 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             panel.MouseEnter += (s, e) =>
+            {
+                if (selectedFeature != title)
+                    panel.BackColor = Color.FromArgb(35, 35, 40);
+            };
+
+            panel.MouseLeave += (s, e) =>
+            {
+                if (selectedFeature != title)
+                    panel.BackColor = Color.FromArgb(25, 25, 30);
+            };
+
+            return panel;
+        }
+
+        private void HighlightSelectedPanel(Panel selectedPanel)
+        {
+            foreach (Control c in mainPanel.Controls)
+            {
+                if (c is TableLayoutPanel grid)
+                {
+                    foreach (Control gridControl in grid.Controls)
+                    {
+                        if (gridControl is Panel panel)
+                        {
+                            panel.BackColor = (panel == selectedPanel)
+                                ? Color.FromArgb(45, 45, 50)
+                                : Color.FromArgb(25, 25, 30);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void HandleActivation(object sender, EventArgs e)
+        {
+            if (selectedFeature == "NONE")
+            {
+                MessageBox.Show(
+                    "SELECT AN ENHANCEMENT FIRST",
+                    "NO SELECTION",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            MessageBox.Show(
+                $"{selectedFeature} HAS BEEN ACTIVATED\n\nNEW POWERS AWAIT",
+                "ENHANCEMENT ACTIVATED",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        private void CreateCloseButton()
+        {
+            btnClose = new Button
+            {
+                Text = "×",
+                Font = new Font("Arial", 18, FontStyle.Bold),
+                Size = new Size(40, 40),
+                Location = new Point(this.Width - 45, 5),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(30, 30, 35),
+                ForeColor = magicBlue,
+                Cursor = Cursors.Hand
+            };
+
+            btnClose.FlatAppearance.BorderColor = magicBlue;
+            btnClose.FlatAppearance.BorderSize = 1;
+            btnClose.Click += (s, e) => this.Close();
+            this.Controls.Add(btnClose);
+            btnClose.BringToFront();
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+            doomFont?.Dispose();
+        }
     }
 }
