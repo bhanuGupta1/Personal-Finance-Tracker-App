@@ -31,7 +31,7 @@ namespace PersonalFinanceTrackerApp.Forms
             try
             {
                 PrivateFontCollection pfc = new PrivateFontCollection();
-                pfc.AddFontFile("assets/doom.ttf");
+                pfc.AddFontFile("assets/CrusedMarrie.ttf");
                 doomFont = new Font(pfc.Families[0], 16);
             }
             catch
