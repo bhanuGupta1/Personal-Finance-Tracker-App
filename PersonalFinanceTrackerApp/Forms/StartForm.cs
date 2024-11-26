@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
+using System.IO;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     public partial class StartForm : Form
     {
-        private bool isFullscreen = false;
+        private Timer buttonAnimationTimer;
+        private int animationStep;
+        private const int AnimationSpeed = 10;
 
         public StartForm()
         {

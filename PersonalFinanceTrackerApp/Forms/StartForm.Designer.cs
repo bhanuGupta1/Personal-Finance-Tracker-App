@@ -93,55 +93,27 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.FromArgb(180, 50, 50),
                 Location = new Point(1160, 20)
             };
-            btnClose.FlatAppearance.BorderSize = 0;
-            btnClose.Click += (s, e) => Application.Exit();
-            this.gradientPanel.Controls.Add(btnClose);
+            this.btnClose.Click += BtnClose_Click;
 
-            // Fullscreen Button
-            var btnFullscreen = new Button
+            // Fullscreen button
+            this.btnFullscreen = new Controls.CustomRoundButton
             {
-                Text = "🔳",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                BackColor = Color.FromArgb(50, 50, 180),
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(40, 40),
-                Anchor = AnchorStyles.Top | AnchorStyles.Right
+                Text = "□",
+                BackColor = Color.FromArgb(60, 60, 60),
+                Location = new Point(1120, 20)
             };
-            btnFullscreen.FlatAppearance.BorderSize = 0;
-            btnFullscreen.Click += (s, e) => ToggleFullscreen();
-            this.gradientPanel.Controls.Add(btnFullscreen);
+            this.btnFullscreen.Click += BtnFullscreen_Click;
 
-            // Position Controls Dynamically on Form Load
-            this.Load += StartForm_Load;
-        }
+            // Add controls to gradient panel in correct order
+            this.gradientPanel.Controls.Add(this.lblWelcome);
+            this.gradientPanel.Controls.Add(this.placeholderGIF); // Add GIF first
+            this.gradientPanel.Controls.Add(this.btnLogin);      // Add buttons after
+            this.gradientPanel.Controls.Add(this.btnRegister);
+            this.gradientPanel.Controls.Add(this.btnClose);
+            this.gradientPanel.Controls.Add(this.btnFullscreen);
 
-        private void StartForm_Load(object sender, EventArgs e)
-        {
-            int centerX = this.ClientSize.Width / 2;
-
-            // Set Login Button Position
-            this.btnLogin.Location = new Point(centerX - (this.btnLogin.Width / 2), 350);
-
-            // Set Register Button Position
-            this.btnRegister.Location = new Point(centerX - (this.btnRegister.Width / 2), 420);
-
-            // Set Close Button Position
-            var btnClose = this.gradientPanel.Controls.OfType<Button>().FirstOrDefault(b => b.Text == "X");
-            if (btnClose != null)
-            {
-                btnClose.Location = new Point(this.ClientSize.Width - btnClose.Width - 10, 10);
-            }
-
-            // Set Fullscreen Button Position
-            var btnFullscreen = this.gradientPanel.Controls.OfType<Button>().FirstOrDefault(b => b.Text == "🔳");
-            if (btnFullscreen != null)
-            {
-                btnFullscreen.Location = new Point(this.ClientSize.Width - btnFullscreen.Width - 60, 10);
-            }
-
-            // Re-center GIF
-            this.placeholderGIF.Location = new Point((this.ClientSize.Width - this.placeholderGIF.Width) / 2, 120);
+            // Add gradient panel to the form
+            this.Controls.Add(this.gradientPanel);
         }
     }
 }
