@@ -165,6 +165,53 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StartForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\StartForm.Designer.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\StartForm.Designer.cs",
+              "RelativeToolTip": "Forms\\StartForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T04:36:48.393Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CustomRoundButton.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\CustomRoundButton.cs",
+              "RelativeDocumentMoniker": "Controls\\CustomRoundButton.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\CustomRoundButton.cs [Design]",
+              "RelativeToolTip": "Controls\\CustomRoundButton.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T04:36:24.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CustomCalendar.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\CustomCalendar.cs",
+              "RelativeDocumentMoniker": "Controls\\CustomCalendar.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\CustomCalendar.cs [Design]",
+              "RelativeToolTip": "Controls\\CustomCalendar.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T04:25:20.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RoundedPanel.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\RoundedPanel.cs",
+              "RelativeDocumentMoniker": "Controls\\RoundedPanel.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Controls\\RoundedPanel.cs [Design]",
+              "RelativeToolTip": "Controls\\RoundedPanel.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T04:25:21.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "DocumentIndex": 5,
               "Title": "Microsoft.NuGet.targets",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
