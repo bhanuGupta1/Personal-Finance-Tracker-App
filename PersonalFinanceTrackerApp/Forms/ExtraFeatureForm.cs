@@ -46,7 +46,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void SetupForm()
         {
-            this.Size = new Size(1900, 1800);
+            this.Size = new Size(1900, 1000);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.None;
             this.BackColor = darkStone;
@@ -83,7 +83,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             mainPanel.RowStyles.Clear();
             mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));  // Title
-            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 500));  // Features Grid
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));  // Features Grid
             mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));  // Activation Button
 
             // Title
@@ -105,7 +105,14 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new Padding(20)
             };
 
-            // Then update the panel creation calls in CreateMainLayout():
+            featuresGrid.RowStyles.Clear();
+            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            featuresGrid.ColumnStyles.Clear();
+            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+
+            // Create panels with corrected layout properties
             investingPanel = CreateFeaturePanel(
                 "INVESTMENT ORACLE",
                 "Advanced Investment Analytics\nMarket Predictions\nRisk Assessment",
@@ -130,6 +137,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 "⚡",  // Lightning symbol
                 runeGold);
 
+            // Add panels to the grid
             featuresGrid.Controls.Add(investingPanel, 0, 0);
             featuresGrid.Controls.Add(cryptoPanel, 1, 0);
             featuresGrid.Controls.Add(forecastPanel, 0, 1);
@@ -152,6 +160,7 @@ namespace PersonalFinanceTrackerApp.Forms
             btnActivate.FlatAppearance.BorderSize = 1;
             btnActivate.Click += HandleActivation;
 
+            // Add everything to the main panel
             mainPanel.Controls.Add(titleLabel, 0, 0);
             mainPanel.Controls.Add(featuresGrid, 0, 1);
             mainPanel.Controls.Add(btnActivate, 0, 2);
@@ -179,7 +188,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Title
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Symbol
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));  // Description
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));  // Description
 
             // Title
             var titleLabel = new Label
@@ -238,6 +247,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
             return panel;
         }
+
 
         private void HighlightSelectedPanel(Panel selectedPanel)
         {

@@ -70,7 +70,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -79,6 +79,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -117,7 +121,7 @@
               "RelativeDocumentMoniker": "Forms\\ExtraFeatureForm.cs",
               "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.cs*",
               "RelativeToolTip": "Forms\\ExtraFeatureForm.cs*",
-              "ViewState": "AgIAABIAAAAAAAAAAAAmwB8AAAANAAAAAAAAAA==",
+              "ViewState": "AgIAALgAAAAAAAAAAAAAwPkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-26T07:06:00.098Z",
               "EditorCaption": ""
