@@ -137,14 +137,61 @@ namespace PersonalFinanceTrackerApp.Forms
             this.Controls.Add(mainPanel);
         }
 
+        private TableLayoutPanel CreateFeaturesGrid()
+        {
+            var featuresGrid = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                RowCount = 2,
+                ColumnCount = 2,
+                Padding = new Padding(10)
+            };
+
+            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+
+            investingPanel = CreateFeaturePanel(
+                "INVESTMENT ORACLE",
+                "Advanced Investment Analytics\nMarket Predictions\nRisk Assessment",
+                "☯",
+                magicBlue);
+
+            cryptoPanel = CreateFeaturePanel(
+                "CRYPTO SEER",
+                "Cryptocurrency Tracking\nBlockchain Analytics\nToken Insights",
+                "₿",
+                Color.FromArgb(130, 0, 255));
+
+            forecastPanel = CreateFeaturePanel(
+                "FUTURE SIGHT",
+                "Expense Forecasting\nBudget Projections\nTrend Analysis",
+                "◈",
+                Color.FromArgb(0, 255, 180));
+
+            customPanel = CreateFeaturePanel(
+                "CUSTOM RUNES",
+                "Personalized Alerts\nCustom Metrics\nUnique Insights",
+                "⚡",
+                runeGold);
+
+            featuresGrid.Controls.Add(investingPanel, 0, 0);
+            featuresGrid.Controls.Add(cryptoPanel, 1, 0);
+            featuresGrid.Controls.Add(forecastPanel, 0, 1);
+            featuresGrid.Controls.Add(customPanel, 1, 1);
+
+            return featuresGrid;
+        }
+
         private Panel CreateFeaturePanel(string title, string description, string symbol, Color accentColor)
         {
             var panel = new Panel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(20),
+                Margin = new Padding(10),
                 BackColor = Color.FromArgb(25, 25, 30),
-                Padding = new Padding(20)
+                Padding = new Padding(15)
             };
 
             var layout = new TableLayoutPanel
@@ -155,38 +202,38 @@ namespace PersonalFinanceTrackerApp.Forms
                 BackColor = Color.Transparent
             };
 
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Title
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Symbol
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));  // Title
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));  // Symbol
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));  // Description
 
-            // Title
             var titleLabel = new Label
             {
                 Text = title,
-                Font = new Font(doomFont.FontFamily, 20),
+                Font = mainFont,
                 ForeColor = accentColor,
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                AutoSize = false
             };
 
-            // Symbol instead of image
             var symbolLabel = new Label
             {
                 Text = symbol,
-                Font = new Font("Segoe UI Symbol", 48, FontStyle.Bold),
+                Font = symbolFont,
                 ForeColor = accentColor,
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                AutoSize = false
             };
 
-            // Description
             var descLabel = new Label
             {
                 Text = description,
-                Font = new Font(doomFont.FontFamily, 14),
+                Font = mainFont,
                 ForeColor = Color.FromArgb(200, 200, 200),
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.TopCenter
+                TextAlign = ContentAlignment.TopCenter,
+                AutoSize = false
             };
 
             layout.Controls.Add(titleLabel, 0, 0);
@@ -216,7 +263,6 @@ namespace PersonalFinanceTrackerApp.Forms
 
             return panel;
         }
-
 
         private void HighlightSelectedPanel(Panel selectedPanel)
         {
@@ -261,14 +307,15 @@ namespace PersonalFinanceTrackerApp.Forms
             btnClose = new Button
             {
                 Text = "×",
-                Font = new Font("Arial", 18, FontStyle.Bold),
+                Font = new Font(mainFont.FontFamily, 18, FontStyle.Bold),
                 Size = new Size(40, 40),
                 Location = new Point(this.Width - 45, 5),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.FromArgb(30, 30, 35),
                 ForeColor = magicBlue,
-                Cursor = Cursors.Hand
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = true
             };
 
             btnClose.FlatAppearance.BorderColor = magicBlue;
@@ -286,7 +333,9 @@ namespace PersonalFinanceTrackerApp.Forms
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             base.OnFormClosing(e);
-            doomFont?.Dispose();
+            mainFont?.Dispose();
+            titleFont?.Dispose();
+            symbolFont?.Dispose();
         }
     }
 }
