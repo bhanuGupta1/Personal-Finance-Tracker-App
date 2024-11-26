@@ -1,56 +1,52 @@
 ﻿using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
 {
     public partial class AboutUsForm : Form
     {
+        private readonly Timer animationTimer = new Timer();
+        private float glowValue = 0;
+        private bool glowIncreasing = true;
+        private readonly Color doomRed = Color.FromArgb(255, 40, 40);
+        private Button btnClose;
+
         public AboutUsForm()
         {
-            InitializeComponent();
-            this.Paint += AboutUsForm_Paint; // Attach Paint event for the custom background
+            InitializeBasicComponents();
+            InitializeFormComponents();
+
+            this.animationTimer.Interval = 100;
+            this.animationTimer.Tick += AnimationTimer_Tick;
+            this.animationTimer.Start();
+
+            this.Load += AboutUsForm_Load;
+            this.Resize += AboutUsForm_Resize;
         }
 
-        // Custom Paint event for the background design
-        private void AboutUsForm_Paint(object sender, PaintEventArgs e)
+        private void AboutUsForm_Load(object sender, EventArgs e)
         {
-            Graphics g = e.Graphics;
+            InitializeCloseButton();
+            UpdateCloseButtonPosition();
+        }
 
-            // Gradient background
-            Rectangle gradientRect = new Rectangle(0, 0, this.Width, this.Height);
-            using (LinearGradientBrush brush = new LinearGradientBrush(
-                gradientRect,
-                Color.FromArgb(25, 25, 50), // Start color
-                Color.FromArgb(50, 50, 100), // End color
-                LinearGradientMode.ForwardDiagonal))
-            {
-                g.FillRectangle(brush, gradientRect);
-            }
+        private void AboutUsForm_Resize(object sender, EventArgs e)
+        {
+            UpdateCloseButtonPosition();
+        }
 
-            // Geometric patterns
-            using (Pen pen = new Pen(Color.Cyan, 2))
+        private void UpdateCloseButtonPosition()
+        {
+            if (btnClose != null)
             {
-                for (int i = 0; i < this.Width; i += 120)
-                {
-                    g.DrawEllipse(pen, i, i / 2, 100, 100); // Draw circles
-                }
-            }
-
-            // Central hexagon
-            PointF[] hexagon = GenerateHexagon(new PointF(this.Width / 2, this.Height / 4), 80);
-            using (Brush hexBrush = new SolidBrush(Color.FromArgb(100, Color.Cyan)))
-            {
-                g.FillPolygon(hexBrush, hexagon);
+                btnClose.Location = new Point(this.Width - btnClose.Width - 10, 10);
             }
         }
 
-        // Generate a hexagon at the given center point
-        private PointF[] GenerateHexagon(PointF center, float radius)
+        private void InitializeFormComponents()
         {
-            PointF[] points = new PointF[6];
-            for (int i = 0; i < 6; i++)
+            mainContainer = new Panel
             {
                 float angle = (float)(i * Math.PI / 3); // 60-degree increments
                 points[i] = new PointF(
