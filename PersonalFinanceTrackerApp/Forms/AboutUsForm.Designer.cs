@@ -77,8 +77,53 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new System.Windows.Forms.Padding(20)
             };
 
-            // Add controls to form
-            this.Controls.Add(this.lblInfo);
+            // Team Info
+            lblTeam = new Label
+            {
+                Text = "Developed by Team Apex\n\nContact us at: support@financeapp.com",
+                Font = new System.Drawing.Font("Consolas", 10F),
+                ForeColor = System.Drawing.Color.LightGray,
+                Dock = System.Windows.Forms.DockStyle.Top,
+                TextAlign = System.Drawing.ContentAlignment.TopCenter,
+                Padding = new System.Windows.Forms.Padding(10)
+            };
+
+            // Feedback Form
+            pnlFeedbackForm = new Panel
+            {
+                Dock = System.Windows.Forms.DockStyle.Bottom,
+                Padding = new System.Windows.Forms.Padding(20),
+                Height = 200
+            };
+
+            Label lblFeedbackTitle = new Label
+            {
+                Text = "Submit Your Feedback",
+                Font = new System.Drawing.Font("Consolas", 14F, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.Cyan,
+                Dock = System.Windows.Forms.DockStyle.Top,
+                Height = 40,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            };
+
+            txtName = CreateTextBox("Your Name");
+            txtEmail = CreateTextBox("Your Email");
+            txtFeedback = CreateTextBox("Your Feedback", multiline: true, height: 80);
+
+            btnSubmitFeedback = new Button
+            {
+                Text = "Submit Feedback",
+                Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.White,
+                BackColor = System.Drawing.Color.DarkOrange,
+                Dock = System.Windows.Forms.DockStyle.Bottom,
+                Height = 40,
+                Margin = new System.Windows.Forms.Padding(10)
+            };
+
+            btnSubmitFeedback.Click += new System.EventHandler(this.btnSubmitFeedback_Click);
+
+            pnlFeedbackForm.Controls.Add(btnSubmitFeedback);
             this.Controls.Add(this.lblTitle);
         }
     }
