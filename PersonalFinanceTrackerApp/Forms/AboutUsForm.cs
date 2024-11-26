@@ -277,10 +277,49 @@ namespace PersonalFinanceTrackerApp.Forms
             MessageBox.Show("FEEDBACK RECEIVED. RIP AND TEAR!", "SUCCESS",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // Clear feedback fields
-            txtName.Text = string.Empty;
-            txtEmail.Text = string.Empty;
-            txtFeedback.Text = string.Empty;
+            // Reset fields
+            ResetTextBox(txtName, "IDENTIFY YOURSELF");
+            ResetTextBox(txtEmail, "COMMUNICATION CHANNEL");
+            ResetTextBox(txtFeedback, "YOUR MESSAGE");
+        }
+
+        private void ResetTextBox(TextBox textBox, string placeholder)
+        {
+            textBox.Text = placeholder;
+            textBox.ForeColor = Color.Gray;
+        }
+
+        private void AnimationTimer_Tick(object sender, EventArgs e)
+        {
+            if (glowIncreasing)
+            {
+                glowValue += 0.05f;
+                if (glowValue >= 1.0f) glowIncreasing = false;
+            }
+            else
+            {
+                glowValue -= 0.05f;
+                if (glowValue <= 0.0f) glowIncreasing = true;
+            }
+
+            foreach (Control control in contentPanel.Controls)
+            {
+                if (control is Label label && label.Font.Size == 32)
+                {
+                    label.ForeColor = Color.FromArgb(
+                        255,
+                        Math.Min(255, 40 + (int)(80 * glowValue)),
+                        40);
+                    break;
+                }
+            }
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+            animationTimer?.Stop();
+            animationTimer?.Dispose();
         }
     }
 }
