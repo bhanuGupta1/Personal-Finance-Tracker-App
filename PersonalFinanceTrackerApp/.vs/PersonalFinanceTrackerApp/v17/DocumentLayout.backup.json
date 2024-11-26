@@ -248,48 +248,27 @@
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "PersonalFinanceTrackerApp",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp.csproj",
-              "RelativeDocumentMoniker": "PersonalFinanceTrackerApp.csproj",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\PersonalFinanceTrackerApp.csproj",
-              "RelativeToolTip": "PersonalFinanceTrackerApp.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2024-11-26T04:23:44.534Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "DashboardForm.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.Designer.cs",
-              "RelativeDocumentMoniker": "Forms\\DashboardForm.Designer.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.Designer.cs",
-              "RelativeToolTip": "Forms\\DashboardForm.Designer.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAwDQAAAAAAAAAAAAAAA==",
+              "Title": "ExtraFeatureForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\ExtraFeatureForm.Designer.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\ExtraFeatureForm.Designer.cs",
+              "RelativeToolTip": "Forms\\ExtraFeatureForm.Designer.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAwDEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T03:54:44.788Z"
+              "WhenOpened": "2024-11-26T07:09:21.891Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 14,
-              "Title": "DashboardForm.cs",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
-              "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
-              "RelativeToolTip": "Forms\\DashboardForm.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAAADIAAAArAAAAAAAAAA==",
+              "Title": "SubscriptionDetailsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\SubscriptionDetailsForm.cs",
+              "RelativeDocumentMoniker": "Forms\\SubscriptionDetailsForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\SubscriptionDetailsForm.cs [Design]",
+              "RelativeToolTip": "Forms\\SubscriptionDetailsForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T03:43:57.493Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "DashboardForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
-              "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs [Design]",
-              "RelativeToolTip": "Forms\\DashboardForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T03:43:55.876Z"
+              "WhenOpened": "2024-11-26T07:05:30.151Z",
+              "EditorCaption": " [Design]"
             }
           ]
         }
