@@ -103,6 +103,72 @@ namespace PersonalFinanceTrackerApp.Forms
                 Height = 50,
                 TextAlign = ContentAlignment.MiddleCenter
             };
-        // Add any additional methods or event handlers here
+
+            contentTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 5,
+                Padding = new Padding(10),
+                BackColor = Color.FromArgb(20, 20, 25)
+            };
+
+            contentTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Name
+            contentTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Email
+            contentTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 150)); // Message
+            contentTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));  // Button
+            contentTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100));  // Remaining space
+
+            // Create input controls
+            txtName = CreateStyledTextBox("ENTER IDENTIFIER");
+            txtEmail = CreateStyledTextBox("ENTER COMM CHANNEL");
+            txtMessage = CreateStyledTextBox("ENTER MESSAGE", true);
+            btnSubmit = CreateStyledButton("TRANSMIT REQUEST");
+
+            contentTable.Controls.Add(txtName, 0, 0);
+            contentTable.Controls.Add(txtEmail, 0, 1);
+            contentTable.Controls.Add(txtMessage, 0, 2);
+            contentTable.Controls.Add(btnSubmit, 0, 3);
+
+            mainPanel.Controls.Add(contentTable);
+            mainPanel.Controls.Add(titleLabel);
+            this.Controls.Add(mainPanel);
+        }
+
+        private TextBox CreateStyledTextBox(string placeholder, bool multiline = false)
+        {
+            var txt = new TextBox
+            {
+                Text = placeholder,
+                Font = new Font(doomFont.FontFamily, 12),
+                ForeColor = Color.Gray,
+                BackColor = Color.FromArgb(25, 25, 30),
+                Multiline = multiline,
+                Height = multiline ? 140 : 40,
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.None,
+                Margin = new Padding(5),
+                Padding = new Padding(10, 5, 10, 5)
+            };
+
+            var container = new Panel
+            {
+                Padding = new Padding(1),
+                Margin = new Padding(5),
+                BackColor = neonBlue,
+                Dock = DockStyle.Fill
+            };
+
+            txt.Enter += (s, e) =>
+            {
+                if (txt.Text == placeholder)
+                {
+                    txt.Text = "";
+                    txt.ForeColor = neonBlue;
+                }
+            };
+
+            txt.Leave += (s, e) =>
+            {
     }
 }
