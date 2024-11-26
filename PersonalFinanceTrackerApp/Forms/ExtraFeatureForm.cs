@@ -46,7 +46,7 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void SetupForm()
         {
-            this.Size = new Size(1200, 800);
+            this.Size = new Size(1900, 1800);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.None;
             this.BackColor = darkStone;
@@ -105,29 +105,29 @@ namespace PersonalFinanceTrackerApp.Forms
                 Padding = new Padding(20)
             };
 
-            // Create feature panels
+            // Then update the panel creation calls in CreateMainLayout():
             investingPanel = CreateFeaturePanel(
                 "INVESTMENT ORACLE",
                 "Advanced Investment Analytics\nMarket Predictions\nRisk Assessment",
-                "crystal-ball.png",
+                "🔮",  // Crystal ball symbol
                 magicBlue);
 
             cryptoPanel = CreateFeaturePanel(
                 "CRYPTO SEER",
                 "Cryptocurrency Tracking\nBlockchain Analytics\nToken Insights",
-                "crypto.png",
+                "₿",   // Bitcoin symbol
                 Color.FromArgb(130, 0, 255));
 
             forecastPanel = CreateFeaturePanel(
                 "FUTURE SIGHT",
                 "Expense Forecasting\nBudget Projections\nTrend Analysis",
-                "forecast.png",
+                "📈",  // Chart symbol
                 Color.FromArgb(0, 255, 180));
 
             customPanel = CreateFeaturePanel(
                 "CUSTOM RUNES",
                 "Personalized Alerts\nCustom Metrics\nUnique Insights",
-                "runes.png",
+                "⚡",  // Lightning symbol
                 runeGold);
 
             featuresGrid.Controls.Add(investingPanel, 0, 0);
@@ -159,7 +159,7 @@ namespace PersonalFinanceTrackerApp.Forms
             this.Controls.Add(mainPanel);
         }
 
-        private Panel CreateFeaturePanel(string title, string description, string iconName, Color accentColor)
+        private Panel CreateFeaturePanel(string title, string description, string symbol, Color accentColor)
         {
             var panel = new Panel
             {
@@ -178,9 +178,10 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Title
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Icon (placeholder)
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Symbol
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));  // Description
 
+            // Title
             var titleLabel = new Label
             {
                 Text = title,
@@ -190,6 +191,17 @@ namespace PersonalFinanceTrackerApp.Forms
                 TextAlign = ContentAlignment.MiddleCenter
             };
 
+            // Symbol instead of image
+            var symbolLabel = new Label
+            {
+                Text = symbol,
+                Font = new Font("Segoe UI Symbol", 48, FontStyle.Bold),
+                ForeColor = accentColor,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+
+            // Description
             var descLabel = new Label
             {
                 Text = description,
@@ -200,6 +212,7 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             layout.Controls.Add(titleLabel, 0, 0);
+            layout.Controls.Add(symbolLabel, 0, 1);
             layout.Controls.Add(descLabel, 0, 2);
 
             panel.Controls.Add(layout);
