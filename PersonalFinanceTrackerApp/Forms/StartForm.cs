@@ -8,52 +8,71 @@ namespace PersonalFinanceTrackerApp.Forms
     public partial class StartForm : Form
     {
         private Timer buttonAnimationTimer;
-        private const float AnimationSpeed = 0.02f; // Slower speed for gradual movement
-        private float loginButtonProgress = 0; // Progress for Login animation
-        private float registerButtonProgress = 0; // Progress for Register animation
-        private int targetLoginX;  // Target X position for Login button
-        private int targetRegisterX;  // Target X position for Register button
-        private int loginStartX;  // Starting X position for Login button
-        private int registerStartX;  // Starting X position for Register button
+        private const float AnimationSpeed = 0.015f;
+        private float loginButtonProgress = 0;
+        private float registerButtonProgress = 0;
+        private int targetLoginX;
+        private int targetRegisterX;
+        private int loginStartX;
+        private int registerStartX;
+        private Image backgroundImage;
+        private Image gifImage;
 
         public StartForm()
         {
+            SetStyle(
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.UserPaint |
+                ControlStyles.DoubleBuffer |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true);
+
             InitializeComponent();
 
-            // Enable double buffering for smoother rendering
-            DoubleBuffered = true;
-
-            // Initialize animation timer
-            buttonAnimationTimer = new Timer { Interval = 16 }; // ~60 FPS
+            buttonAnimationTimer = new Timer { Interval = 20 };
             buttonAnimationTimer.Tick += ButtonAnimationTimer_Tick;
 
-            // Form events
             this.Load += StartForm_Load;
-            this.SizeChanged += StartForm_SizeChanged; // Adjust layout on resize
+            this.SizeChanged += StartForm_SizeChanged;
+            this.Shown += StartForm_Shown;
+
+            ConfigureButtons();
+        }
+
+        private void ConfigureButtons()
+        {
+            foreach (Control control in gradientPanel.Controls)
+            {
+                if (control is Button btn && !(control is Controls.CustomRoundButton))
+                {
+                    btn.UseVisualStyleBackColor = true;
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.FlatAppearance.BorderSize = 0;
+                    btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(60, 60, 60);
+                    btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 40, 40);
+                }
+            }
         }
 
         private void StartForm_Load(object sender, EventArgs e)
         {
             try
             {
-                // Make the form full screen
                 this.WindowState = FormWindowState.Maximized;
                 this.FormBorderStyle = FormBorderStyle.None;
 
-                // Load assets and initialize UI
-                LoadAssets();
+                LoadAssetsAsync();
 
-                // Initialize button positions
-                loginStartX = -btnLogin.Width; // Start off-screen to the left
-                registerStartX = this.ClientSize.Width + btnRegister.Width; // Start off-screen to the right
+                loginStartX = -btnLogin.Width;
+                registerStartX = this.ClientSize.Width + btnRegister.Width;
                 targetLoginX = (this.ClientSize.Width / 2) - btnLogin.Width - 20;
                 targetRegisterX = (this.ClientSize.Width / 2) + 20;
 
                 btnLogin.Left = loginStartX;
                 btnRegister.Left = registerStartX;
 
-                // Start button animation
-                buttonAnimationTimer.Start();
+                AdjustButtonPositions();
             }
             catch (Exception ex)
             {
@@ -61,13 +80,12 @@ namespace PersonalFinanceTrackerApp.Forms
             }
         }
 
-        private void StartForm_SizeChanged(object sender, EventArgs e)
+        private void StartForm_Shown(object sender, EventArgs e)
         {
-            // Adjust positions dynamically on resize
-            AdjustButtonPositions();
+            buttonAnimationTimer.Start();
         }
 
-        private void LoadAssets()
+        private async void LoadAssetsAsync()
         {
             try
             {
@@ -79,7 +97,9 @@ namespace PersonalFinanceTrackerApp.Forms
                 {
                     using (var stream = new FileStream(bgPath, FileMode.Open, FileAccess.Read))
                     {
-                        gradientPanel.BackgroundImage = Image.FromStream(stream);
+                        backgroundImage?.Dispose();
+                        backgroundImage = Image.FromStream(stream);
+                        gradientPanel.BackgroundImage = backgroundImage;
                         gradientPanel.BackgroundImageLayout = ImageLayout.Stretch;
                     }
                 }
@@ -88,15 +108,12 @@ namespace PersonalFinanceTrackerApp.Forms
                 string gifPath = Path.Combine(assetsPath, "giphy.gif");
                 if (File.Exists(gifPath))
                 {
-                    placeholderGIF.Image = Image.FromFile(gifPath);
+                    gifImage?.Dispose();
+                    gifImage = Image.FromFile(gifPath);
+                    placeholderGIF.Image = gifImage;
                     placeholderGIF.SizeMode = PictureBoxSizeMode.Zoom;
-
-                    // Center the GIF dynamically
                     placeholderGIF.Size = new Size(600, 400);
-                    placeholderGIF.Location = new Point(
-                        (this.ClientSize.Width - placeholderGIF.Width) / 2,
-                        100
-                    );
+                    CenterGif();
                 }
             }
             catch (Exception ex)
