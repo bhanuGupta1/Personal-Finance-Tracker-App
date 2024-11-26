@@ -301,25 +301,6 @@ namespace PersonalFinanceTrackerApp.Forms
             return panel;
         }
 
-        private void HighlightSelectedPanel(Panel selectedPanel)
-        {
-            foreach (Control c in mainPanel.Controls)
-            {
-                if (c is TableLayoutPanel grid)
-                {
-                    foreach (Control gridControl in grid.Controls)
-                    {
-                        if (gridControl is Panel panel)
-                        {
-                            panel.BackColor = (panel == selectedPanel)
-                                ? Color.FromArgb(45, 45, 50)
-                                : Color.FromArgb(25, 25, 30);
-                        }
-                    }
-                }
-            }
-        }
-
         private void HandleActivation(object sender, EventArgs e)
         {
             if (selectedFeature == "NONE")
