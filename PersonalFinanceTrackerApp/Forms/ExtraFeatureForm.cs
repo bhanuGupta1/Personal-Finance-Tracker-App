@@ -18,6 +18,7 @@ namespace PersonalFinanceTrackerApp.Forms
         private TableLayoutPanel mainPanel;
         private Button btnClose;
         private string selectedFeature = "NONE";
+        private Panel currentlySelectedPanel = null;
 
         // Feature panels
         private Panel investingPanel;
@@ -191,7 +192,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 Dock = DockStyle.Fill,
                 Margin = new Padding(10),
                 BackColor = Color.FromArgb(25, 25, 30),
-                Padding = new Padding(15)
+                Padding = new Padding(15),
+                Cursor = Cursors.Hand
             };
 
             var layout = new TableLayoutPanel
@@ -213,7 +215,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = accentColor,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
-                AutoSize = false
+                AutoSize = false,
+                Cursor = Cursors.Hand
             };
 
             var symbolLabel = new Label
@@ -223,7 +226,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = accentColor,
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
-                AutoSize = false
+                AutoSize = false,
+                Cursor = Cursors.Hand
             };
 
             var descLabel = new Label
@@ -233,34 +237,67 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.FromArgb(200, 200, 200),
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.TopCenter,
-                AutoSize = false
+                AutoSize = false,
+                Cursor = Cursors.Hand
             };
+
+            // Add click handlers to all controls
+            void HandlePanelClick(object sender, EventArgs e)
+            {
+                if (currentlySelectedPanel != panel)
+                {
+                    selectedFeature = title;
+                    if (currentlySelectedPanel != null)
+                    {
+                        currentlySelectedPanel.BackColor = Color.FromArgb(25, 25, 30);
+                    }
+                    panel.BackColor = Color.FromArgb(45, 45, 50);
+                    currentlySelectedPanel = panel;
+                    panel.Invalidate();
+                }
+            }
+
+            // Attach click handler to all controls
+            panel.Click += HandlePanelClick;
+            titleLabel.Click += HandlePanelClick;
+            symbolLabel.Click += HandlePanelClick;
+            descLabel.Click += HandlePanelClick;
+            layout.Click += HandlePanelClick;
+
+            // Simplified hover effects
+            EventHandler mouseEnter = (s, e) =>
+            {
+                if (currentlySelectedPanel != panel)
+                {
+                    panel.BackColor = Color.FromArgb(35, 35, 40);
+                }
+            };
+
+            EventHandler mouseLeave = (s, e) =>
+            {
+                if (currentlySelectedPanel != panel)
+                {
+                    panel.BackColor = Color.FromArgb(25, 25, 30);
+                }
+            };
+
+            // Attach hover handlers
+            panel.MouseEnter += mouseEnter;
+            panel.MouseLeave += mouseLeave;
+            titleLabel.MouseEnter += mouseEnter;
+            titleLabel.MouseLeave += mouseLeave;
+            symbolLabel.MouseEnter += mouseEnter;
+            symbolLabel.MouseLeave += mouseLeave;
+            descLabel.MouseEnter += mouseEnter;
+            descLabel.MouseLeave += mouseLeave;
+            layout.MouseEnter += mouseEnter;
+            layout.MouseLeave += mouseLeave;
 
             layout.Controls.Add(titleLabel, 0, 0);
             layout.Controls.Add(symbolLabel, 0, 1);
             layout.Controls.Add(descLabel, 0, 2);
 
             panel.Controls.Add(layout);
-
-            // Hover and selection effects
-            panel.Click += (s, e) =>
-            {
-                selectedFeature = title;
-                HighlightSelectedPanel(panel);
-            };
-
-            panel.MouseEnter += (s, e) =>
-            {
-                if (selectedFeature != title)
-                    panel.BackColor = Color.FromArgb(35, 35, 40);
-            };
-
-            panel.MouseLeave += (s, e) =>
-            {
-                if (selectedFeature != title)
-                    panel.BackColor = Color.FromArgb(25, 25, 30);
-            };
-
             return panel;
         }
 
