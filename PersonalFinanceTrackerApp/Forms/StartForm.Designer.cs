@@ -1,8 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.IO;
-using System.Linq;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace PersonalFinanceTrackerApp.Forms
@@ -10,17 +6,19 @@ namespace PersonalFinanceTrackerApp.Forms
     partial class StartForm
     {
         private System.ComponentModel.IContainer components = null;
+        private Panel gradientPanel;
+        private Label lblWelcome;
+        private PictureBox placeholderGIF;
         private Button btnLogin;
         private Button btnRegister;
-        private Label lblWelcome;
-        private Panel gradientPanel;
-        private PictureBox placeholderGIF; // Placeholder for the cool GIF
+        private Controls.CustomRoundButton btnClose;
+        private Controls.CustomRoundButton btnFullscreen;
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -28,91 +26,72 @@ namespace PersonalFinanceTrackerApp.Forms
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.Text = "Personal Finance Tracker";
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.BackColor = Color.FromArgb(30, 30, 50);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.ClientSize = new Size(800, 500);
 
-            // Gradient Panel
+            // Form settings
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(1200, 800);
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            // Gradient panel
             this.gradientPanel = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.Transparent
+                BackColor = Color.FromArgb(20, 20, 40)
             };
-            this.gradientPanel.Paint += GradientPanel_Paint;
-            this.Controls.Add(this.gradientPanel);
 
-            // Welcome Label
+            // Welcome label
             this.lblWelcome = new Label
             {
                 Text = "Welcome to Personal Finance Tracker",
-                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 24F, FontStyle.Bold),
                 ForeColor = Color.White,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Dock = DockStyle.Top,
-                Height = 100
+                Height = 80
             };
-            this.gradientPanel.Controls.Add(this.lblWelcome);
 
             // Placeholder GIF
             this.placeholderGIF = new PictureBox
             {
-                SizeMode = PictureBoxSizeMode.StretchImage,
-                Size = new Size(400, 200),
-                Location = new Point((this.ClientSize.Width - 400) / 2, 120) // Center the GIF
+                BackColor = Color.Transparent,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Size = new Size(600, 300),
+                Location = new Point((1200 - 600) / 2, 100) // Centered horizontally
             };
-            this.gradientPanel.Controls.Add(this.placeholderGIF);
 
-            // Load GIF from bin\Debug
-            string gifPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "giphy.gif");
-            if (File.Exists(gifPath))
-            {
-                this.placeholderGIF.Image = Image.FromFile(gifPath);
-            }
-            else
-            {
-                MessageBox.Show($"GIF not found at {gifPath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-
-            // Login Button
+            // Login button
             this.btnLogin = new Button
             {
                 Text = "Login",
-                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
-                BackColor = Color.FromArgb(90, 90, 180),
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                BackColor = Color.FromArgb(90, 90, 240),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(200, 50)
+                Size = new Size(200, 60),
+                Location = new Point(500, 800) // Initial off-screen position
             };
-            this.btnLogin.FlatAppearance.BorderSize = 0;
             this.btnLogin.Click += BtnLogin_Click;
-            this.gradientPanel.Controls.Add(this.btnLogin);
 
-            // Register Button
+            // Register button
             this.btnRegister = new Button
             {
                 Text = "Register",
-                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
-                BackColor = Color.FromArgb(60, 150, 60),
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                BackColor = Color.FromArgb(60, 180, 100),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(200, 50)
+                Size = new Size(200, 60),
+                Location = new Point(750, 800) // Initial off-screen position
             };
-            this.btnRegister.FlatAppearance.BorderSize = 0;
             this.btnRegister.Click += BtnRegister_Click;
-            this.gradientPanel.Controls.Add(this.btnRegister);
 
-            // Close Button
-            var btnClose = new Button
+            // Close button
+            this.btnClose = new Controls.CustomRoundButton
             {
                 Text = "X",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 BackColor = Color.FromArgb(180, 50, 50),
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(40, 40),
-                Anchor = AnchorStyles.Top | AnchorStyles.Right
+                Location = new Point(1160, 20)
             };
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.Click += (s, e) => Application.Exit();
