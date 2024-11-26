@@ -1,7 +1,19 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\brett\\source\\repos\\bhanuGupta1\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\",
+  "WorkspaceRootPath": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\",
   "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\brett\\desktop\\orginal project\\personal-finance-tracker-app\\personalfinancetrackerapp\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\brett\\desktop\\orginal project\\personal-finance-tracker-app\\personalfinancetrackerapp\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|c:\\users\\brett\\desktop\\orginal project\\personal-finance-tracker-app\\personalfinancetrackerapp\\forms\\dashboardform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FC803C45-FDA8-43DC-9B36-C9C7B7AB1CF1}|PersonalFinanceTrackerApp.csproj|solutionrelative:forms\\dashboardform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\brett\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -36,24 +48,62 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DashboardForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\DashboardForm.Designer.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.Designer.cs",
+              "RelativeToolTip": "Forms\\DashboardForm.Designer.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T03:54:44.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DashboardForm.cs",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
+              "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs*",
+              "RelativeToolTip": "Forms\\DashboardForm.cs*",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAADIAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T03:43:57.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "DashboardForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs",
+              "RelativeDocumentMoniker": "Forms\\DashboardForm.cs",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\Orginal Project\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\DashboardForm.cs [Design]*",
+              "RelativeToolTip": "Forms\\DashboardForm.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-26T03:43:55.876Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "Microsoft.NuGet.targets",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
               "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\NuGet\\17.0\\Microsoft.NuGet.targets",
               "ViewState": "AgIAALgAAAAAAAAAAAAswMUAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
               "WhenOpened": "2024-11-25T00:59:31.84Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "DataHandler.cs",
               "DocumentMoniker": "C:\\Users\\brett\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
               "ToolTip": "C:\\Users\\brett\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8c770673dd10eab6d037245cdaf37b19a437f1dca577035d43cbaa4133ff0fec\\DataHandler.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAACAAAAAQAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-23T13:51:46.957Z",
