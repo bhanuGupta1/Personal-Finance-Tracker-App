@@ -128,6 +128,89 @@ namespace PersonalFinanceTrackerApp.Forms
                 "CUSTOM RUNES",
                 "Personalized Alerts\nCustom Metrics\nUnique Insights",
                 "runes.png",
-        // Add any extra logic or event handlers here
+                runeGold);
+
+            featuresGrid.Controls.Add(investingPanel, 0, 0);
+            featuresGrid.Controls.Add(cryptoPanel, 1, 0);
+            featuresGrid.Controls.Add(forecastPanel, 0, 1);
+            featuresGrid.Controls.Add(customPanel, 1, 1);
+
+            // Activation Button
+            btnActivate = new Button
+            {
+                Text = "ACTIVATE ENHANCEMENT",
+                Font = new Font(doomFont.FontFamily, 24),
+                ForeColor = Color.White,
+                BackColor = Color.FromArgb(0, 100, 120),
+                Dock = DockStyle.Fill,
+                FlatStyle = FlatStyle.Flat,
+                Margin = new Padding(100, 10, 100, 10),
+                Cursor = Cursors.Hand
+            };
+
+            btnActivate.FlatAppearance.BorderColor = magicBlue;
+            btnActivate.FlatAppearance.BorderSize = 1;
+            btnActivate.Click += HandleActivation;
+
+            mainPanel.Controls.Add(titleLabel, 0, 0);
+            mainPanel.Controls.Add(featuresGrid, 0, 1);
+            mainPanel.Controls.Add(btnActivate, 0, 2);
+
+            this.Controls.Add(mainPanel);
+        }
+
+        private Panel CreateFeaturePanel(string title, string description, string iconName, Color accentColor)
+        {
+            var panel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(20),
+                BackColor = Color.FromArgb(25, 25, 30),
+                Padding = new Padding(20)
+            };
+
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                RowCount = 3,
+                ColumnCount = 1,
+                BackColor = Color.Transparent
+            };
+
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));  // Title
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100)); // Icon (placeholder)
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));  // Description
+
+            var titleLabel = new Label
+            {
+                Text = title,
+                Font = new Font(doomFont.FontFamily, 20),
+                ForeColor = accentColor,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+
+            var descLabel = new Label
+            {
+                Text = description,
+                Font = new Font(doomFont.FontFamily, 14),
+                ForeColor = Color.FromArgb(200, 200, 200),
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.TopCenter
+            };
+
+            layout.Controls.Add(titleLabel, 0, 0);
+            layout.Controls.Add(descLabel, 0, 2);
+
+            panel.Controls.Add(layout);
+
+            // Hover and selection effects
+            panel.Click += (s, e) =>
+            {
+                selectedFeature = title;
+                HighlightSelectedPanel(panel);
+            };
+
+            panel.MouseEnter += (s, e) =>
     }
 }
