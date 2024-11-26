@@ -129,8 +129,79 @@ namespace PersonalFinanceTrackerApp.Forms
             };
         }
 
-            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(feedback))
+        private void InitializeFeedbackSection()
+        {
+            var feedbackLayout = new TableLayoutPanel
             {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 5,
+                BackColor = Color.Transparent
+            };
+
+            var feedbackTitle = new Label
+            {
+                Text = "SUBMIT YOUR BATTLE REPORT",
+                Font = new Font("Arial Black", 18, FontStyle.Bold),
+                ForeColor = doomRed,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Height = 40
+            };
+
+            txtName = CreateStyledTextBox("IDENTIFY YOURSELF", false);
+            txtEmail = CreateStyledTextBox("COMMUNICATION CHANNEL", false);
+            txtFeedback = CreateStyledTextBox("YOUR MESSAGE", true);
+            btnSubmit = CreateStyledButton("SUBMIT FEEDBACK");
+
+            feedbackLayout.Controls.Add(feedbackTitle);
+            feedbackLayout.Controls.Add(txtName);
+            feedbackLayout.Controls.Add(txtEmail);
+            feedbackLayout.Controls.Add(txtFeedback);
+            feedbackLayout.Controls.Add(btnSubmit);
+
+            feedbackPanel.Controls.Add(feedbackLayout);
+        }
+
+        private TextBox CreateStyledTextBox(string placeholder, bool multiline)
+        {
+            Panel container = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = multiline ? 100 : 40,
+                Margin = new Padding(10),
+                Padding = new Padding(2),
+                BackColor = Color.FromArgb(60, 10, 10)
+            };
+
+            TextBox textBox = new TextBox
+            {
+                Text = placeholder,
+                Font = new Font("Consolas", 12),
+                ForeColor = Color.Gray,
+                BackColor = Color.FromArgb(20, 20, 20),
+                Multiline = multiline,
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.None,
+                Padding = new Padding(5)
+            };
+
+            textBox.Enter += (s, e) =>
+            {
+                if (textBox.Text == placeholder)
+                {
+                    textBox.Text = "";
+                    textBox.ForeColor = Color.White;
+                }
+                container.BackColor = Color.FromArgb(100, 20, 20);
+            };
+
+            textBox.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    textBox.Text = placeholder;
+                    textBox.ForeColor = Color.Gray;
                 MessageBox.Show("Please fill out all fields before submitting.", "Incomplete Form", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
