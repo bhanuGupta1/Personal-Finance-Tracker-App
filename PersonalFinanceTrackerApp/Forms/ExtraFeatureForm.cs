@@ -110,70 +110,26 @@ namespace PersonalFinanceTrackerApp.Forms
             };
 
             // Features Grid
-            var featuresGrid = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                RowCount = 2,
-                ColumnCount = 2,
-                Padding = new Padding(20)
-            };
-
-            featuresGrid.RowStyles.Clear();
-            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-            featuresGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-            featuresGrid.ColumnStyles.Clear();
-            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            featuresGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-
-            // Create panels with corrected layout properties
-            investingPanel = CreateFeaturePanel(
-                "INVESTMENT ORACLE",
-                "Advanced Investment Analytics\nMarket Predictions\nRisk Assessment",
-                "🔮",  // Crystal ball symbol
-                magicBlue);
-
-            cryptoPanel = CreateFeaturePanel(
-                "CRYPTO SEER",
-                "Cryptocurrency Tracking\nBlockchain Analytics\nToken Insights",
-                "₿",   // Bitcoin symbol
-                Color.FromArgb(130, 0, 255));
-
-            forecastPanel = CreateFeaturePanel(
-                "FUTURE SIGHT",
-                "Expense Forecasting\nBudget Projections\nTrend Analysis",
-                "📈",  // Chart symbol
-                Color.FromArgb(0, 255, 180));
-
-            customPanel = CreateFeaturePanel(
-                "CUSTOM RUNES",
-                "Personalized Alerts\nCustom Metrics\nUnique Insights",
-                "⚡",  // Lightning symbol
-                runeGold);
-
-            // Add panels to the grid
-            featuresGrid.Controls.Add(investingPanel, 0, 0);
-            featuresGrid.Controls.Add(cryptoPanel, 1, 0);
-            featuresGrid.Controls.Add(forecastPanel, 0, 1);
-            featuresGrid.Controls.Add(customPanel, 1, 1);
+            var featuresGrid = CreateFeaturesGrid();
 
             // Activation Button
             btnActivate = new Button
             {
                 Text = "ACTIVATE ENHANCEMENT",
-                Font = new Font(doomFont.FontFamily, 24),
+                Font = titleFont,
                 ForeColor = Color.White,
                 BackColor = Color.FromArgb(0, 100, 120),
                 Dock = DockStyle.Fill,
                 FlatStyle = FlatStyle.Flat,
-                Margin = new Padding(100, 10, 100, 10),
-                Cursor = Cursors.Hand
+                Margin = new Padding(80, 10, 80, 10),
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = true
             };
 
             btnActivate.FlatAppearance.BorderColor = magicBlue;
             btnActivate.FlatAppearance.BorderSize = 1;
             btnActivate.Click += HandleActivation;
 
-            // Add everything to the main panel
             mainPanel.Controls.Add(titleLabel, 0, 0);
             mainPanel.Controls.Add(featuresGrid, 0, 1);
             mainPanel.Controls.Add(btnActivate, 0, 2);
