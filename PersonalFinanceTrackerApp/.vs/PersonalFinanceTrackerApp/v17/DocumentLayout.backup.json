@@ -70,7 +70,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -79,10 +79,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
             },
             {
               "$type": "Document",
@@ -113,10 +109,11 @@
               "Title": "AboutUsForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs",
               "RelativeDocumentMoniker": "Forms\\AboutUsForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs [Design]",
-              "RelativeToolTip": "Forms\\AboutUsForm.cs [Design]",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs [Design]*",
+              "RelativeToolTip": "Forms\\AboutUsForm.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T07:04:18.385Z"
+              "WhenOpened": "2024-11-26T07:04:18.385Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
@@ -124,11 +121,12 @@
               "Title": "AboutUsForm.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs",
               "RelativeDocumentMoniker": "Forms\\AboutUsForm.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs",
-              "RelativeToolTip": "Forms\\AboutUsForm.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAwEYAAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.cs*",
+              "RelativeToolTip": "Forms\\AboutUsForm.cs*",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAAwCIBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-26T07:04:21.677Z"
+              "WhenOpened": "2024-11-26T07:04:21.677Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -136,12 +134,16 @@
               "Title": "AboutUsForm.Designer.cs",
               "DocumentMoniker": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.Designer.cs",
               "RelativeDocumentMoniker": "Forms\\AboutUsForm.Designer.cs",
-              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.Designer.cs",
-              "RelativeToolTip": "Forms\\AboutUsForm.Designer.cs",
-              "ViewState": "AgIAAIEAAAAAAAAAAAAuwIoAAAAEAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\brett\\Desktop\\New folder\\Personal-Finance-Tracker-App\\PersonalFinanceTrackerApp\\Forms\\AboutUsForm.Designer.cs*",
+              "RelativeToolTip": "Forms\\AboutUsForm.Designer.cs*",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwCsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-11-26T07:08:17.495Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
             },
             {
               "$type": "Document",
