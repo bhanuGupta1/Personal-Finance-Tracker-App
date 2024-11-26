@@ -47,7 +47,7 @@ namespace PersonalFinanceTrackerApp.Forms
             // Main panel
             this.panelMain = new Panel
             {
-                BackColor = Color.FromArgb(200, 30, 30, 45),
+                BackColor = Color.FromArgb(255, 0, 0, 0),
                 Size = new Size(400, 450),
                 Location = new Point(
                     (this.ClientSize.Width - 400) / 2,
