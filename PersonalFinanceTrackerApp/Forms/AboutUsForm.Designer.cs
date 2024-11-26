@@ -30,25 +30,15 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             this.components = new System.ComponentModel.Container();
 
-            textBox.GotFocus += (s, e) =>
-            {
-                if (textBox.Text == placeholder)
-                {
-                    textBox.Text = string.Empty;
-                    textBox.ForeColor = System.Drawing.Color.Black;
-                }
-            };
-
-            textBox.LostFocus += (s, e) =>
-            {
-                if (string.IsNullOrWhiteSpace(textBox.Text))
-                {
-                    textBox.Text = placeholder;
-                    textBox.ForeColor = System.Drawing.Color.Gray;
-                }
-            };
-
-            return textBox;
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.BackColor = Color.FromArgb(20, 20, 20);
+            this.ClientSize = new System.Drawing.Size(1200, 800);
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.Name = "AboutUsForm";
+            this.Text = "About";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.KeyPreview = true;
+            this.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) this.Close(); };
         }
     }
 }
