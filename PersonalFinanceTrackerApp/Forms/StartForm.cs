@@ -183,20 +183,43 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             bool needsInvalidate = false;
 
-            // Calculate eased positions
-            btnLogin.Left = (int)(loginStartX + (targetLoginX - loginStartX) * EaseOutQuad(loginButtonProgress));
-            btnRegister.Left = (int)(registerStartX + (targetRegisterX - registerStartX) * EaseOutQuad(registerButtonProgress));
+            if (loginButtonProgress < 1.0f)
+            {
+                loginButtonProgress = Math.Min(loginButtonProgress + AnimationSpeed, 1.0f);
+                btnLogin.Left = (int)(loginStartX + (targetLoginX - loginStartX) * EaseOutCubic(loginButtonProgress));
+                needsInvalidate = true;
+            }
 
-            // Stop animation once both buttons reach their target positions
+            if (registerButtonProgress < 1.0f)
+            {
+                registerButtonProgress = Math.Min(registerButtonProgress + AnimationSpeed, 1.0f);
+                btnRegister.Left = (int)(registerStartX + (targetRegisterX - registerStartX) * EaseOutCubic(registerButtonProgress));
+                needsInvalidate = true;
+            }
+
             if (loginButtonProgress >= 1.0f && registerButtonProgress >= 1.0f)
             {
                 buttonAnimationTimer.Stop();
             }
+
+            if (needsInvalidate)
+            {
+                btnLogin.Invalidate();
+                btnRegister.Invalidate();
+            }
         }
 
-        private float EaseOutQuad(float t)
+        private float EaseOutCubic(float t)
         {
-            return t * (2 - t); // Smooth easing function
+            return 1 - (float)Math.Pow(1 - t, 3);
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            buttonAnimationTimer?.Dispose();
+            backgroundImage?.Dispose();
+            gifImage?.Dispose();
+            base.OnFormClosing(e);
         }
 
         private void BtnClose_Click(object sender, EventArgs e)
@@ -206,7 +229,9 @@ namespace PersonalFinanceTrackerApp.Forms
 
         private void BtnFullscreen_Click(object sender, EventArgs e)
         {
-            this.WindowState = this.WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
+            this.WindowState = this.WindowState == FormWindowState.Maximized
+                ? FormWindowState.Normal
+                : FormWindowState.Maximized;
         }
 
         private void BtnLogin_Click(object sender, EventArgs e)
@@ -215,9 +240,8 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 this.Hide();
                 loginForm.ShowDialog();
-
-               
             }
+            
         }
 
         private void BtnRegister_Click(object sender, EventArgs e)
@@ -226,9 +250,8 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 this.Hide();
                 registerForm.ShowDialog();
-
-               
             }
+            
         }
 
         private void BtnAboutUs_Click(object sender, EventArgs e)
