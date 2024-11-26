@@ -22,6 +22,9 @@ namespace PersonalFinanceTrackerApp.Forms
         {
             if (disposing)
             {
+                buttonAnimationTimer?.Dispose();
+                backgroundImage?.Dispose();
+                gifImage?.Dispose();
                 components?.Dispose();
             }
             base.Dispose(disposing);
@@ -33,18 +36,21 @@ namespace PersonalFinanceTrackerApp.Forms
 
             // Form settings
             this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(1920, 1080); // Adjusted height for additional buttons
+            this.ClientSize = new Size(1920, 1080);
             this.FormBorderStyle = FormBorderStyle.None;
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // Gradient panel
-            this.gradientPanel = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(20, 20, 40)
-            };
+            // Enable double buffering for gradient panel
+            this.gradientPanel = new Panel();
+            this.gradientPanel.Dock = DockStyle.Fill;
+            this.gradientPanel.BackColor = Color.FromArgb(20, 20, 40);
+            typeof(Panel).InvokeMember("DoubleBuffered",
+                System.Reflection.BindingFlags.SetProperty |
+                System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic,
+                null, gradientPanel, new object[] { true });
 
-            // Welcome label
+            // Welcome label with optimized text rendering
             this.lblWelcome = new Label
             {
                 Text = "Welcome to Personal Finance Tracker",
@@ -52,10 +58,11 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Dock = DockStyle.Top,
-                Height = 80
+                Height = 80,
+                UseCompatibleTextRendering = true
             };
 
-            // Placeholder GIF
+            // Optimized PictureBox for GIF
             this.placeholderGIF = new PictureBox
             {
                 BackColor = Color.Transparent,
@@ -73,9 +80,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 60),
-                Location = new Point(500, 500)
+                UseVisualStyleBackColor = true
             };
-            this.btnLogin.Click += BtnLogin_Click;
 
             // Register button
             this.btnRegister = new Button
@@ -86,9 +92,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 60),
-                Location = new Point(750, 500)
+                UseVisualStyleBackColor = true
             };
-            this.btnRegister.Click += BtnRegister_Click;
 
             // About Us button
             this.btnAboutUs = new Button
@@ -99,9 +104,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 50),
-                Location = new Point(450, 600)
+                UseVisualStyleBackColor = true
             };
-            this.btnAboutUs.Click += BtnAboutUs_Click;
 
             // Need Help button
             this.btnNeedHelp = new Button
@@ -112,9 +116,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 50),
-                Location = new Point(670, 600)
+                UseVisualStyleBackColor = true
             };
-            this.btnNeedHelp.Click += BtnNeedHelp_Click;
 
             // Subscription Details button
             this.btnSubscriptionDetails = new Button
@@ -125,9 +128,8 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(250, 50),
-                Location = new Point(450, 670)
+                UseVisualStyleBackColor = true
             };
-            this.btnSubscriptionDetails.Click += BtnSubscriptionDetails_Click;
 
             // Extra Feature button
             this.btnExtraFeature = new Button
@@ -138,29 +140,46 @@ namespace PersonalFinanceTrackerApp.Forms
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Size = new Size(200, 50),
-                Location = new Point(730, 670)
+                UseVisualStyleBackColor = true
             };
-            this.btnExtraFeature.Click += BtnExtraFeature_Click;
 
             // Close button
             this.btnClose = new Controls.CustomRoundButton
             {
                 Text = "X",
                 BackColor = Color.FromArgb(180, 50, 50),
-                Location = new Point(1160, 20)
+                Size = new Size(40, 40)
             };
-            this.btnClose.Click += BtnClose_Click;
 
             // Fullscreen button
             this.btnFullscreen = new Controls.CustomRoundButton
             {
                 Text = "□",
                 BackColor = Color.FromArgb(60, 60, 60),
-                Location = new Point(1120, 20)
+                Size = new Size(40, 40)
             };
+
+            // Add click handlers
+            this.btnLogin.Click += BtnLogin_Click;
+            this.btnRegister.Click += BtnRegister_Click;
+            this.btnAboutUs.Click += BtnAboutUs_Click;
+            this.btnNeedHelp.Click += BtnNeedHelp_Click;
+            this.btnSubscriptionDetails.Click += BtnSubscriptionDetails_Click;
+            this.btnExtraFeature.Click += BtnExtraFeature_Click;
+            this.btnClose.Click += BtnClose_Click;
             this.btnFullscreen.Click += BtnFullscreen_Click;
 
-            // Add controls to gradient panel
+            // Configure hover states for buttons
+            foreach (Button btn in new[] { btnLogin, btnRegister, btnAboutUs, btnNeedHelp, btnSubscriptionDetails, btnExtraFeature })
+            {
+                btn.FlatAppearance.BorderSize = 0;
+                btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(60, 60, 60);
+                btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 40, 40);
+            }
+
+            // Add controls to gradient panel in proper order
+            this.gradientPanel.Controls.Add(this.btnClose);
+            this.gradientPanel.Controls.Add(this.btnFullscreen);
             this.gradientPanel.Controls.Add(this.lblWelcome);
             this.gradientPanel.Controls.Add(this.placeholderGIF);
             this.gradientPanel.Controls.Add(this.btnLogin);
@@ -169,11 +188,19 @@ namespace PersonalFinanceTrackerApp.Forms
             this.gradientPanel.Controls.Add(this.btnNeedHelp);
             this.gradientPanel.Controls.Add(this.btnSubscriptionDetails);
             this.gradientPanel.Controls.Add(this.btnExtraFeature);
-            this.gradientPanel.Controls.Add(this.btnClose);
-            this.gradientPanel.Controls.Add(this.btnFullscreen);
 
-            // Add gradient panel to the form
+            // Add gradient panel to form
             this.Controls.Add(this.gradientPanel);
+
+            // Set tab order
+            this.btnLogin.TabIndex = 0;
+            this.btnRegister.TabIndex = 1;
+            this.btnAboutUs.TabIndex = 2;
+            this.btnNeedHelp.TabIndex = 3;
+            this.btnSubscriptionDetails.TabIndex = 4;
+            this.btnExtraFeature.TabIndex = 5;
+            this.btnClose.TabIndex = 6;
+            this.btnFullscreen.TabIndex = 7;
         }
     }
 }
