@@ -230,5 +230,94 @@ namespace PersonalFinanceTrackerApp.Forms
             radio.CheckedChanged += (s, e) =>
             {
                 if (radio.Checked)
+                {
+                    selectedPlan = title;
+                    panel.BackColor = Color.FromArgb(40, 40, 42);
+                }
+                else
+                {
+                    panel.BackColor = Color.FromArgb(30, 30, 32);
+                }
+            };
+
+            panel.Click += (s, e) => radio.Checked = true;
+            descLabel.Click += (s, e) => radio.Checked = true;
+            priceLabel.Click += (s, e) => radio.Checked = true;
+
+            panel.Controls.Add(radio);
+            panel.Controls.Add(descLabel);
+            panel.Controls.Add(priceLabel);
+
+            return panel;
+        }
+
+        private void CreateBenefitsPanel()
+        {
+            var benefitsPanel = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                RowCount = 2,
+                ColumnCount = 1,
+                BackColor = Color.FromArgb(25, 25, 27)
+            };
+
+            benefitsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 60));
+            benefitsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 40));
+
+            var benefitsLabel = new Label
+            {
+                Text = "COVENANT BENEFITS:\n\n" +
+                      "• Premium Financial Tools Access\n" +
+                      "• Advanced Portfolio Analytics\n" +
+                      "• Priority Support Channel\n" +
+                      "• Custom Alert System",
+                Font = new Font(doomFont.FontFamily, 14),
+                ForeColor = ashGray,
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20),
+                TextAlign = ContentAlignment.TopLeft
+            };
+
+            btnSubscribe = new Button
+            {
+                Text = "SEAL THE COVENANT",
+                Font = new Font(doomFont.FontFamily, 16),
+                ForeColor = Color.FromArgb(255, 230, 200),
+                BackColor = Color.FromArgb(60, 40, 20),
+                Dock = DockStyle.Fill,
+                FlatStyle = FlatStyle.Flat,
+                Margin = new Padding(20),
+                Cursor = Cursors.Hand
+            };
+
+            btnSubscribe.FlatAppearance.BorderColor = embersGlow;
+            btnSubscribe.FlatAppearance.BorderSize = 1;
+            btnSubscribe.Click += HandleSubscription;
+
+            benefitsPanel.Controls.Add(benefitsLabel, 0, 0);
+            benefitsPanel.Controls.Add(btnSubscribe, 0, 1);
+
+            mainPanel.Controls.Add(benefitsPanel, 0, 3);
+        }
+
+        private void HandleSubscription(object sender, EventArgs e)
+        {
+            MessageBox.Show(
+                $"YOU HAVE CHOSEN THE {selectedPlan} COVENANT\n\nPREPARE FOR THE JOURNEY AHEAD",
+                "COVENANT ESTABLISHED",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+            doomFont?.Dispose();
+        }
     }
 }
