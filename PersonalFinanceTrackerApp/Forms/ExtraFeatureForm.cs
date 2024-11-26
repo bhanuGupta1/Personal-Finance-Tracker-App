@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Text;
 using System.Windows.Forms;
@@ -11,7 +10,10 @@ namespace PersonalFinanceTrackerApp.Forms
         private readonly Color magicBlue = Color.FromArgb(0, 200, 255);
         private readonly Color runeGold = Color.FromArgb(255, 215, 0);
         private readonly Color darkStone = Color.FromArgb(15, 15, 20);
-        private readonly Font doomFont;
+
+        private Font mainFont;
+        private Font titleFont;
+        private Font symbolFont;
 
         private TableLayoutPanel mainPanel;
         private Button btnClose;
@@ -27,32 +29,41 @@ namespace PersonalFinanceTrackerApp.Forms
         public ExtraFeatureForm()
         {
             InitializeComponent();
-
-            try
-            {
-                PrivateFontCollection pfc = new PrivateFontCollection();
-                pfc.AddFontFile("assets/CrusedMarrie.ttf");
-                doomFont = new Font(pfc.Families[0], 16);
-            }
-            catch
-            {
-                doomFont = new Font("Arial", 16, FontStyle.Bold);
-            }
-
+            SetupFonts();
             SetupForm();
             CreateCloseButton();
             CreateMainLayout();
         }
 
+        private void SetupFonts()
+        {
+            try
+            {
+                PrivateFontCollection pfc = new PrivateFontCollection();
+                pfc.AddFontFile("assets/CrusedMarrie.ttf");
+                mainFont = new Font(pfc.Families[0], 14, FontStyle.Regular);
+                titleFont = new Font(pfc.Families[0], 24, FontStyle.Bold);
+                symbolFont = new Font(pfc.Families[0], 36, FontStyle.Bold);
+            }
+            catch
+            {
+                // Fallback fonts if custom font fails to load
+                mainFont = new Font("Segoe UI", 14, FontStyle.Regular);
+                titleFont = new Font("Segoe UI", 24, FontStyle.Bold);
+                symbolFont = new Font("Segoe UI", 36, FontStyle.Bold);
+            }
+        }
+
         private void SetupForm()
         {
-            this.Size = new Size(1900, 1000);
+            this.Size = new Size(1600, 900);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.None;
             this.BackColor = darkStone;
             this.DoubleBuffered = true;
             this.MinimumSize = new Size(1000, 700);
 
+            // Enable form dragging
             this.MouseDown += (s, e) =>
             {
                 if (e.Button == MouseButtons.Left && e.Y < 40)
@@ -62,6 +73,7 @@ namespace PersonalFinanceTrackerApp.Forms
                 }
             };
 
+            // Enable Escape key to close
             this.KeyPreview = true;
             this.KeyDown += (s, e) =>
             {
@@ -78,22 +90,23 @@ namespace PersonalFinanceTrackerApp.Forms
                 RowCount = 3,
                 ColumnCount = 1,
                 BackColor = darkStone,
-                Padding = new Padding(40)
+                Padding = new Padding(20)
             };
 
             mainPanel.RowStyles.Clear();
-            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));  // Title
-            mainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));  // Features Grid
-            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));  // Activation Button
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));   // Title
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));   // Features Grid
+            mainPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));   // Activation Button
 
             // Title
             var titleLabel = new Label
             {
                 Text = "ARCANE ENHANCEMENTS",
-                Font = new Font(doomFont.FontFamily, 36),
+                Font = titleFont,
                 ForeColor = magicBlue,
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                AutoSize = false
             };
 
             // Features Grid
