@@ -141,6 +141,94 @@ namespace PersonalFinanceTrackerApp.Forms
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 3,
-        // Additional logic can go here
+                RowCount = 1,
+                BackColor = Color.FromArgb(25, 25, 27),
+                Margin = new Padding(0, 10, 0, 10)
+            };
+
+            subscriptionPanel.ColumnStyles.Clear();
+            subscriptionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            subscriptionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            subscriptionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
+
+            // Add subscription tiers
+            CreateSubscriptionTiers();
+            CreateBenefitsPanel();
+
+            mainPanel.Controls.Add(lblTitle, 0, 0);
+            mainPanel.Controls.Add(lblSubTitle, 0, 1);
+            mainPanel.Controls.Add(subscriptionPanel, 0, 2);
+
+            this.Controls.Add(mainPanel);
+        }
+
+        private void CreateSubscriptionTiers()
+        {
+            var holloPanel = CreateSubscriptionTier("HOLLO", "Monthly Covenant", "$9.99/month", true);
+            var knightPanel = CreateSubscriptionTier("KNIGHT", "Quarterly Alliance", "$24.99/quarter", false);
+            var lordPanel = CreateSubscriptionTier("LORD", "Yearly Dominion", "$89.99/year", false);
+
+            subscriptionPanel.Controls.Add(holloPanel);
+            subscriptionPanel.Controls.Add(knightPanel);
+            subscriptionPanel.Controls.Add(lordPanel);
+        }
+
+        private Panel CreateSubscriptionTier(string title, string description, string price, bool isDefault)
+        {
+            var panel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(10),
+                BackColor = Color.FromArgb(30, 30, 32),
+                Padding = new Padding(10)
+            };
+
+            var radio = new RadioButton
+            {
+                Text = title,
+                Font = new Font(doomFont.FontFamily, 16),
+                ForeColor = embersGlow,
+                BackColor = Color.Transparent,
+                Location = new Point(10, 10),
+                AutoSize = false,
+                Size = new Size(panel.Width - 20, 40),
+                TextAlign = ContentAlignment.MiddleCenter,
+                Checked = isDefault
+            };
+
+            switch (title)
+            {
+                case "HOLLO": rdoHollo = radio; break;
+                case "KNIGHT": rdoKnight = radio; break;
+                case "LORD": rdoLord = radio; break;
+            }
+
+            var descLabel = new Label
+            {
+                Text = description,
+                Font = new Font(doomFont.FontFamily, 12),
+                ForeColor = ashGray,
+                BackColor = Color.Transparent,
+                Location = new Point(10, 60),
+                AutoSize = false,
+                Size = new Size(panel.Width - 20, 30),
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+
+            var priceLabel = new Label
+            {
+                Text = price,
+                Font = new Font(doomFont.FontFamily, 14),
+                ForeColor = ashGray,
+                BackColor = Color.Transparent,
+                Location = new Point(10, 100),
+                AutoSize = false,
+                Size = new Size(panel.Width - 20, 30),
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+
+            radio.CheckedChanged += (s, e) =>
+            {
+                if (radio.Checked)
     }
 }
