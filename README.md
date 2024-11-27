@@ -37,7 +37,7 @@ A comprehensive **Personal Finance Tracker** web app developed using Windows For
 ## 📄 **How to Use**
 1. Clone the repository:
    ```
-   git clone https://github.com/<your-username>/personal-finance-tracker.git
+   git clone https://github.com/bhanuGupta1/Personal-Finance-Tracker-App
    ```
 2. Open the solution file (`FinanceTracker.sln`) in **Visual Studio**.
 3. Build the solution and run the application to start exploring its features.
